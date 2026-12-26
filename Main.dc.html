@@ -2041,7 +2041,7 @@ input,select{font-family:inherit}
 </div>
 </div>
 <div class="kc">
-<div class="kh"><span class="kn">4</span>Fokus-Werte<span style="margin-left: auto; font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #8b95a7">Ziel</span><span style="flex: 0 0 170px; display: flex; gap: 4px"><button type="button" onClick="{{ aimDmg }}" title="Sucht den höchsten Schaden der gewählten Fähigkeit. Gewählte Fokus-Werte gehen vor." style="{{ aimDmgSt }}">Schaden</button><button type="button" onClick="{{ aimHp }}" title="Sucht das Set, mit dem dieses Monster am meisten aushält: effektive HP aus HP und DEF. Heilung, Schilde und Artefakte mit weniger erlittenem Schaden zählen nicht mit." style="{{ aimHpSt }}">Überleben</button></span><button type="button" onClick="{{ optFocusAll }}" title="Alle Fokus-Werte an- oder abwählen" style="min-height: 24px; padding: 0 10px; border-radius: 6px; border: 1px solid #343d4e; background: transparent; color: #c4ccd9; font-size: 11px; font-weight: 700; letter-spacing: 0; text-transform: none; cursor: pointer">{{ optFocusAllText }}</button></div>
+<div class="kh"><span class="kn">4</span>Fokus-Werte<span style="margin-left: auto; font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; color: #8b95a7">Ziel</span><span style="flex: 0 0 236px; display: flex; gap: 4px"><button type="button" onClick="{{ aimDmg }}" title="Sucht den höchsten Schaden der gewählten Fähigkeit. Gewählte Fokus-Werte gehen vor." style="{{ aimDmgSt }}">Schaden</button><button type="button" onClick="{{ aimHp }}" title="Sucht das Set, mit dem dieses Monster am meisten aushält: effektive HP aus HP und DEF. Heilung, Schilde und Artefakte mit weniger erlittenem Schaden zählen nicht mit." style="{{ aimHpSt }}">Überleben</button><button type="button" onClick="{{ aimEff }}" title="Sucht die Runen mit der höchsten Runeneffizienz (Runenwert so, wie die Runen jetzt sind). Ob die Werte zum Monster passen, wird nicht geprüft: Sets, Hauptwerte und Mindestwerte oben festlegen." style="{{ aimEffSt }}">Effizienz</button></span><button type="button" onClick="{{ optFocusAll }}" title="Alle Fokus-Werte an- oder abwählen" style="min-height: 24px; padding: 0 10px; border-radius: 6px; border: 1px solid #343d4e; background: transparent; color: #c4ccd9; font-size: 11px; font-weight: 700; letter-spacing: 0; text-transform: none; cursor: pointer">{{ optFocusAllText }}</button></div>
 <div style="font-size: 11px; color: #8b95a7">{{ aimTxt }}</div>
 <div style="{{ aimDim }}display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ optFocusChips }}" as="c" hint-placeholder-count="8"><button type="button" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for></div>
 <sc-for list="{{ optFocusW }}" as="w" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: 40px minmax(0, 1fr) 30px; gap: 8px; align-items: center"><span style="font-size: 12px; font-weight: 700; color: {{ w.col }}">{{ w.label }}</span><input type="range" aria-label="{{ w.label }} Gewichtung" min="0" max="3" step="0.1" value="{{ w.val }}" onChange="{{ w.set }}" style="width: 100%; accent-color: #f2b441"><span style="font-size: 12px; font-weight: 700; color: #ffcf70; text-align: right">{{ w.val }}</span></div></sc-for>
@@ -4491,13 +4491,16 @@ class Component extends DCLogic {
     if (!optRunes && !optArts && !optRel) { R.running = false; R.msg = 'Bitte neben „Optimieren“ mindestens Runen, Artefakte oder Relikt ankreuzen.'; bump(); return; }
     // Ziel „Überleben“: nach effektiver HP statt Schaden (Einzelsuche: opt.aim, Team: hl.crit)
     const surv = hl ? hl.crit === 'hp' : o.aim === 'hp';
+    const aEff = hl ? hl.crit === 'eff' : o.aim === 'eff';   // Ziel „Effizienz“: nach Runenwert
     let D0ar = (optArts || optRel) ? this.dmgCtxAR(false, undefined, C) : null;
     // Gewählte Fähigkeit ohne Schadensformel (z. B. Buff-Skill): automatisch die erste Fähigkeit mit Formel nehmen
     if (!hl && !surv && (optArts || optRel) && !(D0ar && D0ar.ok)) {
       const q = (this._skCtx || []).findIndex((x) => !!x);
       if (q >= 0) { this.setState({ goal: { ...this.state.goal, skill: String(q) } }); await new Promise((r) => setTimeout(r, 120)); D0ar = this.dmgCtxAR(false); }
     }
-    if ((optArts || optRel) && (surv ? !C._artCtx : !(D0ar && D0ar.ok && C._artDmg && C._artCtx))) { R.running = false; R.msg = (C._skCtx || []).some((x) => !!x) ? 'Artefakte und Relikte werden nach Schaden gewählt: bitte oben bei der Optimizer-Vorlage einen Gegner wählen.' : 'Artefakte und Relikte werden nach Schaden gewählt, aber dieses Monster hat keine Fähigkeit mit Schadensformel: bitte unten im Ziel eine Fähigkeit mit Schadensformel wählen oder unter „Meine Monster“ einen Multiplikator eintragen.'; bump(); return; }
+    // Effizienz ohne Schadensformel: Artefakte/Relikt nach effektiver HP wählen
+    const arHp = surv || (aEff && !!C._artCtx && !(D0ar && D0ar.ok && C._artDmg));
+    if ((optArts || optRel) && (arHp ? !C._artCtx : !(D0ar && D0ar.ok && C._artDmg && C._artCtx))) { R.running = false; R.msg = (C._skCtx || []).some((x) => !!x) ? 'Artefakte und Relikte werden nach Schaden gewählt: bitte oben bei der Optimizer-Vorlage einen Gegner wählen.' : 'Artefakte und Relikte werden nach Schaden gewählt, aber dieses Monster hat keine Fähigkeit mit Schadensformel: bitte unten im Ziel eine Fähigkeit mit Schadensformel wählen oder unter „Meine Monster“ einen Multiplikator eintragen.'; bump(); return; }
     const artF = cm.art.map((a) => Number(a) || 0);
     const extra = cm.art.map((a, i) => (withAR && !optArts ? Number(a) : 0) + Number((cm.add || [])[i] || 0));
     let rel = null;
@@ -4509,7 +4512,7 @@ class Component extends DCLogic {
     // Lockerung der Mindestwerte durch Artefakte/Relikt: erst unten, wenn Besitzer und Quelle feststehen
     const maxs = (o.max || []).map((v) => (v === '' || v == null || isNaN(Number(v)) ? 1e12 : Number(v)));
     while (maxs.length < 8) maxs.push(1e12);
-    let focus = surv ? [] : (o.focus || []).map(Number).filter((x) => x >= 0 && x < 8);
+    let focus = surv || aEff ? [] : (o.focus || []).map(Number).filter((x) => x >= 0 && x < 8);
     const fw = focus.map((j) => ((o.fw && o.fw[j] != null) ? Number(o.fw[j]) : 1.5)); // Gewichtung je Fokus-Wert
     const exSets = (o.exSets || []).map(String);
     const exMons = hl ? (o.exMons || []).filter((u) => !isOwn(u)) : (o.exMons || []).concat(this.teamOtherUids(cm.uid || ''));
@@ -4629,9 +4632,9 @@ class Component extends DCLogic {
     const dmgD = useDmg ? [0, 1, 2, 3, 4, 5, 6, 7].map((j) => { if (j > 5 || j === 4) return 0; const h = j === 5 ? 1 : Math.max(1, base[j] * 0.01); const t1 = t0v.slice(); t1[j] += h; return Math.max(0, (swDmg(Dm, base, t1) - swDmg(Dm, base, t0v)) / h); }) : null;
     const dmgScale = (list) => Math.max(1e-9, [0, 1, 2, 3, 4, 5, 6, 7].reduce((a2, j) => a2 + (dmgD ? dmgD[j] : 0) * Math.max(1, ...list.map((c) => c.c[j])), 0));
     let autoTxt = '';
-    // Team-Suche nach Runeneffizienz: Der Suchkern kennt nur 8 Werte. Ein Wert ohne Min/Max (RES, ACC oder CD) trägt während der Suche den Runenwert und wird danach wieder richtig ausgerechnet
+    // Suche nach Runeneffizienz: Der Suchkern kennt nur 8 Werte. Ein Wert ohne Min/Max (RES, ACC oder CD) trägt während der Suche den Runenwert und wird danach wieder richtig ausgerechnet
     let effCh = -1, SBs = SB;
-    if (hl && hl.crit === 'eff') {
+    if (aEff) {
       const q = [6, 7, 5].filter((j) => !(mins[j] > 0) && !(maxs[j] < 1e12) && !(j === 5 && effMinOn))[0];
       if (q == null) R.effMiss = 1;
       else {
@@ -4957,12 +4960,13 @@ class Component extends DCLogic {
     }));
     if (surv) { const EW = [0, 0, 0, 0, 0, 0]; R.combos.forEach((g) => { g.ehpV = swEff(EW, g.tt, 0)[1]; }); R.combos.sort((x, y) => y.ehpV - x.ehpV); }
     R.surv = surv;
-    if (optArts || optRel) this.optArtRel(R, { st, C, cm, base, minsReal, maxs, effReal, effMax, elCr, withAR, optArts, optRel, surv, D0: D0ar, pool: o.pool, ownUid, exMons, isOwn, exArts, exRels, ownA, ownX });
+    if (optArts || optRel) this.optArtRel(R, { st, C, cm, base, minsReal, maxs, effReal, effMax, elCr, withAR, optArts, optRel, surv: arHp, D0: D0ar, pool: o.pool, ownUid, exMons, isOwn, exArts, exRels, ownA, ownX });
+    if (aEff && !hl) R.combos.sort((x, y) => (y.q || 0) - (x.q || 0));
     R.waveOf = waveOf; R.base = base;
     R.running = false; R.dur = Date.now() - R.t0; R.aborted = !!this._optAbort;
     if (R.dur > 1500 && R.space > 1000 && !R.aborted) this._optSpb = (R.dur / 1000) / R.space;
     if (!hl) this._optPoss = R.possible;
-    R.nSets = Object.keys(groups).length; R.msg = (R.combos.length ? R.nSets + ' Set-Kombination' + (R.nSets > 1 ? 'en' : '') + ' · ' + R.combos.length + ' Builds' : 'Keine Zusammenstellung erfüllt alle Mindestwerte') + ' · ' + swBig(R.matched) + ' passende Zusammenstellungen · ' + swBig(R.checked) + ' bis zum Ende geprüft' + (this._optAbort ? ' · abgebrochen (' + done + ' von ' + tasks.length + ' Teilaufgaben fertig)' : '') + ' · Dauer ' + swDur(R.dur);
+    R.nSets = Object.keys(groups).length; R.msg = (R.combos.length ? R.nSets + ' Set-Kombination' + (R.nSets > 1 ? 'en' : '') + ' · ' + R.combos.length + ' Builds' : 'Keine Zusammenstellung erfüllt alle Mindestwerte') + ' · ' + swBig(R.matched) + ' passende Zusammenstellungen · ' + swBig(R.checked) + ' bis zum Ende geprüft' + (R.effMiss && !hl ? ' · Weil bei RES, ACC und CD Grenzen eingetragen sind, wurde die Runeneffizienz nur aus den nach Schaden gefundenen Builds gewählt' : '') + (this._optAbort ? ' · abgebrochen (' + done + ' von ' + tasks.length + ' Teilaufgaben fertig)' : '') + ' · Dauer ' + swDur(R.dur);
     const tE = Date.now(), sec = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
     R.timing = 'Zeit: Vorbereiten ' + sec(tS0 - R.t0) + ' · Suche ' + sec(tS1 - tS0) + (usedWorkers && tS1 > tS0 ? ' (' + usedWorkers + ' Kerne, Auslastung ' + Math.round(busyMs / (usedWorkers * (tS1 - tS0)) * 100) + ' %, längste Teilaufgabe ' + sec(maxTask) + ')' : '') + ' · Auswerten ' + sec(tE - tS1) + (window.SW_WASM_B64 && !window.SW_WASM_OFF ? ' · Rust-Kern' : ' · JS-Kern');
     R.msg2 = (R.artNote ? R.artNote + ' | ' : '') + R.timing + ' | ' + (R.diag && (R.diagBad || !R.combos.length) ? R.diag + ' | ' : '') + 'Suchraum ' + swBig(R.space) + ' von ' + swBig(R.possible) + ' möglichen Kombinationen' + ' (alle Runen)' + ' · ungeeignete Zweige und ganze Runen-Gruppen werden früh verworfen: sie zählen als „abgedeckt“, aber nicht als „bis zum Ende geprüft“' + (cut ? ' · Schnellsuche: nur die besten ' + TOPK + ' Set-Kombinationen, die Anzahl passender Zusammenstellungen ist daher unvollständig' : '') + (autoTxt ? ' · ' + autoTxt : '') + (R.pruned ? ' · ' + R.pruned + ' Runen übersprungen, weil eine andere Rune gleichen Slots und Sets in allen zählenden Werten mindestens gleich gut ist' : '');
@@ -5150,7 +5154,7 @@ class Component extends DCLogic {
       if (mems.some((x) => x.uid === cmx.uid)) return { ok: false, error: 'Monster doppelt im Team: ' + cmx.name };
       const sv = idx === st0.libSel ? (st0.opt || {}) : ((st0.optPer || {})[String(cmx.uid)] || {});
       const pad = (a) => { const r = (a || e8()).slice(); while (r.length < 8) r.push(''); return r; };
-      mems.push({ pos, idx, uid: cmx.uid, name: cmx.name, aimHp: spec.crit === 'hp' || (spec.crit !== 'eff' && (m0.aim != null ? m0.aim : sv.aim) === 'hp'), w: m0.weight != null ? Number(m0.weight) : 1, mode: m0.mode, skill: m0.skill, skSv: idx === st0.libSel ? String((st0.goal || {}).skill || '0') : (sv.skill != null ? sv.skill : swDefSkill(cmx)), slotMain: m0.slotMain, slotSet: m0.slotSet, focus: m0.focus || (Array.isArray(sv.focus) ? sv.focus.slice() : []), fw: m0.fw || sv.fw || {}, what: m0.what,
+      mems.push({ pos, idx, uid: cmx.uid, name: cmx.name, aimHp: spec.crit === 'hp' || (spec.crit !== 'eff' && (m0.aim != null ? m0.aim : sv.aim) === 'hp'), w: m0.weight != null ? Number(m0.weight) : 1, mode: m0.mode, skill: m0.skill, skSv: idx === st0.libSel ? String((st0.goal || {}).skill || '0') : (sv.skill != null ? sv.skill : swDefSkill(cmx)), slotMain: m0.slotMain, slotSet: m0.slotSet, aimEff: spec.crit === 'eff' || (spec.crit !== 'hp' && (m0.aim != null ? m0.aim : sv.aim) === 'eff'), focus: m0.focus || (Array.isArray(sv.focus) ? sv.focus.slice() : []), fw: m0.fw || sv.fw || {}, what: m0.what,
         min: pad(m0.min || sv.min), max: pad(m0.max || sv.max), effMin: (m0.effMin || sv.effMin || ['', '']).slice(), effMax: (m0.effMax || sv.effMax || ['', '']).slice(), artMain: m0.artMain || sv.artMain || {} });
     }
     { const kt = mems.filter((m) => lib[m.idx].cat && !lib[m.idx].wa).map((m) => m.name); if (kt.length) notes.push('Aus „Alle Monster“, nicht aus deinem Konto: ' + kt.join(', ')); }
@@ -5172,7 +5176,7 @@ class Component extends DCLogic {
       const sf = noOrder ? [] : mems.filter((m, i) => m.pos > 1 && m.focus.some((j) => Number(j) === 3));
       sf.forEach((m) => { if (!Array.isArray(m.fw)) m.focus = m.focus.filter((j) => Number(j) !== 3); else m.focus = []; });
       if (sf.length) notes.push('SPD-Fokus nicht beachtet bei ' + sf.map((m) => m.name).join(', ') + ' (Tempo kommt aus der Reihenfolge)');
-      const fl = spec.crit === 'eff' || spec.crit === 'hp' ? [] : mems.filter((m) => m.focus.length && !m.aimHp && m.mode !== 'dmg').map((m) => m.name + ' (' + m.focus.map((j) => NM[Number(j)]).join('/') + ')');
+      const fl = spec.crit === 'eff' || spec.crit === 'hp' ? [] : mems.filter((m) => m.focus.length && !m.aimHp && !m.aimEff && m.mode !== 'dmg').map((m) => m.name + ' (' + m.focus.map((j) => NM[Number(j)]).join('/') + ')');
       if (fl.length) notes.push('nach eigenem Fokus gewertet: ' + fl.join(', ')); }
     const skNote = () => { const l = mems.filter((m) => m.skUsed != null).map((m) => m.name + ' ' + (m.skUsed + 1)); if (l.length) notes.push('Schadensfähigkeit: ' + l.join(', ')); };
     const tm = { solo: 0, seq: 0, coord: 0 };
@@ -5194,17 +5198,18 @@ class Component extends DCLogic {
     const critEff = spec.crit === 'eff', critHp = spec.crit === 'hp';
     { const hm = mems.filter((m) => m.aimHp).map((m) => m.name); if (critHp) notes.push('Bewertet nach effektiver HP (HP und DEF)'); else if (hm.length) notes.push('Ziel Überleben (effektive HP): ' + hm.join(', ')); }
     if (critEff) notes.push('Bewertet nach Runeneffizienz (ohne Prüfung, ob die Werte zum Monster passen)');
+    else { const em = mems.filter((m) => m.aimEff).map((m) => m.name); if (em.length) notes.push('Ziel Effizienz (Runeneffizienz): ' + em.join(', ')); }
     // Wichtigkeit: deutlich abgestufte Gewichte, das wichtigere Monster gibt praktisch nie etwas für ein unwichtigeres her
     const prio = Array.isArray(spec.prio) ? mems.map((m, i) => i).sort((a, b) => { const q = (i) => { const k = spec.prio.indexOf(mems[i].idx); return k < 0 ? 1e6 : k; }; return q(a) - q(b) || a - b; }) : null;
     const PW = mems.map((m, i) => (prio ? Math.pow(n > 6 ? 6 : 20, -prio.indexOf(i)) : m.w)), PB = mems.map((m) => (prio ? 10 : m.w * 10));   // PB: jedes zugeteilte Monster zählt mehr als jede Wertung
     // Wert eines Kandidaten (0..1 relativ zum besten Einzelergebnis des Monsters)
-    const valOf = (mem, c) => (critEff ? c.eff / Math.max(1, mem.refEff) : mem.aimHp ? c.ehp / Math.max(1, mem.refEhp) : mem.useDmg ? (c.dmgA || 0) / mem.refDmg : 1 + (c.sc - mem.refSc) / (Math.abs(mem.refSc) + 1e-9));
+    const valOf = (mem, c) => (mem.aimEff ? c.eff / Math.max(1, mem.refEff) : mem.aimHp ? c.ehp / Math.max(1, mem.refEhp) : mem.useDmg ? (c.dmgA || 0) / mem.refDmg : 1 + (c.sc - mem.refSc) / (Math.abs(mem.refSc) + 1e-9));
     // ---- Eine Suche für ein Monster (alle Kerne), Ergebnis als kompakte Kandidaten ----
     const runMember = async (i, c) => {
       const mem = mems[i]; nRuns++;
       const o = { ...keep.opt, ...(spec.opts || {}), maxBuilds: (spec.opts && spec.opts.maxBuilds) || 400, min: mem.min.slice(), max: mem.max.slice(), effMin: mem.effMin.slice(), effMax: mem.effMax.slice(), artMain: mem.artMain, force: [] };
       if (fixd.length && !noOrder && o.teamEx !== false) o.exMons = (o.exMons || []).concat(fixd.map((f) => f.uid));   // auch Runen, die feste Monster im Spiel tragen, bleiben dort (wie bei „Aktuelles Team“)
-      if (mem.focus) o.focus = critEff || mem.aimHp ? [] : mem.focus; if (mem.fw) o.fw = mem.fw; if (mem.what) o.what = { ...(keep.opt.what || {}), ...mem.what };
+      if (mem.focus) o.focus = mem.aimEff || mem.aimHp ? [] : mem.focus; if (mem.fw) o.fw = mem.fw; if (mem.what) o.what = { ...(keep.opt.what || {}), ...mem.what };
       const S = enter(mem, o);
       const cmx = S.lib[mem.idx], b3 = Number(cmx.base[3]) || 0;
       // Speed-Fenster (wie „Min/Max-SPD“): strikt schneller als der Nachfolger, strikt langsamer als der Vorgänger
@@ -5214,7 +5219,7 @@ class Component extends DCLogic {
       if (c.minEff != null) { const mn = Math.max(0, Math.floor(c.minEff / ctx.buff - b3 * ctx.bon + 1e-9) + 1); if (mn > (Number(o.min[3]) || 0)) o.min[3] = String(mn); }
       if (c.maxEff != null) { const mx = Math.max(0, Math.ceil(c.maxEff / ctx.buff - b3 * ctx.bon - 1e-9) - 1); const cur = Number(o.max[3]); o.max[3] = String(cur > 0 ? Math.min(cur, mx) : mx); }
       if (Number(o.max[3]) > 0 && Number(o.min[3]) > Number(o.max[3]) && String(o.max[3]) !== '') return { cands: [], reason: 'Speed-Fenster leer: SPD mindestens ' + o.min[3] + ' und höchstens ' + o.max[3] + ' (Reihenfolge im Team)' };
-      const hl = { st: S, cx: mem.cx, crit: critEff ? 'eff' : mem.aimHp ? 'hp' : '', own: ownMap, exRunes: { ...LOCK.exRunes, ...(c.exRunes || {}) }, exArts: { ...LOCK.exArts, ...(c.exArts || {}) }, exRels: { ...LOCK.exRels, ...(c.exRels || {}) } };
+      const hl = { st: S, cx: mem.cx, crit: mem.aimEff ? 'eff' : mem.aimHp ? 'hp' : '', own: ownMap, exRunes: { ...LOCK.exRunes, ...(c.exRunes || {}) }, exArts: { ...LOCK.exArts, ...(c.exArts || {}) }, exRels: { ...LOCK.exRels, ...(c.exRels || {}) } };
       await this.optRun(hl);
       if (hl.R && hl.R.effMiss && !mem.effMiss) { mem.effMiss = 1; notes.push('⚠ ' + mem.name + ': Weil bei RES, ACC und CD Grenzen eingetragen sind, wurde die Runeneffizienz nur aus den nach Schaden gefundenen Builds gewählt'); }
       const R = hl.R, withAR = o.withAR !== false, Dm = this.dmgCtxAR(withAR, undefined, mem.cx), base = cmx.base.map(Number);
@@ -5438,7 +5443,7 @@ class Component extends DCLogic {
       const alts = [c.combo]; const seenA = new Set([c.ids.join(',')]);
       for (const x of pools[i]) { if (alts.length >= 400) break; const k = x.ids.join(','); if (seenA.has(k)) continue; if (!(x.spd < hi - 1e-9 && x.spd > lo + 1e-9)) continue; if (x.ids.some((id) => others.has(id))) continue; seenA.add(k); alts.push(x.combo); }
       return Object.defineProperty({ name: m.name, idx: m.idx, uid: m.uid, ok: reasons.length === 0, reasons, runes: c.runes, arts: c.arts, rel: c.rel, stats: c.t.map((v) => Math.round(v)), spd: Math.round(c.spd * 100) / 100,
-        dmg: c.dmg != null ? Math.round(c.dmg) : null, dmgA: c.dmgA != null ? Math.round(c.dmgA) : null, eff: Math.round(c.eff * 10) / 10, ehp: Math.round(c.ehp), dmgPct: c.dmg != null && m.hp ? Math.round(c.dmg / m.hp * 1000) / 10 : null, enemy: m.enemy, value: Math.round(c.v * 1000) / 1000, set: c.title, combo: c.combo, alts, base: lib[m.idx].base.map(Number), weight: m.w, mode: critEff ? 'eff' : m.aimHp ? 'hp' : m.useDmg ? 'dmg' : 'focus' }, 'cx', { value: m.cx, enumerable: false });
+        dmg: c.dmg != null ? Math.round(c.dmg) : null, dmgA: c.dmgA != null ? Math.round(c.dmgA) : null, eff: Math.round(c.eff * 10) / 10, ehp: Math.round(c.ehp), dmgPct: c.dmg != null && m.hp ? Math.round(c.dmg / m.hp * 1000) / 10 : null, enemy: m.enemy, value: Math.round(c.v * 1000) / 1000, set: c.title, combo: c.combo, alts, base: lib[m.idx].base.map(Number), weight: m.w, mode: m.aimEff ? 'eff' : m.aimHp ? 'hp' : m.useDmg ? 'dmg' : 'focus' }, 'cx', { value: m.cx, enumerable: false });
     });
     const dupes = !disjoint(fin);
     const res = { ok: okAll && members.every((x) => x.ok), method: how, teamValue: Math.round(teamVal(fin) * 10000) / 10000, orderOk: chainOk(fin), noDuplicates: !dupes, members, noOrder, crit: critEff ? 'eff' : critHp ? 'hp' : 'dmg', unsat: members.map((x, i) => (x.runes ? null : { member: mems[i].pos, name: x.name, reason: (x.reasons || [])[0] || 'keine Lösung' })).filter(Boolean), notes,
@@ -5562,7 +5567,7 @@ class Component extends DCLogic {
     out.tmResHasInfo = true;
     out.tmResRows = ms.map((m) => { const u = lib[m.idx] || {}; const bad = m.reasons && m.reasons.length; const sel = st.libSel === m.idx;
       return { name: m.name, tile: swTile(u.mid, 24, 5), txt: swTxt(u.mid, '?'), line: (m.set ? String(m.set).replace(/ · Alternative \d+$/, '') : (bad ? 'kein Build' : '–')) + ((m.arts || []).length ? ' · Artefakte' : '') + (m.rel ? ' · Relikt' : ''),
-        spd: m.stats ? m.stats[3] + ' SPD' : '–', spdK: m.spd != null ? 'im Kampf ' + Math.round(m.spd) : '', dmg: m.mode === 'hp' ? (m.ehp != null ? fmt(m.ehp) + ' E-HP' : '–') : r.crit === 'eff' ? (m.eff != null ? 'Runenwert ' + String(m.eff).replace('.', ',') : '–') : m.dmg != null ? fmt(m.dmg) + ' Krit' : '–', dmgA: m.mode === 'hp' ? 'hält aus' : r.crit === 'eff' ? (m.eff != null ? 'Durchschnitt' : '') : m.dmgA != null ? 'im Schnitt ' + fmt(m.dmgA) : '', col: bad ? '#f0b45a' : '#e6e9ef',
+        spd: m.stats ? m.stats[3] + ' SPD' : '–', spdK: m.spd != null ? 'im Kampf ' + Math.round(m.spd) : '', dmg: m.mode === 'hp' ? (m.ehp != null ? fmt(m.ehp) + ' E-HP' : '–') : m.mode === 'eff' || r.crit === 'eff' ? (m.eff != null ? 'Runenwert ' + String(m.eff).replace('.', ',') : '–') : m.dmg != null ? fmt(m.dmg) + ' Krit' : '–', dmgA: m.mode === 'hp' ? 'hält aus' : m.mode === 'eff' || r.crit === 'eff' ? (m.eff != null ? 'Durchschnitt' : '') : m.dmgA != null ? 'im Schnitt ' + fmt(m.dmgA) : '', col: bad ? '#f0b45a' : '#e6e9ef',
         warn: bad ? m.reasons.map(nice).join(', ') : '', hasWarn: !!bad,
         rowSt: 'flex: 1 1 300px; max-width: 460px; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto auto; align-items: center; gap: 3px 8px; padding: 4px 6px; border-radius: 6px; cursor: pointer; border: 1px solid #1d3a2b; background: ' + (sel ? '#1f3a2b' : 'transparent'),
         pick: () => this.tmShow(m.idx), equip: (e) => { if (e && e.stopPropagation) e.stopPropagation(); if (m.combo && m.idx != null) { this.equipCombo(m.idx, m.combo); this.setState({ prepNote: m.name + ' ausgerüstet (Deck „Optimiert“).' }); } } }; });
@@ -6036,8 +6041,8 @@ class Component extends DCLogic {
       optFocusW: (o.focus || []).map((i) => { const w = (o.fw && o.fw[i] != null) ? Number(o.fw[i]) : 1.5; return { label: LABELS[i].replace(' %', ''), col: ['#3fb86a', '#e5533d', '#e8924a', '#4a90e5', '#2ec4b6', '#b06cf0', '#e0569a', '#e5c13d'][i], val: w.toFixed(1), set: (e) => setOpt('fw', { ...(o.fw || {}), [i]: Number(e.target.value) }) }; }),
       optFocusAll: () => { const f = o.focus || []; const all = LABELS.length > 0 && LABELS.every((_, i) => f.indexOf(i) >= 0); setOpt('focus', all ? [] : LABELS.map((_, i) => i)); },
       optFocusAllText: LABELS.every((_, i) => (o.focus || []).indexOf(i) >= 0) ? 'Alle abwählen' : 'Alle anwählen',
-      aimDmg: () => setOpt('aim', ''), aimHp: () => setOpt('aim', 'hp'), aimDmgSt: this.tmMSt(o.aim !== 'hp'), aimHpSt: this.tmMSt(o.aim === 'hp'), aimDim: o.aim === 'hp' ? 'opacity: 0.4; ' : '',
-      aimTxt: o.aim === 'hp' ? 'Sucht die höchste effektive HP aus HP und DEF. Die Fokus-Werte zählen dabei nicht.' : 'Werte, nach denen die Suche sortiert (beliebig viele). Für jeden gewählten Wert erscheint ein Regler für die Gewichtung.',
+      aimDmg: () => setOpt('aim', ''), aimHp: () => setOpt('aim', 'hp'), aimEff: () => setOpt('aim', 'eff'), aimEffSt: this.tmMSt(o.aim === 'eff'), aimDmgSt: this.tmMSt(o.aim !== 'hp' && o.aim !== 'eff'), aimHpSt: this.tmMSt(o.aim === 'hp'), aimDim: o.aim === 'hp' || o.aim === 'eff' ? 'opacity: 0.4; ' : '',
+      aimTxt: o.aim === 'eff' ? 'Sucht die höchste Runeneffizienz. Die Fokus-Werte zählen dabei nicht.' : o.aim === 'hp' ? 'Sucht die höchste effektive HP aus HP und DEF. Die Fokus-Werte zählen dabei nicht.' : 'Werte, nach denen die Suche sortiert (beliebig viele). Für jeden gewählten Wert erscheint ein Regler für die Gewichtung.',
       optFocusChips: LABELS.map((l, i) => { const on = (o.focus || []).indexOf(i) >= 0; return { label: l.replace(' %', ''), pick: () => { const f = o.focus || []; setOpt('focus', on ? f.filter((x) => x !== i) : f.concat([i])); }, style: 'min-height: 28px; padding: 0 10px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid ' + (on ? '#ffcf70' : '#343d4e') + '; background: ' + (on ? '#4a3516' : 'transparent') + '; color: ' + (on ? '#ffcf70' : '#c4ccd9') }; }),
       optExSetOptions: [{ value: '', label: 'Set wählen …' }].concat(Object.keys(this.SETN).filter((k) => k !== '25' && (o.exSets || []).indexOf(k) < 0).map((k) => ({ value: k, label: this.SETN[k] }))),
       addOptExSet: (e) => { const v = e.target.value; if (v) setOpt('exSets', (o.exSets || []).concat([v])); },
@@ -11334,22 +11339,23 @@ const label = dE ? dE.name + ' · HP ' + dE.hp + ' · DEF ' + dE.def + ' · SPD 
     const ordIdx = combosAll.map((g, i) => i).filter((i) => !kombSel.length || kombSel.indexOf(combosAll[i].k) >= 0);
     // Standard ohne eigenen Fokus: bester Schaden im Schnitt (mit Kritrate) zuerst. Team-Ergebnis behält seine Reihenfolge (gewähltes Build vorn)
     const stdHp = !sortKey && (st.opt || {}).aim === 'hp' && !(this._opt && this._opt.tmBlock);
-    const stdDmg = !sortKey && !stdHp && (st.opt || {}).aim !== 'hp' && !((st.opt || {}).focus || []).length && !!(this._dmgCtx && this._dmgCtx.ok) && !(this._opt && this._opt.tmBlock);
-    if (sortKey || stdDmg || stdHp) {
+    const stdEff = !sortKey && (st.opt || {}).aim === 'eff' && !(this._opt && this._opt.tmBlock);
+    const stdDmg = !sortKey && !stdHp && !stdEff && (st.opt || {}).aim !== 'hp' && !((st.opt || {}).focus || []).length && !!(this._dmgCtx && this._dmgCtx.ok) && !(this._opt && this._opt.tmBlock);
+    if (sortKey || stdDmg || stdHp || stdEff) {
       const bsK = cm.base.map((x) => Number(x) || 0), DcK = this._dmgCtx, ADk = this._artDmg;
       const effK = (g) => { if (!g.t) return [0, 0]; return swEff(swEffW(DcK), [0, 1, 2, 3, 4, 5, 6, 7].map((q) => fightFrom(q, adjT(q, gT(g, q)))), ((this._teamCtx || {}).elCr || 0) + ((DcK || {}).crS || 0)); };
       const dmgK = (g) => { if (!(DcK && DcK.ok && g.t)) return 0; const am = g.artMod; let D = DcK;
         if (am && ADk) D = this.dmgCtxMod(DcK, ADk, am);
         return (stdDmg ? swDmgAvg : swDmg)(D, bsK, g.t); };
       const tgtK = Number(st.optTarget) || 0;
-      const valK = combosAll.map((g) => (sortKey === 'target' ? (() => { const dv = dmgK(g); return dv >= tgtK ? 1e12 + ((g.t && g.t[3]) || 0) : dv; })() : (sortKey === 'dmg' || stdDmg) ? dmgK(g) : sortKey === 'edmg' ? effK(g)[0] : (sortKey === 'ehp' || stdHp) ? effK(g)[1] : sortKey === 'qual' ? (g.q || 0) : ((g.t && g.t[SORT_STAT[sortKey]]) || 0)));
+      const valK = combosAll.map((g) => (sortKey === 'target' ? (() => { const dv = dmgK(g); return dv >= tgtK ? 1e12 + ((g.t && g.t[3]) || 0) : dv; })() : (sortKey === 'dmg' || stdDmg) ? dmgK(g) : sortKey === 'edmg' ? effK(g)[0] : (sortKey === 'ehp' || stdHp) ? effK(g)[1] : (sortKey === 'qual' || stdEff) ? (g.q || 0) : ((g.t && g.t[SORT_STAT[sortKey]]) || 0)));
       ordIdx.sort((x, y) => valK[y] - valK[x]);
     }
     const optRes2 = { length: ordIdx.length };
     const optPer = st.optResList ? 20 : 4;
     const optPgN = Math.max(1, Math.ceil(optRes2.length / optPer));
     const optPg = Math.min(optPgN - 1, Math.max(0, st.optPage || 0));
-    const optSortOptions = [{ value: '', label: (st.opt || {}).aim === 'hp' ? 'Standard (Überleben)' : ((st.opt || {}).focus || []).length ? 'Standard (Fokus-Werte)' : 'Standard (Schaden im Schnitt)' }, { value: 'dmg', label: 'Schaden bei Krit (höchster)' }, { value: 'target', label: 'Zielschaden erreicht, dann Speed' }, { value: 'qual', label: 'Runenqualität (Summe)' }, { value: 'edmg', label: 'Effektiver Schaden' }, { value: 'ehp', label: 'Effektive HP (tanky)' }].concat(['HP', 'ATK', 'DEF', 'SPD', 'CR', 'CD', 'RES', 'ACC'].map((l) => ({ value: l.toLowerCase(), label: l + ' (höchster)' })));
+    const optSortOptions = [{ value: '', label: (st.opt || {}).aim === 'eff' ? 'Standard (Runeneffizienz)' : (st.opt || {}).aim === 'hp' ? 'Standard (Überleben)' : ((st.opt || {}).focus || []).length ? 'Standard (Fokus-Werte)' : 'Standard (Schaden im Schnitt)' }, { value: 'dmg', label: 'Schaden bei Krit (höchster)' }, { value: 'target', label: 'Zielschaden erreicht, dann Speed' }, { value: 'qual', label: 'Runenqualität (Summe)' }, { value: 'edmg', label: 'Effektiver Schaden' }, { value: 'ehp', label: 'Effektive HP (tanky)' }].concat(['HP', 'ATK', 'DEF', 'SPD', 'CR', 'CD', 'RES', 'ACC'].map((l) => ({ value: l.toLowerCase(), label: l + ' (höchster)' })));
     // „Ziel übernehmen“: nötige SPD und nötigen Schaden aus dem Ziel in die nächste Suche eintragen
     // Min-Speed nach Team-Reihenfolge: das letzte Monster muss schneller sein als der schnellste Gegner, jedes frühere schneller als das Nächste in der Reihenfolge
     // Für die Team-Optimierung (optTeam): Speed-Rechnung wie bei „Min/Max-SPD“ (Gesamt-SPD + Basis × Turm-Bonus) × Buff, schnellster Gegner, Soll-Schaden
