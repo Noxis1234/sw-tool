@@ -8,7 +8,7 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d = json.load(open(sys.argv[1], encoding="utf-8"))
 cache = sys.argv[2]; os.makedirs(cache, exist_ok=True)
 BASE = "https://swarfarm.com/static/herders/images/"
-HEAD = {"User-Agent": "SW-Run-Planer/1 (privates Hobbyprojekt, nicht kommerziell)"}
+HEAD = {"User-Agent": "python-client/1"}
 SIZE = 32
 
 def hole(rel):

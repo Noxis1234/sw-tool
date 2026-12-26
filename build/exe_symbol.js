@@ -12,6 +12,6 @@ const fs = require('fs'), path = require('path');
   R.Resource.IconGroupEntry.fromEntries(res.entries).forEach((g) => R.Resource.IconGroupEntry.replaceIconsForResource(res.entries, g.id, g.lang, ico.icons.map((i) => i.data)));
   const v = R.Resource.VersionInfo.fromEntries(res.entries)[0], n = ver.split('.').map(Number); while (n.length < 4) n.push(0);
   v.setFileVersion(...n); v.setProductVersion(...n);
-  v.getAllLanguagesForStringValues().forEach((l) => v.setStringValues(l, { FileDescription: 'SW Run-Planer', ProductName: 'SW Run-Planer', InternalName: 'SW-Run-Planer', OriginalFilename: 'SW-Run-Planer.exe', FileVersion: ver, ProductVersion: ver, CompanyName: '', LegalCopyright: '' }));
+  v.getAllLanguagesForStringValues().forEach((l) => v.setStringValues(l, { FileDescription: 'SW-Tool', ProductName: 'SW-Tool', InternalName: 'SW-Tool', OriginalFilename: 'SW-Tool.exe', FileVersion: ver, ProductVersion: ver, CompanyName: '', LegalCopyright: '' }));
   v.outputToResourceEntries(res.entries); res.outputResource(pe); fs.writeFileSync(exe, Buffer.from(pe.generate()));
 })().catch((e) => { console.error(e); process.exit(1); });

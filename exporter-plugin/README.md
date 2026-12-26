@@ -1,6 +1,6 @@
 # Exporter plugin: SW-Tool
 
-Optional add-on for the [Summoners War Exporter](https://github.com/Xzandro/sw-exporter). With it, new items show up in the SW Run-Planer while you play.
+Optional add-on for the [Summoners War Exporter](https://github.com/Xzandro/sw-exporter). With it, new items show up in the SW-Tool while you play.
 
 The exporter's own *LiveSync* plugin does not recognize the current Dimension Hole results and some rune upgrades. This plugin adds:
 
@@ -17,7 +17,7 @@ You do not need it to import your account. Live updates work in the desktop app 
    If you still have the older `DimensionHoleLive.js` there, delete it. It is replaced by this file.
 3. Restart the exporter. **SW-Tool** now appears in the plugin settings.
 4. Enable **LiveSync** there as well. Dimension Hole drops and rune upgrades are only reported while LiveSync is enabled. Summons work without it.
-5. In the SW Run-Planer, open *Options* and choose the exporter's JSON file or folder. New items then appear on the start page.
+5. In the SW-Tool, open *Options* and choose the exporter's JSON file or folder. New items then appear on the start page.
 
 ## Troubleshooting
 

@@ -9,7 +9,7 @@
 const fs = require('fs'), path = require('path');
 let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require(require('child_process').execSync('npm root -g').toString().trim() + '/playwright')); }
 const root = path.dirname(__dirname), A = process.argv.slice(2), opt = (n) => { const i = A.indexOf(n); return i < 0 ? null : A[i + 1]; };
-const neu = path.resolve(A[0] && !A[0].startsWith('--') ? A[0] : path.join(root, 'dist', 'SW-Run-Planer.html')), alt = opt('--alt'), daten = opt('--daten'), nur = opt('--nur'), alle = A.includes('--alle');
+const neu = path.resolve(A[0] && !A[0].startsWith('--') ? A[0] : path.join(root, 'dist', 'SW-Tool.html')), alt = opt('--alt'), daten = opt('--daten'), nur = opt('--nur'), alle = A.includes('--alle');
 const [teil, teile] = (opt('--teil') || '1/1').split('/').map(Number);
 
 // Seiten: [Name, Zustand]. Die Knöpfe darauf findet der Durchlauf selbst.
@@ -82,7 +82,7 @@ async function lauf(br, file, lang, voll, wort) {
   Object.values(D).forEach((v) => (v.match(W) || []).forEach((w) => en.add(w.toLowerCase())));
   Object.keys(D).forEach((k) => (k.replace(/^\w+::/, '').match(W) || []).forEach((w) => { if (!en.has(w.toLowerCase())) de.add(w.toLowerCase()); }));
   const dun = new Set(); fs.readdirSync(path.join(root, 'daten', 'dungeons')).filter((f) => f.endsWith('.json')).forEach((f) => (function geh(o, k) { if (typeof o === 'string') { if (k === 'name' || k === 'dungeon') (o.match(W) || []).forEach((w) => dun.add(w.toLowerCase())); } else if (o && typeof o === 'object') for (const a in o) geh(o[a], Array.isArray(o) ? k : a); })(JSON.parse(fs.readFileSync(path.join(root, 'daten', 'dungeons', f), 'utf8'))));
-  const erlaubt = /SW Run-Planer|SW-Run-Planer|Sprache \/ Language|^Deutsch$|^Hell Lady$/g;
+  const erlaubt = /SW-Tool|SW-Tool|Sprache \/ Language|^Deutsch$|^Hell Lady$/g;
   const br = await chromium.launch(); let schlecht = 0;
   for (const voll of [false, true]) {
     if (voll && !daten || nur && nur !== (voll ? 'voll' : 'leer')) continue;

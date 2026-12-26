@@ -11,7 +11,7 @@ cache = sys.argv[2]; os.makedirs(cache, exist_ok=True)
 min_stars = int(sys.argv[3]) if len(sys.argv) > 3 else 3
 alle = len(sys.argv) > 4 and sys.argv[4] == "alle"   # 4. Argument "alle": auch nicht erweckte Formen und Gegner
 BASE = "https://swarfarm.com/static/herders/images/monsters/"
-HEAD = {"User-Agent": "SW-Run-Planer/1 (privates Hobbyprojekt, nicht kommerziell)"}
+HEAD = {"User-Agent": "python-client/1"}
 TILE, COLS = 56, 40
 PAUSE = 0.35
 

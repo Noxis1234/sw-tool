@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>SW Run-Planer</title>
+<title>SW-Tool</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -96,7 +96,7 @@ input,select{font-family:inherit}
 
 <!-- Seitenleiste -->
 <aside class="noscr" style="flex: 0 0 78px; box-sizing: border-box; position: sticky; top: 0; align-self: flex-start; height: calc(100vh / var(--swz, 1)); overflow-x: hidden; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; background: #0d1016; border-right: 1px solid #1e2431">
-<button type="button" onClick="{{ goHome }}" aria-label="Start" title="Start · SW Run-Planer" style="border: 0; cursor: pointer; {{ homeRing }}width: 42px; height: 42px; border-radius: 12px; margin-bottom: 10px; background: linear-gradient(135deg, #4f56d6, #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; letter-spacing: 0.5px; color: #fff; flex: 0 0 auto">SW</button>
+<button type="button" onClick="{{ goHome }}" aria-label="Start" title="Start · SW-Tool" style="border: 0; cursor: pointer; {{ homeRing }}width: 42px; height: 42px; border-radius: 12px; margin-bottom: 10px; background: linear-gradient(135deg, #4f56d6, #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; letter-spacing: 0.5px; color: #fff; flex: 0 0 auto">SW</button>
 <button type="button" class="sbn" title="Monster" onClick="{{ goMondex }}" style="{{ navMondexStyle }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Monster</span></button>
 <button type="button" class="sbn" title="Optimizer" onClick="{{ goMonster }}" style="{{ navMonsterStyle }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Optimizer</span></button>
 <button type="button" class="sbn" title="Speed/Ticks" onClick="{{ goTeam }}" style="{{ navTeamStyle }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.500-6s6.500 2.4 6.500 6"/><circle cx="17" cy="9" r="2.800"/><path d="M17 14c2.800 0 4.500 2 4.500 5"/></svg><span>Speed/Ticks</span></button>
@@ -1561,7 +1561,7 @@ input,select{font-family:inherit}
 </div>
 <sc-if value="{{ diagHas }}" hint-placeholder-val="{{ false }}"><textarea hint-nt="1" readonly style="box-sizing: border-box; width: 100%; height: 220px; padding: 8px; border-radius: 8px; border: 1px solid #343d4e; background: #0b0e13; color: #c4ccd9; font: 12px/1.4 monospace">{{ diagText }}</textarea></sc-if>
 </section></sc-if>
-<section data-tour="cred" style="background: #161a22; border: 1px solid #262d3a; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: baseline; gap: 8px"><div style="font-size: 15px; font-weight: 700">Credits</div><span style="font-size: 12px; color: #8b95a7">SW Run-Planer {{ appVersion }}</span></div>
+<section data-tour="cred" style="background: #161a22; border: 1px solid #262d3a; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: baseline; gap: 8px"><div style="font-size: 15px; font-weight: 700">Credits</div><span style="font-size: 12px; color: #8b95a7">SW-Tool {{ appVersion }}</span></div>
 <div style="display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: 13px"><span style="flex: 0 0 170px; color: #a9b3c4">Monster-Daten und Bilder</span><span style="flex: 1 1 200px; min-width: 0">SWARFARM (swarfarm.com)</span></div>
 <div style="display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: 13px"><span style="flex: 0 0 170px; color: #a9b3c4">Import deiner Daten</span><span style="flex: 1 1 200px; min-width: 0">Summoners War Exporter</span></div>
 <div style="display: flex; gap: 4px 12px; flex-wrap: wrap; font-size: 13px"><span style="flex: 0 0 170px; color: #a9b3c4">Saison-Skins</span><span style="flex: 1 1 200px; min-width: 0">Ankündigungen von Com2uS und eine Liste aus der Reddit-Community</span></div>
@@ -3221,7 +3221,7 @@ function swTour(app, mode) {
   window.addEventListener('keydown', key, true); window.addEventListener('resize', draw);
   if (mode === 'ask') {
     const LB = (l, t) => { const on = window.swLang() === l; return '<button type="button" data-lang="' + l + '" lang="' + l + '" aria-pressed="' + on + '" style="min-height:32px;padding:0 12px;border-radius:8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;border:1px solid ' + (on ? '#f2b441' : '#343d4e') + ';background:' + (on ? '#2a2415' : 'transparent') + ';color:' + (on ? '#ffcf70' : '#c4ccd9') + '">' + t + '</button>'; };
-    const ask = () => { el.innerHTML = '<div style="position:absolute;inset:0;background:#05070bc7;display:flex;align-items:center;justify-content:center;padding:16px"><div role="dialog" aria-modal="true" aria-label="' + T('Willkommen') + '" style="width:min(460px,100%);box-sizing:border-box;background:#171c25;border:1px solid #f2b441;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 40px #000c"><div role="group" aria-label="Sprache / Language" style="display:flex;justify-content:flex-end;gap:6px">' + LB('de', 'Deutsch') + LB('en', 'English') + '</div><div style="font-size:20px;font-weight:700">' + T('Willkommen beim SW Run-Planer') + '</div><div>' + T('Das Programm hilft dir bei Summoners War: Runen bewerten, Monster und Teams optimieren, Speed planen und Beschwörungen festhalten.') + '</div><div>' + T('Möchtest du eine kurze Einführung? Sie dauert etwa 2 bis 3 Minuten, du kannst sie jederzeit beenden.') + '</div><div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">' + B('end', 'Nein, danke') + B('start', 'Einführung starten', true) + '</div><div style="font-size:12px;color:#a9b3c4">' + T('Du findest sie später auch unter „Optionen“.') + '</div></div></div>'; };
+    const ask = () => { el.innerHTML = '<div style="position:absolute;inset:0;background:#05070bc7;display:flex;align-items:center;justify-content:center;padding:16px"><div role="dialog" aria-modal="true" aria-label="' + T('Willkommen') + '" style="width:min(460px,100%);box-sizing:border-box;background:#171c25;border:1px solid #f2b441;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 40px #000c"><div role="group" aria-label="Sprache / Language" style="display:flex;justify-content:flex-end;gap:6px">' + LB('de', 'Deutsch') + LB('en', 'English') + '</div><div style="font-size:20px;font-weight:700">' + T('Willkommen beim SW-Tool') + '</div><div>' + T('Das Programm hilft dir bei Summoners War: Runen bewerten, Monster und Teams optimieren, Speed planen und Beschwörungen festhalten.') + '</div><div>' + T('Möchtest du eine kurze Einführung? Sie dauert etwa 2 bis 3 Minuten, du kannst sie jederzeit beenden.') + '</div><div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap">' + B('end', 'Nein, danke') + B('start', 'Einführung starten', true) + '</div><div style="font-size:12px;color:#a9b3c4">' + T('Du findest sie später auch unter „Optionen“.') + '</div></div></div>'; };
     ask(); el.querySelector('[data-k="start"]').focus();
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (!b || b.dataset.lang === window.swLang()) return; app.setLang(b.dataset.lang); ask(); el.querySelector('[data-lang="' + b.dataset.lang + '"]').focus(); });
   } else go(0);
@@ -5826,7 +5826,7 @@ class Component extends DCLogic {
     this._diagMsg = 'Diagnose läuft … bitte ca. 40 Sekunden nichts anklicken.'; this._diagText = ''; this.setState({});
     try {
       const nav = performance.getEntriesByType('navigation')[0] || {};
-      L('SW Run-Planer ' + (window.SW_VERSION || '?') + ' (Rust-Variante) · ' + new Date().toLocaleString('de-DE'));
+      L('SW-Tool ' + (window.SW_VERSION || '?') + ' (Rust-Variante) · ' + new Date().toLocaleString('de-DE'));
       L('Start: Seite bereit nach ' + Math.round(nav.domInteractive || 0) + ' ms, fertig geladen nach ' + Math.round(nav.loadEventEnd || 0) + ' ms');
       L('Fenster ' + innerWidth + '×' + innerHeight + ' · devicePixelRatio ' + devicePixelRatio + ' · Bildschirm ' + screen.width + '×' + screen.height);
       L('Kerne: ' + (window.SW_CORES || '?') + ' (WebKit meldet ' + navigator.hardwareConcurrency + ') · Runen geladen: ' + ((this._rpool || []).length));
@@ -9743,7 +9743,7 @@ lmT: r[6] ? (MAINN[r[6][0]] || 'Effekt').replace(/ %$/, '') : '–', lmV: r[6] ?
     const sel = st.esSel || {};
     const mon = (full) => (i) => { const o = { id: Number(lib[i].mid) || lib[i].mid, name: lib[i].name }; if (full) { const q = statsOf(i), a = toO(q.min, STN), b = toO(q.max, STN), c = toO(q.effMin, EFN), d = toO(q.effMax, EFN); if (Object.keys(a).length) o.min = a; if (Object.keys(b).length) o.max = b; if (Object.keys(c).length) o.effMin = c; if (Object.keys(d).length) o.effMax = d; } return o; };
     const pack = () => {
-      const out = { format: 'SW-Run-Planer', version: 3 }; let n = 0;
+      const out = { format: 'SW-Tool', version: 3 }; let n = 0;
       G.forEach((g) => { if (sel['g:' + g[0]]) { out[g[0]] = g[3](); n++; } });
       const add = (k, l) => { if (l.length) { out[k] = l; n += l.length; } };
       add('tierlisten', tls.filter((x) => sel[x.id]).map((x) => ({ name: x.l.name || 'Tierliste', stufen: x.l.rows.map((r) => ({ name: r.label, farbe: r.color, monster: r.items.map((q) => Number(q) || q) })) })));
@@ -9809,7 +9809,7 @@ lmT: r[6] ? (MAINN[r[6][0]] || 'Effekt').replace(/ %$/, '') : '–', lmV: r[6] ?
       esUnkOn: unk.length > 0, esUnk: 'Kennt diese Version nicht und überspringt sie: ' + unk.map((k) => k.slice(0, 30)).slice(0, 12).join(', '),
       esCopy: () => { if (!code) { msg('Kreuze erst oben an, was in den Code soll.', true); return; } copy(code, 'Code kopiert (' + code.length.toLocaleString('de-DE') + ' Zeichen).'); },
       esCopyT: () => { if (!packed) { msg('Kreuze erst oben an, was in den Text soll.', true); return; } copy(JSON.stringify(packed, null, 1), 'Als lesbaren Text kopiert. Er lässt sich genauso einfügen wie der Code.'); },
-      esTpl: () => copy(JSON.stringify({ format: 'SW-Run-Planer', version: 3, von: window.swT('Dein Name'), notiz: window.swT('Alle Bereiche sind freiwillig, lass weg, was du nicht brauchst.'), runen: { tier: { S: 100, A: 80, B: 60, C: 40, D: 20, N: 50 }, sets: { 13: 'S', 3: 'A' }, combos: [{ s: [8, 9, 10], b: 10 }] }, tierlisten: [{ name: window.swT('Beispiel'), stufen: [{ name: 'S', farbe: '#f26d6d', monster: ['Lushen', 'Verdehile'] }] }], teams: [{ name: window.swT('Beispiel-Team'), monster: [{ name: 'Lushen', min: { CR: 100 }, max: { SPD: 150 } }] }], decks: [{ name: window.swT('Beispiel-Deck'), monster: [{ name: 'Lushen' }, { name: 'Verdehile' }] }] }, null, 1), 'Vorlage kopiert. Sie ist normaler Text, den man bearbeiten und oben einfügen kann.'),
+      esTpl: () => copy(JSON.stringify({ format: 'SW-Tool', version: 3, von: window.swT('Dein Name'), notiz: window.swT('Alle Bereiche sind freiwillig, lass weg, was du nicht brauchst.'), runen: { tier: { S: 100, A: 80, B: 60, C: 40, D: 20, N: 50 }, sets: { 13: 'S', 3: 'A' }, combos: [{ s: [8, 9, 10], b: 10 }] }, tierlisten: [{ name: window.swT('Beispiel'), stufen: [{ name: 'S', farbe: '#f26d6d', monster: ['Lushen', 'Verdehile'] }] }], teams: [{ name: window.swT('Beispiel-Team'), monster: [{ name: 'Lushen', min: { CR: 100 }, max: { SPD: 150 } }] }], decks: [{ name: window.swT('Beispiel-Deck'), monster: [{ name: 'Lushen' }, { name: 'Verdehile' }] }] }, null, 1), 'Vorlage kopiert. Sie ist normaler Text, den man bearbeiten und oben einfügen kann.'),
       esApply: () => {
         if (!inO) return;
         const upd = {}, info = [], miss = [], pickd = inP.filter((x) => inSel[x.id] !== false);
@@ -9940,7 +9940,7 @@ lmT: r[6] ? (MAINN[r[6][0]] || 'Effekt').replace(/ %$/, '') : '–', lmV: r[6] ?
     const LK = ['swrp-rpool-v1', 'swrp-apool-v1', 'swrp-relpool-v1'], undo = () => { PK.forEach((k, i) => { this[k] = was[i]; }); LK.forEach((k, i) => { try { if (was[i]) localStorage.setItem(k, JSON.stringify(was[i])); else localStorage.removeItem(k); } catch (err) {} }); };
     try {
       let d; try { d = JSON.parse(text); } catch (err) { return bad('Die Datei konnte nicht gelesen werden.'); }
-      if (d && d.swrp) return bad('Das ist eine Sicherung des Run-Planers, keine Datei aus dem Spiel. Öffne sie unter Optionen › Daten über „Laden“.');
+      if (d && d.swrp) return bad('Das ist eine Sicherung von SW-Tool, keine Datei aus dem Spiel. Öffne sie unter Optionen › Daten über „Laden“.');
       if (!d || !Array.isArray(d.unit_list) || !d.unit_list.some((u) => u && u.unit_id != null && u.unit_master_id != null)) return bad('Falsche Datei: Darin sind keine Monster.');
       const lib = this.importData(d).map(swWithDefault);
       if (!lib.length) { undo(); return bad('Falsche Datei: Darin sind keine Monster.'); }
@@ -9997,7 +9997,7 @@ lmT: r[6] ? (MAINN[r[6][0]] || 'Effekt').replace(/ %$/, '') : '–', lmV: r[6] ?
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     const dt = new Date(), p2 = (n) => String(n).padStart(2, '0');
-    a.download = 'SW-Run-Planer-Sicherung-' + dt.getFullYear() + '-' + p2(dt.getMonth() + 1) + '-' + p2(dt.getDate()) + '.json';
+    a.download = 'SW-Tool-Sicherung-' + dt.getFullYear() + '-' + p2(dt.getMonth() + 1) + '-' + p2(dt.getDate()) + '.json';
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -12635,7 +12635,7 @@ const label = dE ? dE.name + ' · HP ' + dE.hp + ' · DEF ' + dE.def + ' · SPD 
         rd.onload = () => {
           const say = (m, err) => this.setState({ bakMsg: m, bakErr: !!err });
           let d = null; try { d = JSON.parse(String(rd.result)); } catch (err) {}
-          if (!d || !d.swrp || !d.state || !Array.isArray(d.state.lib)) { say('Das ist keine Sicherung des Run-Planers. Es wurde nichts geändert.', true); return; }
+          if (!d || !d.swrp || !d.state || !Array.isArray(d.state.lib)) { say('Das ist keine Sicherung von SW-Tool. Es wurde nichts geändert.', true); return; }
           if (!window.confirm(window.swT('Diese Sicherung' + (d.at ? ' vom ' + new Date(Number(d.at)).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' }) : '') + ' laden? Sie ersetzt deinen jetzigen Stand.'))) return;
           // Runen, Artefakte, Relikte und Steine liegen getrennt vom Zustand; ältere Sicherungen enthalten sie nicht
           const PK = [['runen', '_rpool', 'swrp-rpool-v1'], ['artefakte', '_apool', 'swrp-apool-v1'], ['relikte', '_relpool', 'swrp-relpool-v1'], ['steine', '_gempool', 'swrp-gempool-v1']];

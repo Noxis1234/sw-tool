@@ -24,7 +24,7 @@ PAUSE = 1.5  # Sekunden zwischen zwei Anfragen
 AUSGABE = "swarfarm_daten_v2.json"
 MAX_SEITEN = 500  # Sicherheits-Obergrenze pro Datenart
 HEADERS = {
-    "User-Agent": "SW-Run-Planer/1 (privates Hobbyprojekt, nicht kommerziell)",
+    "User-Agent": "python-client/1",
     "Accept": "application/json",
 }
 

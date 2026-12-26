@@ -1,7 +1,7 @@
 // Small add-on plugin for the Summoners War Exporter.
 // The exporter does not know the command "BattleDimensionHoleDungeonResult_v2" (Dimension Hole).
 // This plugin writes runes/artifacts dropped there (and upgraded runes, also many at once) as live files to <Files Path>/live,
-// in the same format as the LiveSync plugin, so the SW Run-Planer can read them.
+// in the same format as the LiveSync plugin, so the SW-Tool can read them.
 // It also reports summons (scroll, amount, monsters) for the Summoning Tracker.
 // Requires LiveSync to be enabled in the exporter (reads its "Enabled" checkbox).
 const fs = require('fs');
@@ -11,7 +11,7 @@ module.exports = {
   defaultConfig: { enabled: true, summons: true },
   defaultConfigDetails: { enabled: { label: 'Report Dimension Hole drops and rune upgrades', type: 'checkbox' }, summons: { label: 'Report summons', type: 'checkbox' } },
   pluginName: 'SW-Tool',
-  pluginDescription: 'Reports Dimension Hole drops, rune upgrades and summons live to the SW Run-Planer.',
+  pluginDescription: 'Reports Dimension Hole drops, rune upgrades and summons live to the SW-Tool.',
   init(proxy, config) {
     proxy.on('apiCommand', (req, resp) => {
       try {

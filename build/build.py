@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut aus Main.dc.html + Dungeon-Daten EINE eigenstaendige HTML-Datei: dist/SW-Run-Planer.html
+"""Baut aus Main.dc.html + Dungeon-Daten EINE eigenstaendige HTML-Datei: dist/SW-Tool.html
 Aufruf: python3 build/build.py   (im Repo-Ordner)
 Rust-Variante: python3 build/build.py --wasm PFAD/swopt.wasm --out PFAD/index.html  (bettet den Rust-Rechenkern ein)"""
 import re, json, glob, os, sys
@@ -72,7 +72,7 @@ if wasm_p:
     wasm_tag = "<script>window.SW_WASM_B64 = " + json.dumps(base64.b64encode(open(wasm_p, "rb").read()).decode()) + ";</script>\n"
 out = f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SW Run-Planer {version}</title>
+<title>SW-Tool {version}</title>
 {helmet}
 </head><body>
 <div id="app"></div>
@@ -98,7 +98,7 @@ DCLogic.mount(Component, document.getElementById('app'), document.getElementById
 </script>
 </body></html>"""
 os.makedirs(os.path.join(root, "dist"), exist_ok=True)
-p = _arg("--out") or os.path.join(root, "dist", "SW-Run-Planer.html")
+p = _arg("--out") or os.path.join(root, "dist", "SW-Tool.html")
 os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
 open(p, "w", encoding="utf-8").write(out)
 print("geschrieben:", p, len(out) // 1024, "KB,", len(dungeons), "Dungeons eingebettet")

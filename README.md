@@ -1,4 +1,4 @@
-# SW Run-Planer
+# SW-Tool
 
 Free, unofficial helper for **Summoners War: Sky Arena**. Runs on your own computer, in English and German.
 
@@ -37,8 +37,8 @@ This is a hobby project and completely vibe-coded: I came up with the ideas and 
 Downloads for Linux and Windows are under [Releases](https://github.com/Noxis1234/sw-run-planer-app/releases).
 
 - **Linux:** download the `.AppImage`, make it executable, start it.
-- **Windows:** download the `.zip`, extract it, start `SW-Run-Planer.exe`. The Windows version is new and has not been tested much yet. The program is not signed, so Windows may show a warning.
-- **Browser:** download `dist/SW-Run-Planer.html` and open it. The faster search core, automatic import and data updates are only available in the app.
+- **Windows:** download the `.zip`, extract it, start `SW-Tool.exe`. The Windows version is new and has not been tested much yet. The program is not signed, so Windows may show a warning.
+- **Browser:** download `dist/SW-Tool.html` and open it. The faster search core, automatic import and data updates are only available in the app.
 
 To load your account you need the JSON file from the [Summoners War Exporter](https://github.com/Xzandro/sw-exporter). Import it under *Options*.
 
@@ -65,7 +65,7 @@ Game names and images belong to Com2uS and are not covered, see [NOTICE.md](NOTI
 `Main.dc.html` is the source of the app, `dist/` is generated. The code comments and some file names are in German.
 
 ```bash
-python3 build/build.py          # dist/SW-Run-Planer.html
+python3 build/build.py          # dist/SW-Tool.html
 sh build/make-appimage.sh       # Linux
 sh build/make-windows.sh        # Windows (built on Linux)
 ```

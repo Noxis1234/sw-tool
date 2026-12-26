@@ -2,6 +2,10 @@ const { app, BrowserWindow, Menu, shell, ipcMain, dialog } = require('electron')
 const path = require('path');
 const fs = require('fs');
 
+// Das Programm hieß bis 0.99.580 „SW Run-Planer“. Gibt es dessen Datenordner noch, wird er weiter benutzt (Teams, Decks, Einstellungen bleiben).
+const altDir = path.join(app.getPath('appData'), 'sw-run-planer');
+if (fs.existsSync(altDir) && !app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData', altDir);
+
 // AppImage: keine SUID-Sandbox moeglich; die App laedt nur die eigene lokale Seite.
 if (process.platform === 'linux') app.commandLine.appendSwitch('no-sandbox');
 // Wayland (KDE Plasma) automatisch erkennen
@@ -46,7 +50,7 @@ function sendNow(name, force) {
     if (win && !win.isDestroyed()) win.webContents.send('sww:file', { name, text, mtime: st.mtimeMs, force: !!force });
   } catch (e) { info('Datei ' + name + ' konnte nicht gelesen werden.'); }
 }
-// Nur echte Spieldateien: im Ordner dürfen auch andere JSON-Dateien liegen (z. B. eine Sicherung des Run-Planers)
+// Nur echte Spieldateien: im Ordner dürfen auch andere JSON-Dateien liegen (z. B. eine Sicherung von SW-Tool)
 const isGame = (text) => /"unit_list"\s*:/.test(text) && !/^\s*\{\s*"swrp"/.test(text);
 function newestJson() {
   let l = [];
@@ -196,11 +200,11 @@ app.on('before-quit', () => { try { if (hp) hp.kill(); } catch (e) {} });
 function createWindow() {
   Menu.setApplicationMenu(null);
   win = new BrowserWindow({
-    width: 1440, height: 950, backgroundColor: '#0f1218', title: 'SW Run-Planer',
+    width: 1440, height: 950, backgroundColor: '#0f1218', title: 'SW-Tool',
     icon: path.join(__dirname, 'icon.png'),
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: false, spellcheck: false, preload: path.join(__dirname, 'preload.js') }
   });
-  win.loadFile(path.join(__dirname, 'SW-Run-Planer.html'));
+  win.loadFile(path.join(__dirname, 'SW-Tool.html'));
   win.webContents.on('did-finish-load', () => { try { const c = JSON.parse(fs.readFileSync(cfgFile(), 'utf8')); opt = { start: c.start !== false, live: c.live !== false }; if (c.dir && !watcher) { startWatch(c.dir); const n = wdir && opt.start && newestJson(); if (n) sendNow(n, false); if (wdir && opt.live) setTimeout(liveExisting, 1500); } else info(''); } catch (e) { info(''); } });
   // Links nach aussen im normalen Browser oeffnen, nie in der App
   win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });

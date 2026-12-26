@@ -60,7 +60,7 @@ The script finds the game in your Steam libraries and adds the exporter's certif
 
 ## 5. Play
 
-Leave the proxy running and start the game through Steam. After logging in, the exporter reports that your profile data was saved. Import this JSON file in the SW Run-Planer under *Options*.
+Leave the proxy running and start the game through Steam. After logging in, the exporter reports that your profile data was saved. Import this JSON file in the SW-Tool under *Options*.
 
 Next time, only start the exporter in Steam Mode and then the game. Repeat step 4 if you generate a new certificate or if Proton's folder for the game was reset.
 
@@ -117,4 +117,4 @@ To remove the certificate from the game, delete the folder `steamapps/compatdata
 - Asks public DNS servers (1.1.1.1 and 8.8.8.8) for the game servers. Otherwise the exporter would find its own entries in `/etc/hosts` and connect to itself.
 - Runs the Windows-only command `ipconfig` only on Windows.
 
-The exporter and this patch are licensed under Apache-2.0. The certificate script belongs to the SW Run-Planer, see [LICENSE.md](../LICENSE.md).
+The exporter and this patch are licensed under Apache-2.0. The certificate script belongs to the SW-Tool, see [LICENSE.md](../LICENSE.md).
