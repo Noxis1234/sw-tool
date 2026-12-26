@@ -8732,7 +8732,8 @@ lmT: r[6] ? (MAINN[r[6][0]] || 'Effekt').replace(/ %$/, '') : '–', lmV: r[6] ?
     TV.tmdIds.forEach((id) => { okSet[id] = 1; });
     let ids = all.filter((id) => !placed[id]).filter((id) => {
       const m = TM[id];
-      if (q) return m[0].toLowerCase().indexOf(q) >= 0;   // Suche gilt immer fuer alle Monster, Filter werden ignoriert
+      // Suche gilt fuer alle Monster, Filter werden ignoriert. Ausnahme: nicht erhaeltliche Fassungen (Bosse mit gleichem Namen) nur, wenn „Erhältlich“ aus ist
+      if (q) return m[0].toLowerCase().indexOf(q) >= 0 && (m[8] === 1 || (this.state.tmd || {}).obtOnly === false);
       if (!okSet[id]) return false;                        // Katalog-Filter (Ausklappmenü „Filter“)
       if ((t.els || []).length && t.els.indexOf(m[1]) < 0) return false;
       if (Number(t.stars) > 0 && m[3] < Number(t.stars)) return false;
