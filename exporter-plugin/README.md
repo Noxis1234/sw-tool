@@ -6,6 +6,7 @@ The exporter's own *LiveSync* plugin does not recognize the current Dimension Ho
 
 - runes and artifacts dropped in the Dimension Hole
 - rune upgrades, single or many at once
+- summons: which scroll, how many and which monsters. The Summoning Tracker then counts by itself
 
 You do not need it to import your account. Live updates work in the desktop app only, not in the browser version.
 
@@ -14,7 +15,7 @@ You do not need it to import your account. Live updates work in the desktop app 
 1. Download [`DimensionHoleLive.js`](DimensionHoleLive.js) (open the file, then use the download button).
 2. In the exporter settings, look up your **Files Path**. Put the file into the `plugins` folder inside it. By default that is `Summoners War Exporter Files/plugins` on your desktop.
 3. Restart the exporter. **DimensionHoleLive** now appears in the plugin settings.
-4. Enable **LiveSync** there as well. This plugin only works while LiveSync is enabled.
+4. Enable **LiveSync** there as well. Dimension Hole drops and rune upgrades are only reported while LiveSync is enabled. Summons work without it.
 5. In the SW Run-Planer, open *Options* and choose the exporter's JSON file or folder. New items then appear on the start page.
 
 ## Troubleshooting

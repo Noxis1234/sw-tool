@@ -573,13 +573,13 @@ input,select{font-family:inherit}
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><h2 style="margin: 0; font-size: 16px; font-weight: 700; margin-right: 6px">Summoning Tracker</h2><sc-for list="{{ tkTabs }}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button></sc-for><span style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #a9b3c4">Gezählt ab<input type="date" aria-label="Gezählt wird ab" value="{{ ldFrom }}" onChange="{{ ldSetFrom }}" style="box-sizing: border-box; min-height: 32px; padding: 0 8px; border-radius: 6px; border: 1px solid #343d4e; background: #0f1218; color: #e6e9ef; font-size: 13px"></label><button type="button" onClick="{{ ldToday }}" style="min-height: 32px; padding: 0 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid #343d4e; background: transparent; color: #c4ccd9">Ab heute</button><button type="button" onClick="{{ ldAll }}" style="min-height: 32px; padding: 0 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid #343d4e; background: transparent; color: #c4ccd9">Von Anfang an</button></span></div>
 <sc-for list="{{ tkGroups }}" as="g" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 8px"><sc-if value="{{ g.hasTitle }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; font-weight: 700; color: #a9b3c4">{{ g.title }}</div></sc-if><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px"><sc-for list="{{ g.cards }}" as="r" hint-placeholder-count="2"><div title="{{ r.tip }}" style="padding: 12px 16px 10px; border: 1px solid #262d3a; border-radius: 10px; background: #12161e; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 13px; font-weight: 700; color: #a9b3c4">{{ r.label }}</span><b style="font-size: 26px; line-height: 1; color: {{ r.scol }}">{{ r.got }}</b><span style="font-size: 13px; color: #9aa4b5">bekommen, {{ r.exp }} erwartet</span><b style="margin-left: auto; font-size: 14px; color: {{ r.col }}">{{ r.verdict }}</b></div>
 <div style="position: relative; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #a8483f 0%, #5a3a3c 30%, #3a4252 44%, #3a4252 56%, #2f5a43 70%, #3fa062 100%)"><span style="position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: #6f7a8d"></span><span style="{{ r.mark }}"></span></div>
-<div style="display: flex; justify-content: space-between; font-size: 11px; color: #8b95a7"><span>Pech</span><span>normal {{ r.norm }} · deine Rate <b style="color: #e6e9ef">{{ r.rate }}</b></span><span>Glück</span></div></div></sc-for></div><div style="font-size: 12px; color: #9aa4b5">{{ g.scrolls }}</div></div></sc-for>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #8b95a7"><span>Pech</span><span>normal {{ r.norm }} · deine Rate <b style="color: #e6e9ef">{{ r.rate }}</b></span><span>Glück</span></div></div></sc-for></div><div style="font-size: 12px; color: #9aa4b5">{{ g.scrolls }} <span style="color: #6f7a8d">{{ g.unbTxt }}</span></div></div></sc-for>
 </section>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px">
 <section style="flex: 1 1 460px; min-width: 0; background: #171c25; border: 1px solid #262d3a; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 16px; font-weight: 700">Meine Sessions</h2>
 <sc-if value="{{ tkEmpty }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; line-height: 1.5; color: #9aa4b5">Noch keine Session in diesem Zeitraum. Übernimm eine unter „Summoning Session“ oder trage unten eine nach.</div></sc-if>
-<div style="display: flex; flex-direction: column; max-height: 300px; overflow-y: auto"><sc-for list="{{ tkRows }}" as="r" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center; font-size: 13px; color: #c4ccd9; padding: 5px 0; border-bottom: 1px solid #262d3a"><span style="width: 112px; flex: none; font-size: 12px; color: #8b95a7">{{ r.time }}</span><span style="flex: 1 1 0; min-width: 0">{{ r.scrolls }}</span><span style="flex: none; color: #ffcf70; font-weight: 700">{{ r.g5 }} × 5★</span><span style="flex: none; color: #d3a6ff; font-weight: 700">{{ r.g4 }} × 4★</span><button type="button" aria-label="Session löschen" title="{{ r.delTip }}" onClick="{{ r.del }}" style="flex: none; min-height: 26px; min-width: 26px; border-radius: 6px; border: 0; background: transparent; color: #8b95a7; cursor: pointer">✕</button></div></sc-for></div>
+<div style="display: flex; flex-direction: column; max-height: 300px; overflow-y: auto"><sc-for list="{{ tkRows }}" as="r" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: center; font-size: 13px; color: #c4ccd9; padding: 5px 0; border-bottom: 1px solid #262d3a"><span style="width: 112px; flex: none; font-size: 12px; color: #8b95a7">{{ r.time }}</span><span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 5px"><span>{{ r.scrolls }}<sc-if value="{{ r.auto }}" hint-placeholder-val="{{ false }}"><span title="Vom Exporter mitgezählt" style="margin-left: 8px; padding: 1px 6px; border-radius: 5px; font-size: 11px; font-weight: 700; background: #1f3a2b; color: #a6efc0">automatisch</span></sc-if></span><span style="display: flex; flex-wrap: wrap; gap: 5px"><sc-for list="{{ r.mons }}" as="m" hint-placeholder-count="0"><span class="spr" title="{{ m.tip }}" style="{{ m.icon }}">{{ m.icoTxt }}</span></sc-for></span></span><span style="flex: none; color: #ffcf70; font-weight: 700">{{ r.g5 }} × 5★</span><span style="flex: none; color: #d3a6ff; font-weight: 700">{{ r.g4 }} × 4★</span><button type="button" aria-label="Session löschen" title="{{ r.delTip }}" onClick="{{ r.del }}" style="flex: none; min-height: 26px; min-width: 26px; border-radius: 6px; border: 0; background: transparent; color: #8b95a7; cursor: pointer">✕</button></div></sc-for></div>
 <div style="border-top: 1px solid #262d3a; padding-top: 12px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700">Session nachtragen</span><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><input type="date" aria-label="Datum der Session" value="{{ tkA.date }}" onChange="{{ tkA.setDate }}" style="box-sizing: border-box; min-height: 32px; padding: 0 8px; border-radius: 6px; border: 1px solid #343d4e; background: #0f1218; color: #e6e9ef; font-size: 13px"><select aria-label="Rolle" value="{{ tkA.scroll }}" onChange="{{ tkA.setScroll }}" style="flex: 1 1 200px; min-width: 0; box-sizing: border-box; min-height: 32px; padding: 0 8px; border-radius: 6px; border: 1px solid #343d4e; background: #0f1218; color: #e6e9ef; font-size: 13px"><sc-for list="{{ tkA.opts }}" as="o" hint-placeholder-count="2"><option value="{{ o.value }}">{{ o.label }}</option></sc-for></select></div><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><sc-for list="{{ tkA.nums }}" as="f" hint-placeholder-count="3"><input type="number" min="0" aria-label="{{ f.label }}" placeholder="{{ f.label }}" value="{{ f.val }}" onChange="{{ f.set }}" style="flex: 1 1 110px; min-width: 0; box-sizing: border-box; min-height: 32px; padding: 0 8px; border-radius: 6px; border: 1px solid #343d4e; background: #0f1218; color: #e6e9ef; font-size: 13px"></sc-for><button type="button" onClick="{{ tkA.add }}" style="min-height: 32px; padding: 0 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid #f2b441; background: #2a2415; color: #ffcf70">Hinzufügen</button></div><span style="font-size: 12px; color: #e5736a">{{ tkA.err }}</span></div>
 <div style="font-size: 11px; line-height: 1.5; color: #6f7a8d">{{ tkHint }}</div>
 </section>
@@ -3896,6 +3896,8 @@ if (typeof document !== 'undefined' && !window.__swTip) {
   ['scroll', 'wheel'].forEach((n) => document.addEventListener(n, hide, { capture: true, passive: true }));
   window.addEventListener('blur', leave);
 }
+// Rollen-Nummern im Spiel (Gegenstand Typ 9) -> Schlüssel im Programm
+const SW_SCROLL_ID = { 1: 'unknown', 2: 'mystical', 3: 'ld', 4: 'water', 5: 'fire', 6: 'wind', 7: 'legendary', 9: 'pleg', 10: 'pld', 11: 'trans', 12: 'lwater', 13: 'lfire', 14: 'lwind', 28: 'atrans', 29: 'ann7', 30: 'lall', 31: 'tsum', 34: 'engp', 39: 'eng', 42: 'ann', 50: 'ann', 63: 'ann12d', 22: 'swc', 23: 'swc', 24: 'swc', 27: 'swc', 32: 'swc', 37: 'swc', 25: 'collab', 35: 'collab', 36: 'collab', 38: 'collab' };
 class Component extends DCLogic {
   // Stat-Filter (Min/Max, E-DMG/E-HP), Fokus-Werte und Artefakt-/Relikt-Hauptwerte gehören zum jeweiligen Monster: beim Wechsel wegspeichern und das des neuen Monsters laden
   setState(patch, ...rest) {
@@ -7074,7 +7076,7 @@ class Component extends DCLogic {
         const bad = Object.keys(cnt).filter((g) => gi(g, 0) + gi(g, 1) > cnt[g]);
         if (bad.length) { say('Nicht übernommen: Bei ' + bad.map((g) => smE.gName[g]).join(' und ') + ' sind mehr Monster eingetragen als Beschwörungen.', true); upd({}); return; }
         Object.keys(cnt).forEach((g) => { rec.got[g] = [gi(g, 0), gi(g, 1)]; });
-        say('Übernommen: ' + Object.keys(cnt).reduce((a, g) => a + cnt[g], 0) + ' Beschwörungen, ' + Object.keys(cnt).reduce((a, g) => a + rec.got[g][0], 0) + ' × 4★ und ' + Object.keys(cnt).reduce((a, g) => a + rec.got[g][1], 0) + ' × 5★.', false, { id: rec.id, n: sm.n || {}, got, stock: sm.stock });
+        say('Übernommen: ' + Object.keys(cnt).reduce((a, g) => a + cnt[g], 0) + ' Beschwörungen, ' + Object.keys(cnt).reduce((a, g) => a + rec.got[g][0], 0) + ' × 4★ und ' + Object.keys(cnt).reduce((a, g) => a + rec.got[g][1], 0) + ' × 5★.' + ((sm.sessL || []).some((x) => x.auto && Date.now() - (x.last || x.ts) < 43200000 && x.s.some((y) => rec.s.some((z) => z[0] === y[0]))) ? ' Achtung: Rollen dieser Sorte wurden heute schon automatisch gezählt. Sind es dieselben, bitte rückgängig machen.' : ''), false, { id: rec.id, n: sm.n || {}, got, stock: sm.stock });
         upd({ n, got: {}, ...(left ? { stock: left } : {}), sessL: [...(sm.sessL || []), rec] });
       }
     };
@@ -7100,7 +7102,8 @@ class Component extends DCLogic {
     const sumOf = (list, g) => { const c = {}; list.forEach((r) => r.s.forEach((x) => { if (x[2] === g) c[x[0]] = (c[x[0]] || 0) + x[1]; })); return c; };
     const txt = (c) => SC.filter((x) => c[x[0]]).map((x) => c[x[0]] + ' × ' + x[1]).join(' · ');
     const group = (g, title) => {
-      const R = recs.filter((r) => r.s.some((x) => x[2] === g)), c = sumOf(R, g), N = Object.keys(c).reduce((a, k) => a + c[k], 0);
+      const R = recs.filter((r) => r.s.some((x) => x[2] === g)), c = sumOf(R, g), unb = c.unknown || 0; delete c.unknown;   // aus unbekannten Rollen kommt nie 4★/5★: sie würden die Rate verfälschen
+      const N = Object.keys(c).reduce((a, k) => a + c[k], 0);
       const card = (i, label) => {
         const k = R.reduce((a, r) => a + ((r.got[g] || [])[i] || 0), 0), L = Object.keys(c).map((q) => [c[q], smE.pr(q, i ? 'p5' : 'p4') || 0]), mu = L.reduce((a, x) => a + x[0] * x[1], 0), t = smE.tail(L, k);
         let verdict = 'Noch nichts eingetragen', col = '#9aa4b5';
@@ -7109,7 +7112,7 @@ class Component extends DCLogic {
         return { scol: i ? '#ffcf70' : '#d3a6ff', mark: N ? 'position: absolute; left: ' + pos.toFixed(1) + '%; top: -5px; width: 22px; height: 22px; margin-left: -11px; box-sizing: border-box; border-radius: 50%; border: 4px solid ' + col + '; background: #12161e' : 'display: none',
           tip: N ? 'Aus ' + N + ' Beschwörungen: Chance auf mindestens so viele ' + pct(t.up) + ', auf höchstens so viele ' + pct(t.low) : 'Trage eine Session ein, dann zeigt der Balken dein Glück.', label, got: String(k), exp: de(mu, 2), rate: N ? pct(k / N) : '–', norm: N ? pct(mu / N) : '–', pUp: N ? pct(t.up) : '–', pLow: N ? pct(t.low) : '–', verdict, col };
       };
-      return { title, hasTitle: !!title, N, cards: [card(1, '5★-Monster'), card(0, '4★-Monster')], scrolls: N ? N + ' Beschwörungen: ' + txt(c) : 'Noch keine Beschwörungen in diesem Zeitraum.' };
+      return { title, hasTitle: !!title, N, cards: [card(1, '5★-Monster'), card(0, '4★-Monster')], scrolls: N ? N + ' Beschwörungen: ' + txt(c) : 'Noch keine Beschwörungen in diesem Zeitraum.', unbTxt: unb ? 'dazu ' + unb.toLocaleString('de-DE') + ' × Unbekannte Schriftrolle (zählt für die Rate nicht)' : '' };
     };
     const mix = tab === 'fww' ? group('mix', 'Gemischte Rollen (jedes Element möglich, auch Licht und Dunkel)') : null, main = group(tab, mix && mix.N ? 'Feuer · Wasser · Wind' : '');
     const gs = tab === 'fww' ? ['fww', 'mix'] : ['ld'];
@@ -7122,6 +7125,7 @@ class Component extends DCLogic {
       ldFrom: iso(from), ldSetFrom: (e) => { if (e.target.value) setLd({ from: e.target.value }); }, ldToday: () => setLd({ from: iso(Date.now()) }), ldAll: () => setLd({ from: iso(first) }),
       tkGroups: mix && mix.N ? [main, mix] : [main],
       tkRows: recs.filter((r) => r.s.some((x) => gs.indexOf(x[2]) >= 0)).slice().sort((a, b) => b.ts - a.ts).map((r) => ({ time: r.id === 'old' ? 'frühere Angabe' : fmt(r.ts).replace(/ 00:00$/, ''), scrolls: gs.map((g) => txt(sumOf([r], g))).filter((t) => t).join(' · '), g4: String(gs.reduce((a, g) => a + ((r.got[g] || [])[0] || 0), 0)), g5: String(gs.reduce((a, g) => a + ((r.got[g] || [])[1] || 0), 0)),
+        auto: !!r.auto, mons: (r.mons || []).filter((m) => gs.indexOf(m[2]) >= 0).sort((a, b) => b[1] - a[1]).slice(0, 24).map((m) => ({ icon: swTile(m[0], 26, 5) + '; box-shadow: 0 0 0 1px ' + (m[1] === 5 ? '#ffcf70' : '#d3a6ff'), icoTxt: swTxt(m[0], ''), tip: ((SWF.mon[m[0]] || [])[0] || '?') + ' · ' + m[1] + '★' })),
         delTip: r.id === 'old' ? 'Frühere Angabe löschen' : r.s.some((x) => gs.indexOf(x[2]) < 0) ? 'Löscht nur den Teil dieses Reiters' : 'Session löschen',
         del: () => { if (r.id === 'old') { setLd({ cnt: {}, sess: [], from: iso(from) }); return; } upd({ sessL: S.map((x) => { if (x.id !== r.id) return x; const got = { ...x.got }; gs.forEach((g) => { delete got[g]; }); return { ...x, s: x.s.filter((y) => gs.indexOf(y[2]) < 0), got }; }).filter((x) => x.s.length) }); } })),
       tkEmpty: !recs.some((r) => r.s.some((x) => gs.indexOf(x[2]) >= 0)),
@@ -7129,7 +7133,7 @@ class Component extends DCLogic {
         nums: [['n', 'Beschwörungen'], ['g4', '4★ bekommen'], ['g5', '5★ bekommen']].map((x) => ({ label: x[1], val: A[x[0]] || '', set: (e) => { A[x[0]] = e.target.value; tick(); } })),
         add: () => { const v = (k) => Math.max(0, Math.floor(Number(A[k]) || 0)), n = v('n'), d = A.date || iso(Date.now()), g = smE.grp(aS); A.err = n < 1 ? 'Bitte die Anzahl der Beschwörungen eintragen.' : v('g4') + v('g5') > n ? 'Mehr Monster als Beschwörungen eingetragen.' : ''; if (A.err) { tick(); return; }
           const ts = d === iso(Date.now()) ? Date.now() : Date.parse(d + 'T00:00:00'); const rec = { id: 'n' + Date.now(), ts, s: [[aS, n, g]], got: { [g]: [v('g4'), v('g5')] } }; A.n = A.g4 = A.g5 = ''; if (ts < from) setLd({ from: d }, { sessL: [...S, rec] }); else upd({ sessL: [...S, rec] }); } },
-      tkHint: 'Die Rate rechnet nur mit den Sessions in der Liste. Bei Stücken und Steinen zählt die Anzahl der Beschwörungen, nicht der Stücke. Die Liste „Zuletzt bekommen“ kommt aus deiner importierten Datei. Die normalen Chancen sind Richtwerte und unter „Summoning Session“ über „Chancen ändern“ anpassbar.',
+      tkHint: 'Mit dem Exporter-Plugin zählt die PC-App Beschwörungen automatisch mit, dann musst du nichts eintragen. Die Rate rechnet nur mit den Sessions in der Liste. Bei Stücken und Steinen zählt die Anzahl der Beschwörungen, nicht der Stücke. Die Liste „Zuletzt bekommen“ kommt aus deiner importierten Datei. Die normalen Chancen sind Richtwerte und unter „Summoning Session“ über „Chancen ändern“ anpassbar.',
       tkLast: [{ name: '5★-Monster', col: '#ffcf70', rows: l5, empty: !l5.length }, { name: '4★-Monster', col: '#d3a6ff', rows: l4, empty: !l4.length }]
     };
   }
@@ -7492,6 +7496,7 @@ class Component extends DCLogic {
     const done = st.swwLiveDone || [];
     if (done.indexOf(f.name) >= 0) return;
     const t = (Number(o.timestamp) || 0) * 1000 || Number(f.mtime) || 0;
+    if (o.action === 'summon') { this.setState({ swwLiveDone: done.concat([f.name]).slice(-1000), ...this.liveSummon(o.summon, t || Date.now()) }); return; }
     if (t && Number(st.swwProfT) && t < Number(st.swwProfT)) { this.setState({ swwLiveDone: done.concat([f.name]).slice(-1000) }); return; }
     const pool = (this._rpool || []).slice();
     const idx = (id) => pool.findIndex((r) => String(r[0]) === String(id));
@@ -7530,6 +7535,30 @@ class Component extends DCLogic {
       upd.swwMsg = 'Live: ' + what + ' (' + new Date().toLocaleTimeString('de-DE') + ')';
     }
     this.setState(upd);
+  }
+  // Beschwörung vom Exporter-Plugin: x = { scroll, left, count, late, units: [[Monster-ID, Einheit, Anzahl]] }
+  // Zählt in sm.sessL mit (auto: 1); alles mit weniger als 30 Minuten Pause gehört zur selben Session
+  liveSummon(x, t) {
+    if (!x || typeof SWF === 'undefined' || !SWF) return {};
+    const sm = { tab: 'session', n: {}, log: [], name: '', scroll: 'ld', stars: 5, q: '', ...(this.state.sm || {}) }, zeit = new Date(t).toLocaleTimeString('de-DE');
+    const k = SW_SCROLL_ID[x.scroll], cnt = Math.max(0, Math.floor(Number(x.count) || 0));
+    if (!k) return { swwMsg: 'Live: Beschwörung mit unbekannter Rolle (Nummer ' + (Number(x.scroll) || 0) + '), nicht gezählt' };
+    const smE = this.smExpect(sm, [], () => {}), g = smE.grp(k), L = (sm.sessL || []).slice();
+    const mons = []; (x.units || []).forEach((u) => { const m = SWF.mon[String(u[0])]; if (m && (m[3] === 4 || m[3] === 5)) for (let i = 0; i < Math.min(500, Number(u[2]) || 1); i++) mons.push({ mk: String(u[0]), st: m[3], uid: u[1] || null, name: m[0], el: m[1] }); });
+    let i = -1; L.forEach((r, j) => { if (r.auto && t >= r.ts - 1800000 && t <= (r.last || r.ts) + 1800000) i = j; });
+    const r = i >= 0 ? { ...L[i], s: L[i].s.map((y) => y.slice()), got: { ...L[i].got }, mons: (L[i].mons || []).slice() } : { id: 'a' + t, ts: t, auto: 1, s: [], got: {}, mons: [] };
+    r.ts = Math.min(r.ts, t); r.last = Math.max(r.last || t, t);
+    if (cnt) { const e = r.s.find((y) => y[0] === k && y[2] === g); if (e) e[1] += cnt; else r.s.push([k, cnt, g]); }
+    const n4 = mons.filter((m) => m.st === 4).length, n5 = mons.length - n4, old = r.got[g] || [0, 0];
+    r.got[g] = [old[0] + n4, old[1] + n5];
+    r.mons = r.mons.concat(mons.map((m) => [m.mk, m.st, g])).slice(-200);
+    if (i >= 0) L[i] = r; else if (r.s.length) L.push(r); else return {};
+    const have = {}, log = (sm.log || []).slice(); log.forEach((e) => { if (e && e.uid != null) have[String(e.uid)] = 1; });
+    mons.forEach((m) => { if (m.uid == null || have[String(m.uid)]) return; log.push({ ts: t, name: m.name, stars: m.st, scroll: k, src: 5, uid: m.uid, mk: m.mk }); }); log.sort((a, b) => a.ts - b.ts);
+    // Bestand: vor dem letzten Import liegende Meldungen sind dort schon abgezogen
+    let stock = sm.stock; const teil = Object.keys(SW_SCROLL_ID).filter((q) => SW_SCROLL_ID[q] === k).length > 1;
+    if (stock && cnt && !(sm.stockT && t < sm.stockT)) stock = { ...stock, [k]: teil || x.left == null ? Math.max(0, (Number(stock[k]) || 0) - cnt * smE.per(k)) : Math.max(0, Number(x.left) || 0) };
+    return { sm: { ...sm, sessL: L, log, ...(stock ? { stock } : {}) }, swwMsg: 'Live: ' + (cnt || mons.length) + ((cnt || mons.length) === 1 ? ' Beschwörung' : ' Beschwörungen') + ' gezählt' + (n5 ? ', ' + n5 + ' × 5★' : '') + (n4 ? ', ' + n4 + ' × 4★' : '') + ' (' + zeit + ')' };
   }
   // ---------- Startseite: neueste Runen ----------
   homeVals() {
@@ -9933,8 +9962,9 @@ lmT: r[6] ? (MAINN[r[6][0]] || 'Effekt').replace(/ %$/, '') : '–', lmV: r[6] ?
         const add = [];
         (d.unit_list || []).concat(d.unit_storage_normal_list || []).forEach((u) => {
           if (!u || u.unit_id == null || !u.create_time) return;
-          if (have[String(u.unit_id)]) { have[String(u.unit_id)].mk = mkOf(u.unit_master_id); return; }
-          const t = Date.parse(String(u.create_time).replace(' ', 'T'));
+          // Das Spiel schreibt create_time in koreanischer Zeit (UTC+9); früher falsch als Ortszeit gelesene Einträge werden berichtigt
+          const ct = String(u.create_time).replace(' ', 'T'), t = Date.parse(ct + '+09:00');
+          if (have[String(u.unit_id)]) { const h = have[String(u.unit_id)]; h.mk = mkOf(u.unit_master_id); if (t && h.ts === Date.parse(ct)) h.ts = t; return; }
           if (!t) return;
           const m = (typeof SWF !== 'undefined' && SWF) ? (SWF.mon[String(u.unit_master_id)] || SWF.mon[String(Math.floor(u.unit_master_id / 100))]) : null;
           add.push({ ts: t, name: m ? m[0] : 'Monster ' + u.unit_master_id, stars: Number(m && m[3]) || Number(u.class) || 0, scroll: '', src: Number(u.source) || 0, uid: u.unit_id, mk: mkOf(u.unit_master_id) });
@@ -9943,7 +9973,7 @@ lmT: r[6] ? (MAINN[r[6][0]] || 'Effekt').replace(/ %$/, '') : '–', lmV: r[6] ?
         smLog = old.concat(add).sort((x, y) => x.ts - y.ts);
       }
       // Rollenbestand (inventory_info, Typ 9). Nummern laut SWARFARM; 31 = Transzendenz-Stücke ist angenommen, 63 = 12. Jubiläum Dunkel über den Bestand des Nutzers zugeordnet
-      const SID = { 1: 'unknown', 2: 'mystical', 3: 'ld', 4: 'water', 5: 'fire', 6: 'wind', 7: 'legendary', 9: 'pleg', 10: 'pld', 11: 'trans', 12: 'lwater', 13: 'lfire', 14: 'lwind', 28: 'atrans', 29: 'ann7', 30: 'lall', 31: 'tsum', 34: 'engp', 39: 'eng', 42: 'ann', 50: 'ann', 63: 'ann12d', 22: 'swc', 23: 'swc', 24: 'swc', 27: 'swc', 32: 'swc', 37: 'swc', 25: 'collab', 35: 'collab', 36: 'collab', 38: 'collab' };
+      const SID = SW_SCROLL_ID;
       let smStock = null;
       (Array.isArray(d.inventory_info) ? d.inventory_info : []).forEach((x) => { if (!x || Number(x.item_master_type) !== 9) return; if (!smStock) { smStock = {}; Object.keys(SID).forEach((q) => { smStock[SID[q]] = 0; }); } const k = SID[x.item_master_id]; if (k) smStock[k] += Math.max(0, Number(x.item_quantity) || 0); });
       this.setState({

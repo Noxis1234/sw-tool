@@ -2,23 +2,25 @@
 // The exporter does not know the command "BattleDimensionHoleDungeonResult_v2" (Dimension Hole).
 // This plugin writes runes/artifacts dropped there (and upgraded runes, also many at once) as live files to <Files Path>/live,
 // in the same format as the LiveSync plugin, so the SW Run-Planer can read them.
+// It also reports summons (scroll, amount, monsters) for the Summoning Tracker.
 // Requires LiveSync to be enabled in the exporter (reads its "Enabled" checkbox).
 const fs = require('fs');
 const path = require('path');
 
 module.exports = {
-  defaultConfig: { enabled: true },
-  defaultConfigDetails: { enabled: { label: 'Report Dimension Hole drops', type: 'checkbox' } },
+  defaultConfig: { enabled: true, summons: true },
+  defaultConfigDetails: { enabled: { label: 'Report Dimension Hole drops and rune upgrades', type: 'checkbox' }, summons: { label: 'Report summons', type: 'checkbox' } },
   pluginName: 'DimensionHoleLive',
-  pluginDescription: 'Reports Dimension Hole runes live to the Run-Planer (adds to LiveSync).',
+  pluginDescription: 'Reports Dimension Hole drops, rune upgrades and summons live to the SW Run-Planer.',
   init(proxy, config) {
     proxy.on('apiCommand', (req, resp) => {
       try {
         const cfg = config.Config.Plugins;
-        if (!cfg[this.pluginName].enabled) return;
-        if (cfg.LiveSync && !cfg.LiveSync.enabled) return;
         if (!req) return;
         const cmd = String(req.command).toLowerCase();
+        if (cmd.indexOf('summon') >= 0 && cfg[this.pluginName].summons !== false) this.handleSummon(proxy, config, req, resp, cmd);
+        if (!cfg[this.pluginName].enabled) return;
+        if (cfg.LiveSync && !cfg.LiveSync.enabled) return;
         if (cmd === 'battledimensionholedungeonresult_v2') { this.handle(proxy, config, req, resp); return; }
         // Rune upgrades (single or many at once): report every changed rune as upgrade_rune
         if (cmd.indexOf('upgrade') >= 0 && cmd.indexOf('rune') >= 0) this.handleUpgrade(proxy, config, req, resp);
@@ -26,6 +28,34 @@ module.exports = {
         proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: String(e && e.message || e) });
       }
     });
+  },
+  // SummonUnit: 1 or 10 at once, unit_list = array of units. summonNormalScroll: many Unknown Scrolls, unit_list = { id: { quantity } }.
+  // item_list holds the scroll (item_master_type 9) with the amount left.
+  handleSummon(proxy, config, req, resp, cmd) {
+    if (!resp || resp.ret_code) return;
+    const item = (resp.item_list || []).find((x) => x && Number(x.item_master_type) === 9);
+    const list = resp.unit_list || [];
+    const units = (Array.isArray(list) ? list : Object.values(list))
+      .filter((u) => u && u.unit_master_id != null)
+      .map((u) => [u.unit_master_id, u.unit_id || 0, Math.max(1, Number(u.quantity) || 1)]);
+    const total = units.reduce((a, u) => a + u[2], 0);
+    let summon = null;
+    if (item && (cmd === 'summonunit' || cmd === 'summonnormalscroll')) {
+      const count = Number(req.summon_count || req.summoning_count) || total;
+      summon = { scroll: Number(item.item_master_id), left: Number(item.item_quantity), count, units };
+      // Summon with a choice: the chosen monster arrives with a later command
+      this.pending = resp.summon_choices && resp.summon_choices.length ? summon.scroll : 0;
+    } else if (this.pending && units.length && cmd.indexOf('pool') < 0) {
+      summon = { scroll: this.pending, left: null, count: 0, units };
+      this.pending = 0;
+    }
+    if (!summon) return;
+    const dir = path.join(config.Config.App.filesPath, 'live');
+    fs.mkdirSync(dir, { recursive: true });
+    this.seq = ((this.seq || 0) + 1) % 1000;
+    const o = { wizard_id: req.wizard_id, timestamp: resp.tvalue, action: 'summon', type: 'raw', summon };
+    fs.writeFileSync(path.join(dir, `${req.wizard_id}-live-${resp.tvalue}-su${this.seq}.json`), JSON.stringify(o));
+    proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `Summon reported: ${summon.count} (scroll ${summon.scroll}).` });
   },
   handleUpgrade(proxy, config, req, resp) {
     const found = [], seen = {};
