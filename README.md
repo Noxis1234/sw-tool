@@ -28,6 +28,10 @@ Free, unofficial helper for **Summoners War: Sky Arena**. Runs on your own compu
 - **Runes:** rate and compare runes, artifacts, relics, grindstones and gems
 - **Decks, tier lists, dungeons, summoning tracker**, effects and calculators
 
+## Vibe-coded
+
+This is a hobby project and completely vibe-coded: I came up with the ideas and tested the program, the code was written by Claude, an AI by Anthropic. I am not a programmer. Please treat it as a beta version, there may be bugs.
+
 ## Getting started
 
 Downloads for Linux and Windows are under [Releases](https://github.com/Noxis1234/sw-run-planer-app/releases).
