@@ -4100,7 +4100,7 @@ class Component extends DCLogic {
       document.addEventListener('click', (e) => { if (swMob() && e.target.closest && e.target.closest('.swnav')) { this.setState({ pop: null }); window.scrollTo(0, 0); } });
       const BASE = 1540;
       // Handy (Touch und schmaler Bildschirm): nicht verkleinern, sondern eigene Aufteilung über die Klasse „mob“ (Stile oben im Kopf)
-      const mob = () => window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700;
+      const mob = () => !!window.SW_MOB || window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700;
       const apply = () => {
         const M = mob(); document.documentElement.classList.toggle('mob', M);
         if (M) { document.body.style.zoom = ''; document.body.style.setProperty('--swz', '1'); document.body.style.setProperty('--mz', String(Math.min(1, document.documentElement.clientWidth / 760))); return; }
