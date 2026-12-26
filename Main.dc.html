@@ -110,7 +110,6 @@ input,select{font-family:inherit}
 .m-fb{min-height:44px;border-radius:8px;border:1px solid #343d4e;background:#171c25;color:#e6e9ef;font-size:14px;font-weight:700}
 .mob .m-tabs{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%}.mob .m-tabs>button{flex:0 0 auto!important}.mob .m-wrap{flex-wrap:wrap!important}
 .mob .ffr{max-width:100%;min-width:0}.mob .ffr>.ffb{min-width:0;flex:0 1 auto}.mob .ffr select{min-width:0;max-width:190px}
-.mob .m-zoom{zoom:var(--mz,.55);flex:0 0 auto!important;width:760px;box-sizing:border-box;padding:16px 12px!important}
 .mob .m-page [style*="display: flex"],.mob .m-page [style*="display: grid"]{max-width:100%;min-width:0}.mob .m-page section{min-width:0;max-width:100%;box-sizing:border-box}
 .mob .m-page select{max-width:100%}
 .mob .m-gr>*{flex:1 1 100%!important;width:auto!important;box-sizing:border-box}
@@ -130,8 +129,14 @@ input,select{font-family:inherit}
 .mob .m-res{flex:0 0 auto;align-items:center;padding:0 12px;border-radius:10px;border:1px solid #5a4318;background:#261c0a;color:#ffcf70;font-size:13px;font-weight:700}
 .mob .m-up{top:auto!important;bottom:52px}.mob #swErg,.mob #swTmErg{scroll-margin-top:8px}
 .mob .m-sc{overflow-x:auto!important}.mob .m-sc>*{max-width:none!important}
+/* Speed/Ticks am Handy */
+.m-ofw{position:absolute;right:4px;bottom:3px;z-index:3;width:30px;height:24px;padding:0;align-items:center;justify-content:center;border-radius:6px;border:1px solid #343d4e;background:#171c25;color:#c4ccd9;font-size:11px}
+.mob .m-ord{position:absolute!important;right:44px;top:6px;gap:4px;width:auto!important}.m-ord button{width:32px;height:30px;padding:0;border-radius:6px;border:1px solid #343d4e;background:#171c25;color:#c4ccd9;font-size:12px}
+.mob .m-x{width:32px!important;height:30px!important;right:6px!important;top:6px!important}
+.mob .m-tc>div{flex-direction:row!important;flex-wrap:wrap!important;align-items:flex-start!important;padding:10px!important;gap:8px!important}.mob .m-tc>div>div:first-of-type,.mob .m-tc>div>div:last-child{flex:1 1 100%}
+.mob .m-tc>div>label,.mob .m-tc>div>div{min-width:0}.mob .m-tc>div>div:not(:first-of-type):not(:last-child),.mob .m-tc>div>label~label{flex:1 1 calc(50% - 8px)!important;width:auto!important}.mob .m-c1 span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mob .m-c1{flex-basis:136px!important}.mob .m-tm select{min-width:0}
 .mob .m-ep{flex-direction:column!important}.mob .m-ep>div:first-child{flex:0 0 auto!important;display:flex;overflow-x:auto;border-right:0!important;border-bottom:1px solid #262d3a}.mob .m-ep>div:first-child>div{flex:0 0 auto;white-space:nowrap}
-.mob .m-oa [style*="width: 170px"]{width:136px!important;padding:6px!important}
+.mob .m-oa>div:last-child{flex-direction:column!important}.mob .m-oa>div:last-child>div:first-child{width:auto!important;flex-direction:row!important;overflow-x:auto!important;padding:6px!important;border-right:0!important;border-bottom:1px solid #262d3a}.mob .m-oa>div:last-child>div:first-child>button{flex:0 0 auto!important;width:auto!important;gap:8px;white-space:nowrap}.mob .m-oa [style*="repeat(3"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .mob .m-seg{overflow-x:auto}.mob .m-seg>button{flex:0 0 auto}
 .mob .mvbox>[data-mvh]{flex-wrap:wrap;row-gap:6px!important}.mob .mvbox>[data-mvh]>div{flex:1 1 calc(100% - 130px);min-width:0}.mob .mvbox>[data-mvh]>div~span{order:5}
 .mob .fseg{flex-wrap:nowrap;max-width:100%;overflow-x:auto}
@@ -1653,7 +1658,7 @@ input,select{font-family:inherit}
 <sc-if value="{{isTeamPage}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{ tdOpen }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ tdClose }}" style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 50; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box">
-<div onClick="{{ tpStop }}" style="display: flex; flex-direction: column; width: 100%; max-width: 900px; height: calc(80vh / var(--swz, 1)); background: #12161f; border: 1px solid #343d4e; border-radius: 12px; overflow: hidden">
+<div class="m-oa" onClick="{{ tpStop }}" style="display: flex; flex-direction: column; width: 100%; max-width: 900px; height: calc(80vh / var(--swz, 1)); background: #12161f; border: 1px solid #343d4e; border-radius: 12px; overflow: hidden">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid #262d3a">
 <span style="font-size: 14px; font-weight: 700">{{ tdTitle }}</span>
 
@@ -1676,7 +1681,7 @@ input,select{font-family:inherit}
 </sc-if>
 <sc-if value="{{ tvPick }}" hint-placeholder-val="{{ false }}">
 <div onClick="{{ tvPickClose }}" style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 50; background: rgba(0, 0, 0, 0.55); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box">
-<div onClick="{{ tpStop }}" style="display: flex; flex-direction: column; width: 100%; max-width: 760px; height: min(560px, calc(85vh / var(--swz, 1))); background: #12161f; border: 1px solid #343d4e; border-radius: 12px; overflow: hidden">
+<div class="m-oa" onClick="{{ tpStop }}" style="display: flex; flex-direction: column; width: 100%; max-width: 760px; height: min(560px, calc(85vh / var(--swz, 1))); background: #12161f; border: 1px solid #343d4e; border-radius: 12px; overflow: hidden">
 <div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid #262d3a"><span style="font-size: 14px; font-weight: 700">Gegner wählen</span><button type="button" onClick="{{ tvPickClose }}" style="margin-left: auto; min-height: 32px; width: 32px; border-radius: 8px; border: 1px solid #343d4e; background: transparent; color: #e6e9ef; font-size: 18px; cursor: pointer">&times;</button></div>
 <div style="flex: 1 1 0; min-height: 0; display: flex">
 <div style="width: 160px; flex: none; border-right: 1px solid #262d3a; padding: 10px; display: flex; flex-direction: column; gap: 4px; background: #0f1218; overflow-y: auto"><sc-for list="{{ tvCats }}" as="t" hint-placeholder-count="5"><button type="button" onClick="{{ t.pick }}" style="{{ t.style }}"><span>{{ t.name }}</span><span style="font-size: 11px; color: #8b95a7">{{ t.count }}</span></button></sc-for></div>
@@ -1707,7 +1712,7 @@ input,select{font-family:inherit}
 </div>
 </sc-if>
 
-<div class="m-zoom" style="flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; padding: 20px 24px">
+<div class="m-page m-dk m-tm" style="flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; padding: 20px 24px">
 
 <!-- Linke Spalte: Team, Einsatz, Buffs -->
 <div style="flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
@@ -1715,12 +1720,12 @@ input,select{font-family:inherit}
 <section style="background: #171c25; border: 1px solid #262d3a; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
 <h2 style="margin: 0; font-size: 16px; font-weight: 700">Team<sc-if value="{{ tkHasC }}" hint-placeholder-val="{{ false }}"> &middot; {{ contentName }}</sc-if></h2>
-<span style="display: flex; align-items: center; gap: 12px"><span style="font-size: 12px; color: #a9b3c4">Reihenfolge per Drag and Drop ändern</span><button type="button" onClick="{{ tdebAllTog }}" title="Alle Buffs und Debuffs der Fähigkeiten unter den Monstern zeigen (aus: nur ATK-Buff, DEF-Break, Brand)" style="{{ tdebAllSt }}">Alle Buffs</button><button type="button" onClick="{{ tpAddFn }}" title="{{ tpAddTip }}" style="min-height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #3fb86a; background: transparent; color: #7be0a0; font-size: 13px; font-weight: 600; cursor: pointer; opacity: {{ tpAddOp }}">{{ tpAddTxt }}</button><button type="button" onClick="{{ tdOpenFn }}" title="Ein Deck aus deiner Datei übernehmen: Monster auf die Plätze und deren Runen aus diesem Deck" style="min-height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #3fb86a; background: transparent; color: #7be0a0; font-size: 13px; font-weight: 600; cursor: pointer">Deck importieren</button></span>
+<span style="display: flex; align-items: center; gap: 12px"><span class="m-hide" style="font-size: 12px; color: #a9b3c4">Reihenfolge per Drag and Drop ändern</span><button type="button" onClick="{{ tdebAllTog }}" title="Alle Buffs und Debuffs der Fähigkeiten unter den Monstern zeigen (aus: nur ATK-Buff, DEF-Break, Brand)" style="{{ tdebAllSt }}">Alle Buffs</button><button type="button" onClick="{{ tpAddFn }}" title="{{ tpAddTip }}" style="min-height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #3fb86a; background: transparent; color: #7be0a0; font-size: 13px; font-weight: 600; cursor: pointer; opacity: {{ tpAddOp }}">{{ tpAddTxt }}</button><button type="button" onClick="{{ tdOpenFn }}" title="Ein Deck aus deiner Datei übernehmen: Monster auf die Plätze und deren Runen aus diesem Deck" style="min-height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #3fb86a; background: transparent; color: #7be0a0; font-size: 13px; font-weight: 600; cursor: pointer">Deck importieren</button></span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<div class="m-1 m-tc" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
 <sc-for list="{{team}}" as="p" hint-placeholder-count="5">
 <div draggable="true" onDragStart="{{ p.dragStart }}" onDragOver="{{ p.dragOver }}" onDrop="{{ p.drop }}" onDragEnd="{{ p.dragEnd }}" style="{{ p.cardStyle }}; position: relative">
-<sc-if value="{{ p.hasMon }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ p.clear }}" title="Monster aus dem Team nehmen" aria-label="Monster aus dem Team nehmen" style="position: absolute; right: 8px; top: 8px; width: 26px; height: 26px; padding: 0; border-radius: 6px; border: 1px solid #343d4e; background: #171c25; color: #ff8a8a; font-size: 14px; line-height: 1; cursor: pointer">&times;</button></sc-if>
+<sc-if value="{{ p.hasMon }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ p.clear }}" title="Monster aus dem Team nehmen" aria-label="Monster aus dem Team nehmen" class="m-x" style="position: absolute; right: 8px; top: 8px; width: 26px; height: 26px; padding: 0; border-radius: 6px; border: 1px solid #343d4e; background: #171c25; color: #ff8a8a; font-size: 14px; line-height: 1; cursor: pointer">&times;</button><span class="m-ofl m-ord"><button type="button" onClick="{{ p.left }}" title="Früher am Zug" aria-label="Früher am Zug">&#9650;</button><button type="button" onClick="{{ p.right }}" title="Später am Zug" aria-label="Später am Zug">&#9660;</button></span></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 10px; width: 100%; align-items: center"><div class="spr" data-topen="1" onClick="{{ p.openPick }}" title="{{ p.imgTitle }} · anklicken: Monster wählen" style="{{ p.imgStyle }}; cursor: pointer">{{ p.imgText }}</div>
 <div style="flex: 1 1 110px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <button type="button" data-topen="1" onClick="{{ p.openPick }}" title="Monster aus deiner Sammlung wählen" style="box-sizing: border-box; width: 100%; min-height: 22px; padding: 0; border: 0; border-bottom: 1px dashed #343d4e; background: transparent; color: #e6e9ef; font-size: 15px; font-weight: 700; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ p.monName }}</button>
@@ -1770,14 +1775,14 @@ input,select{font-family:inherit}
 <div style="overflow: auto; max-height: 440px; padding-bottom: 6px">
 <div style="min-width: max-content">
 <div style="display: flex; gap: 3px; margin-bottom: 3px; position: sticky; top: 0; z-index: 2; background: #171c25">
-<div style="flex: 0 0 150px; position: sticky; left: 0; background: #171c25; z-index: 1; font-size: 12px; color: #a9b3c4; display: flex; align-items: center; padding: 0 8px">Monster</div>
+<div class="m-c1" style="flex: 0 0 150px; position: sticky; left: 0; background: #171c25; z-index: 1; font-size: 12px; color: #a9b3c4; display: flex; align-items: center; padding: 0 8px">Monster</div>
 <sc-for list="{{tickNums}}" as="n" hint-placeholder-count="12">
 <div style="flex: 0 0 56px; text-align: center; font-size: 12px; font-weight: 600; color: #a9b3c4">{{ n.n }}</div>
 </sc-for>
 </div>
 <sc-for list="{{matrix}}" as="row" hint-placeholder-count="8">
 <div style="display: flex; gap: 3px; margin-bottom: 3px">
-<div style="flex: 0 0 150px; box-sizing: border-box; position: sticky; left: 0; background: #171c25; z-index: 1; height: 40px; padding: 0 8px; display: flex; flex-direction: column; justify-content: center">
+<div class="m-c1" style="flex: 0 0 150px; box-sizing: border-box; position: sticky; left: 0; background: #171c25; z-index: 1; height: 40px; padding: 0 8px; display: flex; flex-direction: column; justify-content: center">
 <span style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ row.name }}</span>
 <span style="font-size: 11px; color: #a9b3c4">{{ row.sub }}</span>
 </div>
@@ -1804,7 +1809,7 @@ input,select{font-family:inherit}
 
 <sc-if value="{{ isTune }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="font-size: 13px; color: #a9b3c4">Pro Monster anpassen (leer = Wert aus deinen Runen)</span><button type="button" onClick="{{ tuReset }}" style="min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid #343d4e; background: transparent; color: #c4ccd9; font-size: 12px; cursor: pointer">Zurücksetzen</button></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px">
+<div class="m-1" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px">
 <sc-for list="{{ tuCards }}" as="c" hint-placeholder-count="5"><div style="{{ c.cardSt }}">
 <div style="display: flex; gap: 10px; align-items: stretch">
 <div style="flex: 0 0 auto; position: relative"><div class="spr" style="{{ c.img }}">{{ c.imgTxt }}</div><span title="{{ c.chipTip }}" style="{{ c.chipSt }}">{{ c.chip }}</span></div>
@@ -1930,7 +1935,7 @@ input,select{font-family:inherit}
 </div></sc-if>
 <div class="m-tl" style="display: contents">
 <sc-for list="{{monList}}" as="m" hint-placeholder-count="6">
-<div draggable="{{ m.dragOn }}" onDragStart="{{ m.dragStart }}" onDragOver="{{ m.dragOver }}" onDrop="{{ m.drop }}" onDragEnd="{{ m.dragEnd }}" style="{{ m.wrapStyle }}">
+<div draggable="{{ m.dragOn }}" onDragStart="{{ m.dragStart }}" onDragOver="{{ m.dragOver }}" onDrop="{{ m.drop }}" onDragEnd="{{ m.dragEnd }}" style="{{ m.wrapStyle }}"><sc-if value="{{ m.ordOn }}" hint-placeholder-val="{{ false }}"><button type="button" class="m-ofl m-ofw" onClick="{{ m.ordUp }}" title="Früher am Zug" aria-label="Früher am Zug">&#9664;</button></sc-if>
 <button type="button" class="mqc" onClick="{{ m.pick }}" style="{{ m.style }}; padding: 8px 8px 8px 8px; gap: 8px; flex: 1 1 0; width: 100%; min-width: 0; box-sizing: border-box">
 <span class="spr" style="{{ m.imgStyle }}">{{ m.imgText }}</span>
 <span style="display: flex; flex-direction: column; gap: 2px; text-align: left; min-width: 0; flex: 1 1 0">
@@ -4124,7 +4129,7 @@ class Component extends DCLogic {
       const mob = () => !!window.SW_MOB || window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700;
       const apply = () => {
         const M = mob(); document.documentElement.classList.toggle('mob', M);
-        if (M) { document.body.style.zoom = ''; document.body.style.setProperty('--swz', '1'); document.body.style.setProperty('--mz', String(Math.min(1, document.documentElement.clientWidth / 760))); return; }
+        if (M) { document.body.style.zoom = ''; document.body.style.setProperty('--swz', '1'); return; }
         const z = Math.max(0.4, Math.min(1, (window.innerWidth || BASE) / BASE));
         const v = z >= 0.999 ? '' : String(z);
         if (document.body.style.zoom !== v) document.body.style.zoom = v;
@@ -10660,6 +10665,7 @@ lmT: r[6] ? (MAINN[r[6][0]] || 'Effekt').replace(/ %$/, '') : '–', lmV: r[6] ?
         imgText: swTxt(m.mid, String(i + 1)),
         meta: (teamSel > 0 ? 'Platz ' + (teamArr.indexOf(i) + 1) + ' · ' : '') + (fx ? 'fest · ' : '') + (teamSel > 0 && (showL || fx) ? '' : 'SPD ') + total(m, 3),
         pick: () => { const u2 = (st.lib || [])[i]; if (this._tmBlk && u2 && this._tmBlk[u2.uid] && st.optMode === 'team') { this.tmShow(i); this.setState({ delArm: -1 }); } else this.setState({ libSel: i, delArm: -1 }); },
+        ordOn: teamSel > 0 && teamArr.indexOf(i) > 0, ordUp: () => { const k = teamArr.indexOf(i); if (k < 1) return; const arr = teamArr.slice(); arr.splice(k, 1); arr.splice(k - 1, 0, i); this.setState({ teams: teamsAll.map((t, q) => (q === teamIx ? arr : t)) }); },
         dragOn: teamSel > 0 ? 'true' : 'false',
         dragStart: (e) => { if (teamSel <= 0) return; try { e.dataTransfer.setData('text/plain', String(i)); e.dataTransfer.effectAllowed = 'move'; } catch (err) {} this.setState({ tmDrag: i }); },
         dragOver: (e) => { if (teamSel > 0 && st.tmDrag != null) { e.preventDefault(); if (st.tmOver !== i) this.setState({ tmOver: i }); } },
