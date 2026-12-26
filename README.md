@@ -20,6 +20,8 @@ Downloads for Linux and Windows are under [Releases](https://github.com/Noxis123
 
 To load your account you need the JSON file from the [Summoners War Exporter](https://github.com/Xzandro/sw-exporter). Import it under *Options*.
 
+Optional: the [exporter plugin](exporter-plugin/README.md) shows Dimension Hole drops and rune upgrades live while you play.
+
 You can switch the language under *Options → Sprache / Language*.
 
 ## Your data

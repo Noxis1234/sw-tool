@@ -20,7 +20,7 @@ module.exports = {
         if (!req) return;
         const cmd = String(req.command).toLowerCase();
         if (cmd === 'battledimensionholedungeonresult_v2') { this.handle(proxy, config, req, resp); return; }
-        // Aufwerten von Runen (einzeln oder viele auf einmal): jede geänderte Rune als upgrade_rune melden
+        // Rune upgrades (single or many at once): report every changed rune as upgrade_rune
         if (cmd.indexOf('upgrade') >= 0 && cmd.indexOf('rune') >= 0) this.handleUpgrade(proxy, config, req, resp);
       } catch (e) {
         proxy.log({ type: 'error', source: 'plugin', name: this.pluginName, message: String(e && e.message || e) });
@@ -44,7 +44,7 @@ module.exports = {
       const name = `${req.wizard_id}-live-${resp.tvalue}-up${i}.json`;
       fs.writeFileSync(path.join(dir, name), JSON.stringify(o, null, 2));
     });
-    proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `Aufwertung ${req.command}: ${found.length} Rune(n) gemeldet.` });
+    proxy.log({ type: 'success', source: 'plugin', name: this.pluginName, message: `Upgrade ${req.command}: ${found.length} rune(s) reported.` });
   },
   handle(proxy, config, req, resp) {
     if (!resp || resp.win_lose !== 1) return;
