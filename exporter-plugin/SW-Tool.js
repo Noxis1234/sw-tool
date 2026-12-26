@@ -10,7 +10,7 @@ const path = require('path');
 module.exports = {
   defaultConfig: { enabled: true, summons: true },
   defaultConfigDetails: { enabled: { label: 'Report Dimension Hole drops and rune upgrades', type: 'checkbox' }, summons: { label: 'Report summons', type: 'checkbox' } },
-  pluginName: 'DimensionHoleLive',
+  pluginName: 'SW-Tool',
   pluginDescription: 'Reports Dimension Hole drops, rune upgrades and summons live to the SW Run-Planer.',
   init(proxy, config) {
     proxy.on('apiCommand', (req, resp) => {
