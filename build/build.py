@@ -58,6 +58,7 @@ geg_p = os.path.join(root, "daten", "gegner", "gegner.json")  # Kristalle/Türme
 gegner = open(geg_p, encoding="utf-8").read() if os.path.exists(geg_p) else "null"
 lang_js = open(os.path.join(root, "build", "sprache.js"), encoding="utf-8").read()  # Sprachauswahl Deutsch/Englisch
 lang_en = json.dumps(json.load(open(os.path.join(root, "daten", "sprache", "en.json"), encoding="utf-8")), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+webapp = open(os.path.join(root, "build", "webapp.js"), encoding="utf-8").read()  # nur aktiv, wenn die Seite über https im Ordner dist/ liegt
 runtime = open(os.path.join(root, "build", "dc-runtime.js"), encoding="utf-8").read()
 helmet = re.sub(r"<link[^>]*fonts\.g[^>]*>", "", helmet)  # keine Internetschrift noetig
 import base64
@@ -71,7 +72,8 @@ wasm_tag = ""
 if wasm_p:
     wasm_tag = "<script>window.SW_WASM_B64 = " + json.dumps(base64.b64encode(open(wasm_p, "rb").read()).decode()) + ";</script>\n"
 out = f"""<!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1016"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SW-Tool">
 <title>SW-Tool {version}</title>
 {helmet}
 </head><body>
@@ -96,6 +98,7 @@ out = f"""<!doctype html>
 {script}
 DCLogic.mount(Component, document.getElementById('app'), document.getElementById('tpl'), {json.dumps(defaults)});
 </script>
+<script>{webapp}</script>
 </body></html>"""
 os.makedirs(os.path.join(root, "dist"), exist_ok=True)
 p = _arg("--out") or os.path.join(root, "dist", "SW-Tool.html")

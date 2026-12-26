@@ -90,12 +90,40 @@ input,select{font-family:inherit}
 .tl-label:hover .tl-ctl,.tl-label:focus-within .tl-ctl{opacity:1;pointer-events:auto}
 .tl-label:hover .tl-title,.tl-label:focus-within .tl-title{border-color:rgba(0,0,0,0.3)!important;background:rgba(255,255,255,0.25)!important}
 .mvwrap{pointer-events:none}.mvbox{pointer-events:auto;max-height:calc(86vh / var(--swz, 1));overflow-y:auto;scrollbar-width:thin}[data-mvh]{touch-action:none;user-select:none}
+/* ---------- Handy (Klasse mob, siehe __swZoom) ---------- */
+.mob body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+.mob .swnav{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:44;height:auto!important;flex-direction:row!important;gap:2px!important;padding:4px 6px calc(4px + env(safe-area-inset-bottom))!important;overflow-x:auto!important;overflow-y:hidden!important;border-right:0!important;border-top:1px solid #262d3a}
+.mob .swnav>button{flex:0 0 68px!important;margin:0!important}.mob .swnav>button:first-child{flex:0 0 42px!important;margin:0 4px!important}.mob .swnav>div{margin:0!important;padding:0!important;flex:0 0 auto}
+.mob .swmain{overflow-x:clip;padding-top:env(safe-area-inset-top);padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.mob input,.mob select,.mob textarea{font-size:16px!important}
+.mob .m-page{padding:12px 10px!important;min-width:0}.mob .m-page section{padding:12px 10px!important}
+.mob .m-1{grid-template-columns:minmax(0,1fr)!important}.mob .m-2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.mob .m-h1{font-size:24px!important;margin:0!important}.mob .m-hide{display:none!important}
+.mob .m-dk,.mob .m-col{flex-direction:column!important;align-items:stretch!important}.mob .m-dk>*,.mob .m-col>*{flex:0 0 auto!important;width:auto!important}
+.mob .m-cats{flex-direction:row!important;overflow-x:auto;padding:6px!important}.mob .m-cats>button{flex:0 0 auto!important;width:auto!important;gap:8px;white-space:nowrap}
+.mob .m-5{gap:4px!important;padding:8px 4px!important}.mob .m-5>*{width:calc(20% - 4px)!important}
+.mob .m-full{flex:1 1 100%!important;min-width:0!important}
+.mob .m-left{position:static!important;max-height:none!important;flex:1 1 100%!important;width:100%!important}
+.mob .m-lbtn{position:static!important;flex:1 1 100%!important;flex-direction:row!important;justify-content:center;padding:10px!important}.mob .m-lbtn>span{writing-mode:horizontal-tb!important}
+.mob .mdrow{grid-template-columns:minmax(0,1fr)!important;gap:6px!important;padding:10px!important}.mob .mdgrip{display:none!important}
+.m-only{display:none}.mob .m-only{display:block}
+.m-fb{min-height:44px;border-radius:8px;border:1px solid #343d4e;background:#171c25;color:#e6e9ef;font-size:14px;font-weight:700}
+.mob .m-tabs{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%}.mob .m-tabs>button{flex:0 0 auto!important}.mob .m-wrap{flex-wrap:wrap!important}
+.mob .ffr{max-width:100%;min-width:0}.mob .ffr>.ffb{min-width:0;flex:0 1 auto}.mob .ffr select{min-width:0;max-width:190px}
+.mob .m-zoom{zoom:var(--mz,.55);flex:0 0 auto!important;width:760px;box-sizing:border-box;padding:16px 12px!important}
+.mob .m-page [style*="display: flex"],.mob .m-page [style*="display: grid"]{max-width:100%;min-width:0}.mob .m-page section{min-width:0;max-width:100%;box-sizing:border-box}
+.mob .m-page select{max-width:100%}
+.mob .m-gr>*{flex:1 1 100%!important;width:auto!important;box-sizing:border-box}
+.mob .m-seg{overflow-x:auto}.mob .m-seg>button{flex:0 0 auto}
+.mob .mvbox>[data-mvh]{flex-wrap:wrap;row-gap:6px!important}.mob .mvbox>[data-mvh]>div{flex:1 1 calc(100% - 130px);min-width:0}.mob .mvbox>[data-mvh]>div~span{order:5}
+.mob .fseg{flex-wrap:nowrap;max-width:100%;overflow-x:auto}
+.mob .mvwrap{padding:calc(8px + env(safe-area-inset-top)) 8px 80px!important}.mob .mvbox{max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 96px - env(safe-area-inset-bottom))!important;box-sizing:border-box}
 </style>
 </helmet>
 <div style="box-sizing: border-box; min-height: 1900px; background: #0f1218; color: #e6e9ef; font-family: Inter, system-ui, sans-serif; font-size: 14px; display: flex; flex-direction: row">
 
 <!-- Seitenleiste -->
-<aside class="noscr" style="flex: 0 0 78px; box-sizing: border-box; position: sticky; top: 0; align-self: flex-start; height: calc(100vh / var(--swz, 1)); overflow-x: hidden; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; background: #0d1016; border-right: 1px solid #1e2431">
+<aside class="noscr swnav" style="flex: 0 0 78px; box-sizing: border-box; position: sticky; top: 0; align-self: flex-start; height: calc(100vh / var(--swz, 1)); overflow-x: hidden; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; background: #0d1016; border-right: 1px solid #1e2431">
 <button type="button" onClick="{{ goHome }}" aria-label="Start" title="Start · SW-Tool" style="border: 0; cursor: pointer; {{ homeRing }}width: 42px; height: 42px; border-radius: 12px; margin-bottom: 10px; background: linear-gradient(135deg, #4f56d6, #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; letter-spacing: 0.5px; color: #fff; flex: 0 0 auto">SW</button>
 <button type="button" class="sbn" title="Monster" onClick="{{ goMondex }}" style="{{ navMondexStyle }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Monster</span></button>
 <button type="button" class="sbn" title="Optimizer" onClick="{{ goMonster }}" style="{{ navMonsterStyle }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Optimizer</span></button>
@@ -111,11 +139,11 @@ input,select{font-family:inherit}
 <button type="button" onClick="{{ goCred }}" title="Credits anzeigen" style="margin-top: 4px; min-height: 34px; padding: 0 4px; border: 0; background: transparent; color: #8b95a7; font: inherit; font-size: 10px; line-height: 1.35; cursor: pointer">Credits<br>{{ appVersion }}</button>
 </div>
 </aside>
-<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<div class="swmain" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
 
 <!-- ===================== SEITE: START ===================== -->
 <sc-if value="{{ isHomePage }}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 16px; padding: 24px; box-sizing: border-box; width: 100%">
+<div class="m-page" style="flex: 1 1 0; display: flex; flex-direction: column; gap: 16px; padding: 24px; box-sizing: border-box; width: 100%">
 <section style="background: #171c25; border: 1px solid #262d3a; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
 <h2 title="Klick öffnet einen Eintrag, Rechtsklick blendet ihn aus" style="margin: 0; font-size: 18px; font-weight: 700">{{ hmTitle }}</h2>
@@ -127,8 +155,8 @@ input,select{font-family:inherit}
 <sc-if value="{{ hmNone }}" hint-placeholder-val="{{ false }}"><div data-tour="home" style="font-size: 13px; color: #a9b3c4">Noch keine Runen oder Artefakte: oben die JSON-Datei importieren.</div></sc-if>
 <sc-if value="{{ hmPool }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap; font-size: 12px; color: #a9b3c4; padding-top: 12px; border-top: 1px solid #2a313e">
-<div role="group" aria-label="Anzeigen" style="display: flex; gap: 2px; padding: 2px; border-radius: 8px; border: 1px solid #2b3240; background: #12161d"><sc-for list="{{ hmKinds }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" style="{{ o.st }}">{{ o.label }}</button></sc-for></div>
-<div role="group" aria-label="Reihenfolge" style="display: flex; gap: 2px; padding: 2px; border-radius: 8px; border: 1px solid #2b3240; background: #12161d"><sc-for list="{{ hmOrders }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" title="{{ o.tip }}" style="{{ o.st }}">{{ o.label }}</button></sc-for></div>
+<div class="m-seg noscr" role="group" aria-label="Anzeigen" style="display: flex; gap: 2px; padding: 2px; border-radius: 8px; border: 1px solid #2b3240; background: #12161d"><sc-for list="{{ hmKinds }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" style="{{ o.st }}">{{ o.label }}</button></sc-for></div>
+<div class="m-seg noscr" role="group" aria-label="Reihenfolge" style="display: flex; gap: 2px; padding: 2px; border-radius: 8px; border: 1px solid #2b3240; background: #12161d"><sc-for list="{{ hmOrders }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" title="{{ o.tip }}" style="{{ o.st }}">{{ o.label }}</button></sc-for></div>
 <div role="group" aria-label="Darstellung" style="display: flex; gap: 2px; padding: 2px; border-radius: 8px; border: 1px solid #2b3240; background: #12161d"><sc-for list="{{ hmViews }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" style="{{ o.st }}">{{ o.label }}</button></sc-for></div>
 <label style="display: flex; align-items: center; gap: 8px">Anzahl<input type="number" min="1" max="500" step="1" value="{{ hmNVal }}" onChange="{{ hmSetN }}" title="Wie viele der neuesten Einträge angezeigt werden (1 bis 500)" style="width: 64px; min-height: 32px; box-sizing: border-box; padding: 0 8px; border-radius: 8px; border: 1px solid #2b3240; background: #12161d; color: #e6e9ef; font-size: 13px"></label>
 <sc-if value="{{ hmCanRestore }}" hint-placeholder-val="{{ false }}"><span>{{ hmHidTxt }}</span><button type="button" onClick="{{ hmRestore }}" style="min-height: 26px; padding: 0 10px; border-radius: 6px; border: 1px solid #343d4e; background: transparent; color: #c4ccd9; font-size: 12px; font-weight: 600; cursor: pointer">Wieder anzeigen</button></sc-if>
@@ -189,15 +217,15 @@ input,select{font-family:inherit}
 
 <!-- ===================== SEITE: MONSTER (Katalog) ===================== -->
 <sc-if value="{{isMondexPage}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 0; background: radial-gradient(ellipse at 85% 0%, rgba(60, 90, 140, 0.18), transparent 55%), #0b0e14; padding: 28px 24px 40px">
+<div class="m-page" style="flex: 1 1 0; background: radial-gradient(ellipse at 85% 0%, rgba(60, 90, 140, 0.18), transparent 55%), #0b0e14; padding: 28px 24px 40px">
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap">
-<h1 style="margin: 0 0 6px; font-size: 44px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1">Monsterkatalog</h1>
+<h1 class="m-h1" style="margin: 0 0 6px; font-size: 44px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1">Monsterkatalog</h1>
 
 </div>
 <sc-if value="{{ mdPicking }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 8px; border: 1px solid #3fb86a; background: #1f3a2b; color: #7be0a0; font-size: 14px; font-weight: 600">{{ mdPickText }}<button type="button" onClick="{{ cancelPick }}" style="min-height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid #3fb86a; background: transparent; color: #7be0a0; cursor: pointer">Abbrechen</button></div></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-<input type="text" aria-label="Monster suchen" placeholder="Name oder Familie suchen" value="{{ mdQuery }}" onInput="{{ setMdQuery }}" style="flex: 0 1 210px; min-width: 120px; box-sizing: border-box; min-height: 40px; padding: 0 12px; border-radius: 6px; border: 1px solid #2c3442; background: #121722; color: #e6e9ef; font-size: 14px">
+<input type="text" class="m-full" aria-label="Monster suchen" placeholder="Name oder Familie suchen" value="{{ mdQuery }}" onInput="{{ setMdQuery }}" style="flex: 0 1 210px; min-width: 120px; box-sizing: border-box; min-height: 40px; padding: 0 12px; border-radius: 6px; border: 1px solid #2c3442; background: #121722; color: #e6e9ef; font-size: 14px">
 <div style="display: flex; align-items: center; gap: 4px; padding: 3px; border: 1px solid #2c3442; border-radius: 8px; background: #121722">
 <span style="font-size: 13px; font-weight: 600; padding: 0 8px; color: #c4ccd9">Effekte</span>
 <sc-for list="{{ mdEffModes }}" as="c" hint-placeholder-count="4"><button type="button" title="{{ c.title }}" onClick="{{ c.pick }}" style="{{ c.style }}"><sc-if value="{{ c.hasIcon }}" hint-placeholder-val="{{ false }}"><img src="{{ c.icon }}" alt="" style="width: 24px; height: 24px; display: block"></sc-if>{{ c.label }}</button></sc-for>
@@ -222,7 +250,7 @@ input,select{font-family:inherit}
 <button type="button" onClick="{{ mdFoldTog }}" aria-expanded="{{ mdFoldOff }}" title="Filter für Effekte, Fähigkeiten und Anführer ein- oder ausklappen" style="margin-left: auto; min-height: 28px; padding: 0 4px; border: 0; background: transparent; color: {{ mdFoldCol }}; font-size: 12px; cursor: pointer">{{ mdFoldTxt }}</button>
 </div>
 <sc-if value="{{ mdFoldOff }}" hint-placeholder-val="{{ true }}">
-<div data-tour="mdeff" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div class="m-1" data-tour="mdeff" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #141922; border: 1px solid #262d3a; min-width: 0">
 <div style="display: flex; align-items: center; min-height: 34px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #ff7a66">Debuffs</div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><sc-for list="{{ mdDebuffChips }}" as="c" hint-placeholder-count="4"><button type="button" title="{{ c.title }}" onClick="{{ c.pick }}" style="{{ c.style }}"><sc-if value="{{ c.hasIcon }}" hint-placeholder-val="{{ false }}"><img src="{{ c.icon }}" alt="" style="width: 24px; height: 24px; display: block"></sc-if>{{ c.label }}</button></sc-for><sc-for list="{{ mdDebuffMore }}" as="c" hint-placeholder-count="4"><button type="button" title="{{ c.title }}" onClick="{{ c.pick }}" style="{{ c.style }}"><sc-if value="{{ c.hasIcon }}" hint-placeholder-val="{{ false }}"><img src="{{ c.icon }}" alt="" style="width: 24px; height: 24px; display: block"></sc-if>{{ c.label }}</button></sc-for></div>
@@ -456,7 +484,7 @@ input,select{font-family:inherit}
 
 <!-- ===================== SEITE: MONSTER-DETAIL ===================== -->
 <sc-if value="{{isMdetailPage}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 20px; padding: 20px 24px">
+<div class="m-page" style="flex: 1 1 0; display: flex; flex-direction: column; gap: 20px; padding: 20px 24px">
 <div><button type="button" onClick="{{ backToMondex }}" style="min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #343d4e; background: transparent; color: #e6e9ef; font-size: 13px">&larr; {{ mdBackTxt }}</button></div>
 <sc-if value="{{ hasMdSel }}" hint-placeholder-val="{{ true }}">
 <section style="background: #171c25; border: 1px solid #262d3a; border-radius: 12px; padding: 16px; box-sizing: border-box; min-width: 0; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
@@ -482,7 +510,7 @@ input,select{font-family:inherit}
 </div>
 </div>
 <sc-if value="{{ hasUnit }}" hint-placeholder-val="{{ false }}">
-<div style="flex: 0 0 280px; box-sizing: border-box; padding-top: 4px; display: flex; flex-direction: column; gap: 12px">
+<div class="m-full" style="flex: 0 0 280px; box-sizing: border-box; padding-top: 4px; display: flex; flex-direction: column; gap: 12px">
 <div style="position: relative">
 <sc-if value="{{ mdkMore }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ mdkToggle }}" aria-expanded="{{ mdkOpen }}" title="Runen welches Inhalts anzeigen? Ändert nichts an deinen Decks." style="box-sizing: border-box; width: 100%; min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #343d4e; background: #0f1218; color: #e6e9ef; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ mdkText }}</span><span>&#9662;</span></button></sc-if>
 <sc-if value="{{ mdkOne }}" hint-placeholder-val="{{ false }}"><div title="Für dieses Monster gibt es in deiner Datei nur die normalen Runen." style="min-height: 34px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #a9b3c4">{{ mdkText }}</div></sc-if>
@@ -506,13 +534,13 @@ input,select{font-family:inherit}
 </div>
 </div>
 </sc-if>
-<div title="Werte auf 6★ Stufe 40 ohne Runen. Der Balken zeigt den Anteil am höchsten Wert im Spiel." style="flex: 0 1 320px; min-width: 250px; display: flex; flex-direction: column; gap: 11px; padding-top: 4px">
+<div title="Werte auf 6★ Stufe 40 ohne Runen. Der Balken zeigt den Anteil am höchsten Wert im Spiel." class="m-full" style="flex: 0 1 320px; min-width: 250px; display: flex; flex-direction: column; gap: 11px; padding-top: 4px">
 <sc-for list="{{ dStats }}" as="r" hint-placeholder-count="8">
 <div title="{{ r.tip }}" style="display: grid; grid-template-columns: 20px 34px minmax(0, 1fr) 56px; align-items: center; gap: 10px; min-height: 22px"><img src="{{ r.icon }}" alt="" style="width: 20px; height: 20px; display: block"><span style="font-size: 13px; color: #a9b3c4">{{ r.label }}</span><span style="height: 8px; border-radius: 4px; background: #262d3a; overflow: hidden"><span style="{{ r.bar }}"></span></span><strong style="text-align: right; font-size: 15px; font-variant-numeric: tabular-nums">{{ r.value }}</strong></div>
 </sc-for>
 </div>
 </section>
-<div style="display: flex; align-items: stretch; gap: 16px">
+<div class="m-col" style="display: flex; align-items: stretch; gap: 16px">
 <section style="background: #171c25; border: 1px solid #262d3a; border-radius: 12px; padding: 16px; box-sizing: border-box; flex: 0 0 66%; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px"><h2 style="margin: 0; font-size: 16px; font-weight: 700">Fähigkeiten</h2><div style="display: flex; gap: 6px"><sc-for list="{{ dSkTabs }}" as="b" hint-placeholder-count="2"><button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.on }}" title="{{ b.title }}" style="{{ b.st }}">{{ b.label }}</button></sc-for></div></div>
 <sc-if value="{{ dKiMiss }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #8b95a7">Für dieses Monster gibt es noch keine Daten zum Auto-Kampf.</div></sc-if>
@@ -525,7 +553,7 @@ input,select{font-family:inherit}
 <sc-if value="{{ k.kiPas }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #a9b3c4">Passiv: wirkt von selbst und wird im Auto-Kampf nicht ausgewählt.</div></sc-if>
 <sc-if value="{{ k.hasEff }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 8px 18px"><sc-for list="{{ k.effects }}" as="e" hint-placeholder-count="3"><span title="{{ e.tip }}" style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #e6e9ef"><img src="{{ e.icon }}" alt="" style="{{ e.st }}"><span>{{ e.name }} <strong>{{ e.p }}</strong></span></span></sc-for></div></sc-if>
 </div>
-<sc-if value="{{ k.hasProg }}" hint-placeholder-val="{{ false }}"><div style="flex: 0 1 40%; min-width: 210px; box-sizing: border-box; padding: 12px 14px; border-radius: 8px; border: 1px solid #2c3442; background: #171c25; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; font-weight: 700; color: #a9b3c4">Skill-Ups</div><sc-for list="{{ k.ups }}" as="u" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 10px; min-height: 28px; font-size: 14px"><span style="flex: 0 0 22px; height: 22px; border-radius: 11px; background: #f2b441; color: #1a1305; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ u.n }}</span><img src="{{ u.icon }}" alt="" style="flex: 0 0 16px; width: 16px; height: 16px; display: block"><span>{{ u.t }}</span></div></sc-for></div></sc-if>
+<sc-if value="{{ k.hasProg }}" hint-placeholder-val="{{ false }}"><div class="m-full" style="flex: 0 1 40%; min-width: 210px; box-sizing: border-box; padding: 12px 14px; border-radius: 8px; border: 1px solid #2c3442; background: #171c25; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; font-weight: 700; color: #a9b3c4">Skill-Ups</div><sc-for list="{{ k.ups }}" as="u" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 10px; min-height: 28px; font-size: 14px"><span style="flex: 0 0 22px; height: 22px; border-radius: 11px; background: #f2b441; color: #1a1305; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{ u.n }}</span><img src="{{ u.icon }}" alt="" style="flex: 0 0 16px; width: 16px; height: 16px; display: block"><span>{{ u.t }}</span></div></sc-for></div></sc-if>
 </div>
 </sc-for>
 </section>
@@ -863,13 +891,13 @@ input,select{font-family:inherit}
 </sc-if>
 <!-- ===================== SEITE: RUNEN ===================== -->
 <sc-if value="{{isRunesPage}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 14px; padding: 20px 24px">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><div role="tablist" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ rnTabs }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" onClick="{{ t.pick }}" style="{{ t.style }}"><span style="{{ t.icon }}"></span>{{ t.label }}<span style="font-size: 12px; font-weight: 500; opacity: 0.75">{{ t.count }}</span></button></sc-for></div><sc-if value="{{ rnTools }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ rrToggle }}" style="margin-left: auto; {{ rrBtnSt }}">Runenbewertungen</button><button type="button" onClick="{{ stToggle }}" style="{{ stBtnSt }}">Statistiken</button></sc-if></div>
+<div class="m-page" style="flex: 1 1 0; display: flex; flex-direction: column; gap: 14px; padding: 20px 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><div class="m-tabs noscr" role="tablist" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ rnTabs }}" as="t" hint-placeholder-count="4"><button type="button" role="tab" onClick="{{ t.pick }}" style="{{ t.style }}"><span style="{{ t.icon }}"></span>{{ t.label }}<span style="font-size: 12px; font-weight: 500; opacity: 0.75">{{ t.count }}</span></button></sc-for></div><sc-if value="{{ rnTools }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ rrToggle }}" style="margin-left: auto; {{ rrBtnSt }}">Runenbewertungen</button><button type="button" onClick="{{ stToggle }}" style="{{ stBtnSt }}">Statistiken</button></sc-if></div>
 <sc-if value="{{ rrOff }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px">
-<sc-if value="{{ rnHideLb }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ rnToggleL }}" aria-label="Monster und Werte einblenden" title="Monster und Werte einblenden" style="position: sticky; top: 12px; flex: 0 0 34px; align-self: flex-start; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 0; border-radius: 10px; border: 1px solid #343d4e; background: #1b2231; color: #e6e9ef; font-size: 12px; font-weight: 600; cursor: pointer"><span aria-hidden="true">&#9654;</span><span style="writing-mode: vertical-rl">Monster &amp; Werte</span></button></sc-if>
+<sc-if value="{{ rnHideLb }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ rnToggleL }}" class="m-lbtn" aria-label="Monster und Werte einblenden" title="Monster und Werte einblenden" style="position: sticky; top: 12px; flex: 0 0 34px; align-self: flex-start; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 0; border-radius: 10px; border: 1px solid #343d4e; background: #1b2231; color: #e6e9ef; font-size: 12px; font-weight: 600; cursor: pointer"><span aria-hidden="true">&#9654;</span><span style="writing-mode: vertical-rl">Monster &amp; Werte</span></button></sc-if>
 <sc-if value="{{ rnShowL }}" hint-placeholder-val="{{ true }}">
-<div data-sk="rnleft" style="position: sticky; top: 12px; max-height: calc(100vh / var(--swz, 1) - 24px); overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; flex: 0 0 436px; width: 436px; max-width: 100%; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div class="m-left" data-sk="rnleft" style="position: sticky; top: 12px; max-height: calc(100vh / var(--swz, 1) - 24px); overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; flex: 0 0 436px; width: 436px; max-width: 100%; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8b95a7">Monster &amp; Werte</span><button type="button" onClick="{{ rnToggleL }}" style="min-height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid #343d4e; background: transparent; color: #e6e9ef; font-size: 12px; cursor: pointer">&#9664; Ausblenden</button></div>
 <section style="background: #171c25; border: 1px solid #262d3a; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column">
 <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: linear-gradient(180deg, #1c222d, #171c25)">
@@ -881,7 +909,7 @@ input,select{font-family:inherit}
 </div>
 <sc-if value="{{ rnNoMon }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #a9b3c4; padding: 0 14px 12px">Noch kein Monster. Unter „Monster“ eines anlegen oder die JSON-Datei importieren.</div></sc-if>
 <sc-if value="{{ rnHasMonP }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-top: 1px solid #262d3a; background: #1d1912">
+<div class="m-wrap" style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-top: 1px solid #262d3a; background: #1d1912">
 <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #f2b441; text-transform: uppercase">Probeset</span><span style="font-size: 12px; color: #c9b88f; white-space: nowrap">{{ rnPSub }}</span><span style="flex: 1 1 auto"></span>
 <button type="button" onClick="{{ rnResetPick }}" style="{{ rnResetStyle }}">Verwerfen</button><button type="button" onClick="{{ rnApply }}" style="{{ rnApplyStyle }}">Übernehmen</button>
 </div>
@@ -985,8 +1013,10 @@ input,select{font-family:inherit}
 <sc-if value="{{ rnNone }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #a9b3c4">Noch keine Runen: unter „Optionen“ die JSON-Datei importieren.</div></sc-if>
 <sc-if value="{{ rnHas }}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{ rnDdOpen }}" hint-placeholder-val="{{ false }}"><div onClick="{{ rnDdClose }}" style="position: fixed; inset: 0; z-index: 29"></div></sc-if>
-<div style="display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid #262d3a; border-radius: 10px; background: #12161e">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px">
+<button type="button" class="m-only m-fb" onClick="{{ rnFltTog }}" aria-expanded="{{ rnFltOpen }}">{{ rnFltTxt }}</button>
+<div class="{{ rnFltCls }}" style="display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid #262d3a; border-radius: 10px; background: #12161e">
+<button type="button" class="m-only m-fb" onClick="{{ rnFltTog }}" aria-expanded="{{ rnFltOpen }}">{{ rnFltTxt }}</button>
+<div class="{{ rnFltCls }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px">
 <div class="ffr"><span>Slot</span><span class="fseg"><sc-for list="{{ rnSlotBtns }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" title="{{ o.tip }}" aria-pressed="{{ o.on }}">{{ o.l }}</button></sc-for></span></div>
 <div class="ffr"><span>Quelle</span><span class="fseg"><sc-for list="{{ rnSrcBtns }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" title="{{ o.tip }}" aria-pressed="{{ o.on }}">{{ o.l }}</button></sc-for></span></div>
 <button type="button" onClick="{{ resetRn }}" style="{{ rnResetSt }}">&times; Filter zurücksetzen</button>
@@ -1023,8 +1053,10 @@ input,select{font-family:inherit}
 <section style="background: #171c25; border: 1px solid #262d3a; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 16px; font-weight: 700">Artefakte <span style="font-size: 12px; font-weight: 400; color: #a9b3c4">Klick setzt das Artefakt auf das Monster (nur in der App)</span></h2>
 <sc-if value="{{ arDdOpen }}" hint-placeholder-val="{{ false }}"><div onClick="{{ rnDdClose }}" style="position: fixed; inset: 0; z-index: 29"></div></sc-if>
-<div style="display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid #262d3a; border-radius: 10px; background: #12161e">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px">
+<button type="button" class="m-only m-fb" onClick="{{ rnFltTog }}" aria-expanded="{{ rnFltOpen }}">{{ rnFltTxt }}</button>
+<div class="{{ rnFltCls }}" style="display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid #262d3a; border-radius: 10px; background: #12161e">
+<button type="button" class="m-only m-fb" onClick="{{ rnFltTog }}" aria-expanded="{{ rnFltOpen }}">{{ rnFltTxt }}</button>
+<div class="{{ rnFltCls }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px">
 <div class="ffr"><span>Hauptwert</span><span class="fseg"><sc-for list="{{ arMainBtns }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" title="{{ o.tip }}" aria-pressed="{{ o.on }}">{{ o.l }}</button></sc-for></span></div>
 <div class="ffr"><span>Quelle</span><span class="fseg"><sc-for list="{{ arSrcBtns }}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{ o.pick }}" title="{{ o.tip }}" aria-pressed="{{ o.on }}">{{ o.l }}</button></sc-for></span></div>
 <button type="button" onClick="{{ arReset }}" style="{{ arResetSt }}">&times; Filter zurücksetzen</button>
@@ -1039,7 +1071,7 @@ input,select{font-family:inherit}
 <div class="ffr"><span>Sortierung</span><span class="ffb ffj" style="width: auto"><select value="{{ arSort }}" onChange="{{ setArSort }}" aria-label="Sortierung"><option value="grade">Grad</option><option value="sub">Sub-Eigenschaft</option><option value="new">Erhalten (neueste zuerst)</option><option value="sum">Summe der Sub-Eigensch.</option><option value="q">Punktzahl (Qualität)</option><option value="rate">Bewertung (deine Regeln)</option><option value="sel">Gewählte Eigenschaften (Summe)</option><option value="main">Hauptwert</option></select><sc-if value="{{ arSortSubOn }}" hint-placeholder-val="{{ false }}"><select value="{{ arSortStat }}" onChange="{{ setArSortStat }}" aria-label="Welche Sub-Eigenschaft" style="max-width: 220px"><sc-for list="{{ arSortSubs }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></sc-if></span></div>
 <button type="button" onClick="{{ arFitToggle }}" title="{{ arFitTip }}" style="{{ arFitSt }}">{{ arFitTxt }}</button><button type="button" onClick="{{ cuToggle }}" style="{{ cuBtnSt }}" title="Zeigt nur, was sich nach deiner Bewertung zum Aussortieren lohnt (schlechteste zuerst).">{{ cuBtn }}</button><button type="button" onClick="{{ lmToggle }}" aria-pressed="{{ lmOn }}" title="Zwischen großen Kacheln und flacher Liste wechseln" style="{{ lmBtnSt }}">{{ lmBtn }}</button></div>
 <sc-if value="{{ cuOn }}" hint-placeholder-val="{{ false }}"><div style="display: flex; font-size: 12px; color: #a9b3c4"><span style="display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 10px; border: 1px dashed #8a6d1f; border-radius: 10px; background: #1b1810; color: #c9b27a"><select value="{{ cuMode }}" onChange="{{ cuSetMode }}" aria-label="Art der Grenze" style="min-height: 34px; padding: 0 6px; border-radius: 8px; border: 1px solid #2c3442; background: #12161d; color: #e6e9ef; font-size: 12px"><option value="pts">unter Punkten</option><option value="pct">schlechteste %</option></select><label style="display: flex; align-items: center; gap: 4px">Grenze<input type="number" min="0" value="{{ cuX }}" onChange="{{ cuSetX }}" style="width: 56px; min-height: 32px; padding: 0 6px; border-radius: 8px; border: 1px solid #2c3442; background: #12161d; color: #e6e9ef"></label><label style="display: flex; align-items: center; gap: 4px" title="Für Teile mit hohem Einzelwert oder guter Kombination gilt diese niedrigere Grenze: Sie fliegen nur raus, wenn sie trotzdem sehr schwach sind.">geschützt<input type="number" min="0" value="{{ cuY }}" onChange="{{ cuSetY }}" style="width: 56px; min-height: 32px; padding: 0 6px; border-radius: 8px; border: 1px solid #2c3442; background: #12161d; color: #e6e9ef"></label><span>{{ cuUnit }}</span></span></div></sc-if>
-<sc-if value="{{ lmOff }}" hint-placeholder-val="{{ true }}"><div class="{{ lmCls }}" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch">
+<sc-if value="{{ lmOff }}" hint-placeholder-val="{{ true }}"><div class="{{ lmCls }} m-gr" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch">
 <sc-for list="{{ arItems }}" as="a" hint-placeholder-count="8">
 <div title="{{ a.title }}" onClick="{{ a.pick }}" style="{{ a.style }}">
 <div style="display: flex; align-items: center; gap: 8px"><span style="{{ a.img }}"></span><span style="{{ a.badgeStyle }}"><sc-if value="{{ a.bIco }}" hint-placeholder-val="{{ true }}"><img src="{{ a.bIco }}" alt="" title="{{ a.badge }}" style="width: 22px; height: 22px; display: block"></sc-if><sc-if value="{{ a.bNo }}" hint-placeholder-val="{{ false }}">{{ a.badge }}</sc-if></span><span style="font-size: 11px; font-weight: 600; color: #cdbf9a; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis">{{ a.kind }}</span><span style="flex: 1 1 auto"></span><sc-if value="{{ a.free }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; color: #7be0a0">frei</span></sc-if><sc-if value="{{ a.hasMon }}" hint-placeholder-val="{{ false }}"><span class="spr" title="{{ a.owner }}" style="{{ a.monStyle }}"></span></sc-if></div>
@@ -1440,30 +1472,30 @@ input,select{font-family:inherit}
 
 <!-- ===================== SEITE: DECKS ===================== -->
 <sc-if value="{{isDecksPage}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 0; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px">
+<div class="m-page" style="flex: 1 1 0; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px">
 <section style="background: #171c25; border: 1px solid #262d3a; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 16px; font-weight: 700">Decks</h2>
 <sc-if value="{{ noDecksMsg }}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #a9b3c4">Noch keine Decks: unter „Optionen“ die JSON-Datei importieren.</div></sc-if>
 <sc-if value="{{ dkLayout }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; align-items: flex-start; gap: 14px">
-<div style="width: 170px; flex: none; border: 1px solid #262d3a; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 4px; background: #0f1218"><button type="button" onClick="{{ ownTab.pick }}" style="{{ ownTab.style }}"><span>Eigene Decks</span><span style="font-size: 11px; color: #8b95a7">{{ ownTab.count }}</span></button><sc-for list="{{ dkPg.cats }}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{ c.pick }}" style="{{ c.sideStyle }}"><span>{{ c.name }}</span><span style="font-size: 11px; color: #8b95a7">{{ c.count }}</span></button></sc-for></div>
+<div class="m-dk" style="display: flex; align-items: flex-start; gap: 14px">
+<div class="m-cats noscr" style="width: 170px; flex: none; border: 1px solid #262d3a; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 4px; background: #0f1218"><button type="button" onClick="{{ ownTab.pick }}" style="{{ ownTab.style }}"><span>Eigene Decks</span><span style="font-size: 11px; color: #8b95a7">{{ ownTab.count }}</span></button><sc-for list="{{ dkPg.cats }}" as="c" hint-placeholder-count="5"><button type="button" onClick="{{ c.pick }}" style="{{ c.sideStyle }}"><span>{{ c.name }}</span><span style="font-size: 11px; color: #8b95a7">{{ c.count }}</span></button></sc-for></div>
 <sc-if value="{{ deckNotOwn }}" hint-placeholder-val="{{ true }}"><div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<sc-if value="{{ dkPg.hasSubs }}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; padding-bottom: 8px; border-bottom: 1px solid #262d3a"><sc-for list="{{ dkPg.subs }}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{ c.pick }}" style="{{ c.tileStyle }}"><sc-if value="{{ c.hasImg }}" hint-placeholder-val="{{ false }}"><div class="spr" style="{{ c.imgStyle }}">{{ c.imgText }}</div></sc-if><span style="min-width: 0">{{ c.label }}</span></button></sc-for></div></sc-if>
+<sc-if value="{{ dkPg.hasSubs }}" hint-placeholder-val="{{ false }}"><div class="m-2" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; padding-bottom: 8px; border-bottom: 1px solid #262d3a"><sc-for list="{{ dkPg.subs }}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{ c.pick }}" style="{{ c.tileStyle }}"><sc-if value="{{ c.hasImg }}" hint-placeholder-val="{{ false }}"><div class="spr" style="{{ c.imgStyle }}">{{ c.imgText }}</div></sc-if><span style="min-width: 0">{{ c.label }}</span></button></sc-for></div></sc-if>
 <sc-if value="{{ waNoFav }}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 12px; border-radius: 8px; border: 1px solid #f2b441; background: #2a2415; color: #ffcf70; font-size: 13px; line-height: 1.5">Deine Weltarena-Favoriten fehlen in den geladenen Daten. Importiere deine JSON-Datei unter „Optionen“ einmal neu, dann erscheinen sie hier. Unten siehst du alle Monster mit Weltarena-Runen.</div></sc-if>
 <span style="font-size: 12px; color: #8b95a7">{{ deckCountText }}</span>
-<div style="font-size: 12px; color: #8b95a7">Klick auf ein Monster öffnet es mit den Runen dieses Decks. Graue SPD: Für dieses Deck sind keine eigenen Runen gespeichert, gezeigt werden die normal angelegten. Welche Zahl welchem Spielbereich entspricht, steht in der Datei nicht: „Deck 22“ usw. sind die Nummern aus der Datei.  Neben dem Namen jedes Decks kannst du einen eigenen Namen eintragen.</div>
+<div class="m-hide" style="font-size: 12px; color: #8b95a7">Klick auf ein Monster öffnet es mit den Runen dieses Decks. Graue SPD: Für dieses Deck sind keine eigenen Runen gespeichert, gezeigt werden die normal angelegten. Welche Zahl welchem Spielbereich entspricht, steht in der Datei nicht: „Deck 22“ usw. sind die Nummern aus der Datei.  Neben dem Namen jedes Decks kannst du einen eigenen Namen eintragen.</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 510px), 1fr)); gap: 14px 16px">
 <sc-for list="{{ deckRows }}" as="d" hint-placeholder-count="4">
 <div style="{{ d.wide }}min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><div style="font-size: 14px; font-weight: 700; color: #f2b441">{{ d.label }}</div><input type="text" value="{{ d.title }}" onChange="{{ d.setTitle }}" placeholder="Name eintragen" aria-label="Name des Decks" style="flex: 0 1 220px; min-width: 120px; box-sizing: border-box; min-height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid #343d4e; background: #171c25; color: #e6e9ef; font-size: 13px"><sc-if value="{{ d.badOn }}" hint-placeholder-val="{{ false }}"><span style="margin-left: auto; font-size: 12px; font-weight: 600; color: #ff8a7a">{{ d.badTxt }}</span></sc-if></div>
-<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #0f1218; border: 1px solid #262d3a"><sc-for list="{{ d.mons }}" as="m" hint-placeholder-count="5"><div title="{{ m.title }}" onClick="{{ m.open }}" style="align-self: flex-start; width: 72px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer"><div class="spr" style="{{ m.imgStyle }}">{{ m.imgText }}</div><span style="font-size: 10px; max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c4ccd9">{{ m.name }}</span><b style="font-size: 11.5px; line-height: 14px; min-height: 14px; color: {{ m.spdCol }}">{{ m.spd }}</b><span style="display: flex; gap: 2px; min-height: 21px"><sc-for list="{{ m.ics }}" as="c" hint-placeholder-count="2"><span style="{{ c.st }}"></span></sc-for></span><span style="font-size: 10.5px; line-height: 13px; font-weight: 700; color: #ff8a7a; white-space: nowrap">{{ m.warn }}</span></div></sc-for></div>
+<div class="m-5" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #0f1218; border: 1px solid #262d3a"><sc-for list="{{ d.mons }}" as="m" hint-placeholder-count="5"><div title="{{ m.title }}" onClick="{{ m.open }}" style="align-self: flex-start; width: 72px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer"><div class="spr" style="{{ m.imgStyle }}">{{ m.imgText }}</div><span style="font-size: 10px; max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c4ccd9">{{ m.name }}</span><b style="font-size: 11.5px; line-height: 14px; min-height: 14px; color: {{ m.spdCol }}">{{ m.spd }}</b><span style="display: flex; gap: 2px; min-height: 21px"><sc-for list="{{ m.ics }}" as="c" hint-placeholder-count="2"><span style="{{ c.st }}"></span></sc-for></span><span style="font-size: 10.5px; line-height: 13px; font-weight: 700; color: #ff8a7a; white-space: nowrap">{{ m.warn }}</span></div></sc-for></div>
 </div>
 </sc-for>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{ deckOwn }}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; padding-bottom: 8px; border-bottom: 1px solid #262d3a"><sc-for list="{{ ownModes }}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{ m.pick }}" style="{{ m.tileStyle }}"><span style="min-width: 0">{{ m.label }}</span></button></sc-for></div>
+<div class="m-2" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; padding-bottom: 8px; border-bottom: 1px solid #262d3a"><sc-for list="{{ ownModes }}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{ m.pick }}" style="{{ m.tileStyle }}"><span style="min-width: 0">{{ m.label }}</span></button></sc-for></div>
 <sc-if value="{{ ownHasTeams }}" hint-placeholder-val="{{ false }}">
 <sc-for list="{{ ownTeams }}" as="t" hint-placeholder-count="2">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: #0f1218; border: 1px solid #262d3a">
@@ -1493,7 +1525,7 @@ input,select{font-family:inherit}
 
 <!-- ===================== SEITE: EINSTELLUNGEN (Platzhalter) ===================== -->
 <sc-if value="{{isSettingsPage}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px">
+<div class="m-page" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 20px 24px">
 <h2 style="margin: 0; font-size: 18px; font-weight: 700">Optionen</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 16px; align-items: start">
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 16px">
@@ -1657,7 +1689,7 @@ input,select{font-family:inherit}
 </div>
 </sc-if>
 
-<div style="flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; padding: 20px 24px">
+<div class="m-zoom" style="flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; padding: 20px 24px">
 
 <!-- Linke Spalte: Team, Einsatz, Buffs -->
 <div style="flex: 3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
@@ -1861,7 +1893,7 @@ input,select{font-family:inherit}
 </div>
 </sc-if>
 
-<div style="flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; padding: 20px 24px">
+<div class="m-zoom" style="flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; padding: 20px 24px">
 <div style="flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; padding: 20px 24px">
 <section class="pkg" style="flex: 1 1 0; min-width: 0; box-sizing: border-box; background: #171c25; border: 1px solid #262d3a; border-radius: 12px; display: flex; flex-wrap: wrap; align-items: stretch">
 <div style="flex: 1 1 100%; min-width: 0; box-sizing: border-box; padding: 16px 18px; display: flex; flex-direction: column; gap: 16px">
@@ -3207,7 +3239,7 @@ function swTour(app, mode) {
     if (k >= SW_TOUR.length) return end(); const pg = n >= 0 && ui ? SW_TOUR[n].page : ''; n = Math.max(0, k); const S = SW_TOUR[n], my = n;
     if (!ui) build(); card(null); if (pg !== S.page) ui.d.innerHTML = DARK; ui.next.focus({ preventScroll: true });
     clearTimeout(tm); const T = Date.now(); let last = '', drawn = '', scr = false;
-    if (S.page === 'mondex' && window.__swApp.state.mdFold) window.__swApp.setState({ mdFold: false }); // die Einführung zeigt auf die Filter
+    if (S.page === 'mondex') { if (swMob()) { if (window.__swApp.state.mdFoldM !== false) window.__swApp.setState({ mdFoldM: false }); } else if (window.__swApp.state.mdFold) window.__swApp.setState({ mdFold: false }); } // die Einführung zeigt auf die Filter
     // Lage der Stellen beobachten: zeichnen, sobald sie zweimal gleich ist, danach noch kurz nachführen (Bilder und Listen laden nach)
     const wait = () => { if (!el.isConnected || n !== my) return; const dt = Date.now() - T; let A = rects(); const found = A.some((a) => a.no);
       if (!scr && found) { scr = true; const E = S.p.map(([f]) => { try { return f(); } catch (err) { return null; } }).filter(Boolean).map((e) => e.getBoundingClientRect()); if (E.length) { const t = Math.min(...E.map((r) => r.top)), b = Math.max(...E.map((r) => r.bottom)); if (b > window.innerHeight - 10 && t > 60) { window.scrollBy(0, Math.min(t - 40, b - window.innerHeight + 40)); A = rects(); } } }
@@ -3898,6 +3930,8 @@ if (typeof document !== 'undefined' && !window.__swTip) {
 }
 // Rollen-Nummern im Spiel (Gegenstand Typ 9) -> Schlüssel im Programm
 const SW_SCROLL_ID = { 1: 'unknown', 2: 'mystical', 3: 'ld', 4: 'water', 5: 'fire', 6: 'wind', 7: 'legendary', 9: 'pleg', 10: 'pld', 11: 'trans', 12: 'lwater', 13: 'lfire', 14: 'lwind', 28: 'atrans', 29: 'ann7', 30: 'lall', 31: 'tsum', 34: 'engp', 39: 'eng', 42: 'ann', 50: 'ann', 63: 'ann12d', 22: 'swc', 23: 'swc', 24: 'swc', 27: 'swc', 32: 'swc', 37: 'swc', 25: 'collab', 35: 'collab', 36: 'collab', 38: 'collab' };
+// Handy-Ansicht aktiv? (Klasse wird in __swZoom gesetzt)
+const swMob = () => document.documentElement.classList.contains('mob');
 class Component extends DCLogic {
   // Stat-Filter (Min/Max, E-DMG/E-HP), Fokus-Werte und Artefakt-/Relikt-Hauptwerte gehören zum jeweiligen Monster: beim Wechsel wegspeichern und das des neuen Monsters laden
   setState(patch, ...rest) {
@@ -4062,8 +4096,14 @@ class Component extends DCLogic {
     // Ganze Seite skaliert mit dem Fenster: unter der Entwurfsbreite wird alles gleichmäßig verkleinert, damit man immer das ganze Fenster sieht
     if (!window.__swZoom) {
       window.__swZoom = true;
+      // Handy: beim Wechsel der Seite offene Rune/Artefakt schließen und oben anfangen
+      document.addEventListener('click', (e) => { if (swMob() && e.target.closest && e.target.closest('.swnav')) { this.setState({ pop: null }); window.scrollTo(0, 0); } });
       const BASE = 1540;
+      // Handy (Touch und schmaler Bildschirm): nicht verkleinern, sondern eigene Aufteilung über die Klasse „mob“ (Stile oben im Kopf)
+      const mob = () => window.matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700;
       const apply = () => {
+        const M = mob(); document.documentElement.classList.toggle('mob', M);
+        if (M) { document.body.style.zoom = ''; document.body.style.setProperty('--swz', '1'); document.body.style.setProperty('--mz', String(Math.min(1, document.documentElement.clientWidth / 760))); return; }
         const z = Math.max(0.4, Math.min(1, (window.innerWidth || BASE) / BASE));
         const v = z >= 0.999 ? '' : String(z);
         if (document.body.style.zoom !== v) document.body.style.zoom = v;
@@ -8447,7 +8487,7 @@ lmT: r[6] ? (MAINN[r[6][0]] || 'Effekt').replace(/ %$/, '') : '–', lmV: r[6] ?
       rnMonStyle: cm && cm.mid ? swTile(cm.mid, 64, 12) : '', rnMonTxt: cm && cm.mid ? swTxt(cm.mid, '') : '',
       rnStats, rnSk, rnHasSk: rnSk.length > 0, rnHasCmp: changedSlots.length > 0,
       ...(st.page === 'runes' ? this.rrVals() : {}),
-      rnShowL: !st.rnHideL, rnHideLb: !!st.rnHideL, rnToggleL: () => this.setState({ rnHideL: !st.rnHideL }), rnToggleLTxt: st.rnHideL ? '◀ Monster und Werte einblenden' : 'Monster und Werte ausblenden ▶',
+      ...(() => { const M = swMob(), h = M ? st.rnHideM !== false : !!st.rnHideL; return { rnShowL: !h, rnHideLb: h, rnToggleL: () => this.setState(M ? { rnHideM: !h } : { rnHideL: !h }) }; })(), rnToggleLTxt: st.rnHideL ? '◀ Monster und Werte einblenden' : 'Monster und Werte ausblenden ▶',
       rnCmpArt: rt === 'art', rnCmpRel: rt === 'rel', rnCmpRune: rt !== 'art' && rt !== 'rel',
       rnCmpTitle: rt === 'art' ? 'Aktuelle Artefakte' : rt === 'rel' ? 'Aktuelles Relikt' : 'Vorher und Nachher',
       rnCmpSub2: rt === 'art' || rt === 'rel' ? '' : (changedSlots.length ? changedSlots.length + (changedSlots.length === 1 ? ' Slot geändert' : ' Slots geändert') : 'noch nichts gewählt'),
@@ -9238,8 +9278,8 @@ lmT: r[6] ? (MAINN[r[6][0]] || 'Effekt').replace(/ %$/, '') : '–', lmV: r[6] ?
       mdSearchNote: q ? 'Die Suche (Name oder Familie) gilt zusätzlich zu den gewählten Filtern.' : '',
       mdEffModes: single('effMode', [['all', 'Alle müssen passen'], ['any', 'Beliebiger']]),
       mdEffInfo: effInfo,
-      ...(() => { const n = md.effs.length + md.leadAttrs.length + md.leadAreas.length + (md.cdOn ? 1 : 0) + (md.hitsOn ? 1 : 0) + (md.scales ? 1 : 0) + (md.scope !== 'any' ? 1 : 0) + (md.target !== 'any' ? 1 : 0), f = !!st.mdFold;
-        return { mdFoldOff: !f, mdFoldTog: () => this.setState({ mdFold: !f }), mdFoldCol: f && n ? '#f2b441' : '#8b95a7', mdFoldTxt: f ? '▾ Mehr Filter' + (n ? ' (' + n + ' aktiv)' : '') : '▴ Weniger Filter' }; })(),
+      ...(() => { const n = md.effs.length + md.leadAttrs.length + md.leadAreas.length + (md.cdOn ? 1 : 0) + (md.hitsOn ? 1 : 0) + (md.scales ? 1 : 0) + (md.scope !== 'any' ? 1 : 0) + (md.target !== 'any' ? 1 : 0), M = swMob(), f = M ? st.mdFoldM !== false : !!st.mdFold;
+        return { mdFoldOff: !f, mdFoldTog: () => this.setState(M ? { mdFoldM: !f } : { mdFold: !f }), mdFoldCol: f && n ? '#f2b441' : '#8b95a7', mdFoldTxt: f ? '▾ Mehr Filter' + (n ? ' (' + n + ' aktiv)' : '') : '▴ Weniger Filter' }; })(),
       mdSortOptions: sortOpts, mdSort: mdSortK, setMdSort: (e) => setMd({ sort: e.target.value, dir: e.target.value === 'name' || e.target.value === 'el' ? 'asc' : 'desc' }),
       mdDirLabel: md.dir === 'asc' ? '↑' : '↓', mdDirTitle: md.dir === 'asc' ? 'Aufsteigend' : 'Absteigend', toggleMdDir: () => setMd({ dir: md.dir === 'asc' ? 'desc' : 'asc' }),
       mdViews: [{ label: 'Raster', style: 'min-height: 38px; padding: 0 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid ' + (md.view === 'grid' ? '#3fb86a' : '#2c3442') + '; background: ' + (md.view === 'grid' ? '#1f3a2b' : '#161b24') + '; color: ' + (md.view === 'grid' ? '#7be0a0' : '#c4ccd9'), pick: () => setMd({ view: 'grid' }) },
@@ -9645,7 +9685,7 @@ lmT: r[6] ? (MAINN[r[6][0]] || 'Effekt').replace(/ %$/, '') : '–', lmV: r[6] ?
     return {
       // Theorie-Builds haben weder Statistiken noch Bewertungen: dort immer den Inhalt zeigen
       rrOn: !!st.rrOn && st.rnTab !== 'theo', rrOff: (!st.rrOn && !st.stOn) || st.rnTab === 'theo', stOn: !!st.stOn && st.rnTab !== 'theo', rnTools: st.rnTab !== 'theo',
-      lmOn: !!st.rnListMode, lmCls: '', lmOff: !st.rnListMode, lmBtn: st.rnListMode ? '▦ Kacheln' : '☰ Liste', lmToggle: () => this.setState({ rnListMode: !st.rnListMode }),
+      ...(() => { const M = swMob(), L = M ? !!st.rnListM : !!st.rnListMode; return { lmOn: L, lmOff: !L, lmBtn: L ? '▦ Kacheln' : '☰ Liste', lmToggle: () => this.setState(M ? { rnListM: !L } : { rnListMode: !L }), rnFltOpen: !!this._rnFlt, rnFltCls: this._rnFlt ? '' : 'm-hide', rnFltTxt: this._rnFlt ? '▴ Filter ausblenden' : '▾ Filter', rnFltTog: () => { this._rnFlt = !this._rnFlt; this.setState({}); } }; })(), lmCls: '',
       lmBtnSt: 'min-height: 34px; padding: 0 12px; border-radius: 8px; font-size: 13px; cursor: pointer; border: 1px solid #343d4e; background: transparent; color: #e6e9ef',
       stToggle: () => this.setState({ stOn: !st.stOn, rrOn: false }), stBtnSt: 'min-height: 40px; padding: 0 14px; border-radius: 8px; font-size: 13px; cursor: pointer; border: 1px solid ' + (st.stOn ? '#4d8fe8; background: #14223a; color: #9cc4ff' : '#343d4e; background: transparent; color: #e6e9ef'), rrRun: !!st.rrOn && (st.rnTab || 'runen') === 'runen', rrArt: !!st.rrOn && st.rnTab === 'art', rrRel: !!st.rrOn && st.rnTab === 'rel', rrGem: !!st.rrOn && st.rnTab === 'gem',
       ...this.raVals(chip, TC),
