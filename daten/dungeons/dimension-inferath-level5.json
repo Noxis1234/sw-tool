@@ -1,0 +1,248 @@
+{
+ "dungeon": "Inferath - Hellground of Raging Fires - Level 5 (Dimension Hole)",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-27 bis 2026-11-26",
+ "runs": 2957,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Akia",
+     "boss": false,
+     "element": "Fire",
+     "hp": 13965,
+     "atk": 3893,
+     "def": 1173,
+     "spd": 115,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Cogma",
+     "boss": false,
+     "element": "Fire",
+     "hp": 13305,
+     "atk": 4151,
+     "def": 1061,
+     "spd": 121,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Cogma",
+     "boss": false,
+     "element": "Fire",
+     "hp": 13305,
+     "atk": 4151,
+     "def": 1061,
+     "spd": 121,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Akia",
+     "boss": false,
+     "element": "Fire",
+     "hp": 13965,
+     "atk": 3893,
+     "def": 1173,
+     "spd": 115,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Gapsoo",
+     "boss": false,
+     "element": "Dark",
+     "hp": 15300,
+     "atk": 4406,
+     "def": 1094,
+     "spd": 115,
+     "res": 49,
+     "acc": 50,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Rex",
+     "boss": false,
+     "element": "Fire",
+     "hp": 14655,
+     "atk": 4131,
+     "def": 1020,
+     "spd": 121,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Rex",
+     "boss": false,
+     "element": "Fire",
+     "hp": 14655,
+     "atk": 4131,
+     "def": 1020,
+     "spd": 121,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Gapsoo",
+     "boss": false,
+     "element": "Dark",
+     "hp": 15300,
+     "atk": 4406,
+     "def": 1094,
+     "spd": 115,
+     "res": 49,
+     "acc": 50,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Fire Ancient Guardian",
+     "boss": true,
+     "element": "Fire",
+     "hp": 55170,
+     "atk": 4567,
+     "def": 2105,
+     "spd": 100,
+     "res": 49,
+     "acc": 45,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Fire Ancient Guardian",
+     "boss": true,
+     "element": "Fire",
+     "hp": 66195,
+     "atk": 5191,
+     "def": 2130,
+     "spd": 100,
+     "res": 49,
+     "acc": 45,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Fire Ancient Guardian",
+     "boss": true,
+     "element": "Fire",
+     "hp": 50190,
+     "atk": 5936,
+     "def": 2128,
+     "spd": 100,
+     "res": 49,
+     "acc": 45,
+     "cr": 60,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Sieq",
+     "boss": false,
+     "element": "Fire",
+     "hp": 29775,
+     "atk": 3154,
+     "def": 1049,
+     "spd": 140,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Anduril",
+     "boss": false,
+     "element": "Wind",
+     "hp": 30630,
+     "atk": 3108,
+     "def": 1039,
+     "spd": 135,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Tesarion",
+     "boss": false,
+     "element": "Fire",
+     "hp": 28080,
+     "atk": 3338,
+     "def": 1152,
+     "spd": 135,
+     "res": 49,
+     "acc": 50,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Raki",
+     "boss": false,
+     "element": "Fire",
+     "hp": 28005,
+     "atk": 3364,
+     "def": 1146,
+     "spd": 140,
+     "res": 49,
+     "acc": 75,
+     "cr": 20,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Bael",
+     "boss": false,
+     "element": "Fire",
+     "hp": 33675,
+     "atk": 3644,
+     "def": 1230,
+     "spd": 140,
+     "res": 49,
+     "acc": 75,
+     "cr": 20,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Liliana",
+     "boss": false,
+     "element": "Dark",
+     "hp": 34200,
+     "atk": 3623,
+     "def": 1243,
+     "spd": 135,
+     "res": 49,
+     "acc": 75,
+     "cr": 20,
+     "cdmg_red": 0
+    }
+   ]
+  }
+ ]
+}

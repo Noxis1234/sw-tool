@@ -1,0 +1,196 @@
+{
+ "dungeon": "Hall of Wind - B10",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-27 bis 2026-11-26",
+ "runs": 96,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 62,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 22830,
+     "atk": 324,
+     "def": 2436,
+     "spd": 117,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 22830,
+     "atk": 324,
+     "def": 2436,
+     "spd": 117,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Golem",
+     "boss": false,
+     "element": "Wind",
+     "hp": 14220,
+     "atk": 504,
+     "def": 770,
+     "spd": 91,
+     "res": 15,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 22830,
+     "atk": 324,
+     "def": 2436,
+     "spd": 117,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 22830,
+     "atk": 324,
+     "def": 2436,
+     "spd": 117,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 65,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 26505,
+     "atk": 376,
+     "def": 2827,
+     "spd": 117,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 26505,
+     "atk": 376,
+     "def": 2827,
+     "spd": 117,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Golem",
+     "boss": false,
+     "element": "Wind",
+     "hp": 14805,
+     "atk": 525,
+     "def": 802,
+     "spd": 91,
+     "res": 15,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 26505,
+     "atk": 376,
+     "def": 2827,
+     "spd": 117,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 26505,
+     "atk": 376,
+     "def": 2827,
+     "spd": 117,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 65,
+   "monsters": [
+    {
+     "name": "Wind Keeper of Wind",
+     "boss": true,
+     "element": "Wind",
+     "hp": 148080,
+     "atk": 2835,
+     "def": 1630,
+     "spd": 114,
+     "res": 75,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Tower (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 678240,
+     "atk": 942,
+     "def": 1318,
+     "spd": 40,
+     "res": 39,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Tower (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 310860,
+     "atk": 942,
+     "def": 942,
+     "spd": 126,
+     "res": 39,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "dungeon": "Hall of Water - B10",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-27 bis 2026-11-26",
+ "runs": 44,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 62,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 13695,
+     "atk": 609,
+     "def": 2600,
+     "spd": 45,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 13695,
+     "atk": 609,
+     "def": 2600,
+     "spd": 45,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Water Golem",
+     "boss": false,
+     "element": "Water",
+     "hp": 12180,
+     "atk": 444,
+     "def": 874,
+     "spd": 86,
+     "res": 15,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 13695,
+     "atk": 609,
+     "def": 2600,
+     "spd": 45,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 13695,
+     "atk": 609,
+     "def": 2600,
+     "spd": 45,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 65,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 15930,
+     "atk": 707,
+     "def": 3014,
+     "spd": 45,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 15930,
+     "atk": 707,
+     "def": 3014,
+     "spd": 45,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Water Golem",
+     "boss": false,
+     "element": "Water",
+     "hp": 12690,
+     "atk": 463,
+     "def": 910,
+     "spd": 86,
+     "res": 15,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 15930,
+     "atk": 707,
+     "def": 3014,
+     "spd": 45,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 15930,
+     "atk": 707,
+     "def": 3014,
+     "spd": 45,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 65,
+   "monsters": [
+    {
+     "name": "Water Keeper of Water",
+     "boss": true,
+     "element": "Water",
+     "hp": 277650,
+     "atk": 1998,
+     "def": 694,
+     "spd": 114,
+     "res": 75,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Tower (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 649980,
+     "atk": 942,
+     "def": 1224,
+     "spd": 48,
+     "res": 39,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Tower (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 310860,
+     "atk": 942,
+     "def": 942,
+     "spd": 81,
+     "res": 39,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  }
+ ]
+}

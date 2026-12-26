@@ -1,0 +1,219 @@
+{
+ "dungeon": "Necropolis - Abyss Hard",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-19 bis 2026-11-18",
+ "runs": null,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 19065,
+     "atk": 1564,
+     "def": 1448,
+     "spd": 109,
+     "res": 30,
+     "acc": 15,
+     "cr": 30,
+     "cdmg_red": 0,
+     "name_raw": "Pure 가드_보라(중)_심연층 (Pure)"
+    },
+    {
+     "name": "Dark Golem",
+     "boss": false,
+     "element": "Dark",
+     "hp": 23685,
+     "atk": 1882,
+     "def": 2070,
+     "spd": 118,
+     "res": 30,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Dark Golem",
+     "boss": false,
+     "element": "Dark",
+     "hp": 23685,
+     "atk": 1882,
+     "def": 2070,
+     "spd": 118,
+     "res": 30,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 19065,
+     "atk": 1564,
+     "def": 1448,
+     "spd": 109,
+     "res": 30,
+     "acc": 15,
+     "cr": 30,
+     "cdmg_red": 0,
+     "name_raw": "Pure 가드_보라(중)_심연층 (Pure)"
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Dark Golem",
+     "boss": false,
+     "element": "Dark",
+     "hp": 37860,
+     "atk": 2358,
+     "def": 2070,
+     "spd": 169,
+     "res": 30,
+     "acc": 25,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Grego",
+     "boss": true,
+     "element": "Dark",
+     "hp": 88350,
+     "atk": 3961,
+     "def": 1684,
+     "spd": 164,
+     "res": 30,
+     "acc": 25,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Dark Golem",
+     "boss": false,
+     "element": "Dark",
+     "hp": 37860,
+     "atk": 2358,
+     "def": 2070,
+     "spd": 169,
+     "res": 30,
+     "acc": 25,
+     "cr": 15,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 19095,
+     "atk": 1575,
+     "def": 1452,
+     "spd": 109,
+     "res": 30,
+     "acc": 15,
+     "cr": 30,
+     "cdmg_red": 0,
+     "name_raw": "Pure 가드_보라(중)_심연층 (Pure)"
+    },
+    {
+     "name": "Dark Golem",
+     "boss": false,
+     "element": "Dark",
+     "hp": 23760,
+     "atk": 1881,
+     "def": 2070,
+     "spd": 118,
+     "res": 30,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Dark Golem",
+     "boss": false,
+     "element": "Dark",
+     "hp": 23760,
+     "atk": 1881,
+     "def": 2070,
+     "spd": 118,
+     "res": 30,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Dark Golem",
+     "boss": false,
+     "element": "Dark",
+     "hp": 23760,
+     "atk": 1881,
+     "def": 2070,
+     "spd": 118,
+     "res": 30,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 19095,
+     "atk": 1575,
+     "def": 1452,
+     "spd": 109,
+     "res": 30,
+     "acc": 15,
+     "cr": 30,
+     "cdmg_red": 0,
+     "name_raw": "Pure 가드_보라(중)_심연층 (Pure)"
+    }
+   ]
+  },
+  {
+   "wave": 4,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Dark Abyssal Ancient Lich King",
+     "boss": true,
+     "element": "Dark",
+     "hp": 181560,
+     "atk": 6904,
+     "def": 1394,
+     "spd": 109,
+     "res": 50,
+     "acc": 10,
+     "cr": 15,
+     "cdmg_red": 0
+    }
+   ],
+   "extra": [
+    {
+     "name": "Geist (links)",
+     "bild": "geist",
+     "text": "Hat keine Werte. Einer der Geister übernimmt irgendwann eines deiner Monster. Es kämpft dann für den Gegner, bis du es besiegst."
+    },
+    {
+     "name": "Geist (rechts)",
+     "bild": "geist",
+     "text": "Gleiche Mechanik wie beim linken Geist."
+    }
+   ]
+  }
+ ],
+ "hinweis": "Name Nekropolis vom Nutzer bestätigt, Runs unbekannt. Die zwei Geister neben dem Boss haben keine Werte (Mechanik vom Nutzer beschrieben)."
+}

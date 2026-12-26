@@ -1,0 +1,229 @@
+{
+ "dungeon": "Dragon's Lair - Abyss Hard",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-19 bis 2026-11-18",
+ "runs": 20829,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Pure Small Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 24675,
+     "atk": 2547,
+     "def": 1214,
+     "spd": 109,
+     "res": 30,
+     "acc": 15,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 34035,
+     "atk": 2547,
+     "def": 1326,
+     "spd": 118,
+     "res": 30,
+     "acc": 15,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 34035,
+     "atk": 2547,
+     "def": 1326,
+     "spd": 118,
+     "res": 30,
+     "acc": 15,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Small Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 24675,
+     "atk": 2547,
+     "def": 1214,
+     "spd": 109,
+     "res": 30,
+     "acc": 15,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 40845,
+     "atk": 3310,
+     "def": 1599,
+     "spd": 169,
+     "res": 30,
+     "acc": 25,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Zairoross",
+     "boss": true,
+     "element": "Fire",
+     "hp": 143490,
+     "atk": 6196,
+     "def": 2345,
+     "spd": 163,
+     "res": 30,
+     "acc": 20,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 40845,
+     "atk": 3310,
+     "def": 1599,
+     "spd": 169,
+     "res": 30,
+     "acc": 25,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Pure Small Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 24720,
+     "atk": 2547,
+     "def": 1224,
+     "spd": 109,
+     "res": 30,
+     "acc": 15,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 34170,
+     "atk": 2547,
+     "def": 1337,
+     "spd": 118,
+     "res": 30,
+     "acc": 15,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 34170,
+     "atk": 2547,
+     "def": 1337,
+     "spd": 118,
+     "res": 30,
+     "acc": 15,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 34170,
+     "atk": 2547,
+     "def": 1337,
+     "spd": 118,
+     "res": 30,
+     "acc": 15,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Small Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 24720,
+     "atk": 2547,
+     "def": 1224,
+     "spd": 109,
+     "res": 30,
+     "acc": 15,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 4,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Fire Abyssal Legendary Dragon",
+     "boss": true,
+     "element": "Fire",
+     "hp": 318810,
+     "atk": 8702,
+     "def": 2776,
+     "spd": 163,
+     "res": 80,
+     "acc": 60,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Tower (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 152505,
+     "atk": 2070,
+     "def": 1577,
+     "spd": 163,
+     "res": 30,
+     "acc": 60,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Tower (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 538980,
+     "atk": 2562,
+     "def": 1577,
+     "spd": 121,
+     "res": 30,
+     "acc": 60,
+     "cr": 15,
+     "cdmg_red": 0
+    }
+   ]
+  }
+ ],
+ "hinweis": "Element der Bosse aus dem Symbol im Screenshot gelesen"
+}

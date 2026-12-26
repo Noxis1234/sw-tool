@@ -1,0 +1,16 @@
+# Personal data and downloads
+*.json
+!package.json
+__pycache__/
+*.pyc
+*.zip
+!daten/**/*.json
+*.AppImage
+# Rust: ignore build results, keep config files
+!rust/**/*.json
+rust/*/target/
+rust/app/gen/
+dist-rust/
+
+# Rust variant as a single program
+SW-Run-Planer-Rust-*-System

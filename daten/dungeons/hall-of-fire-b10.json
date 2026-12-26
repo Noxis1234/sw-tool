@@ -1,0 +1,196 @@
+{
+ "dungeon": "Hall of Fire - B10",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-27 bis 2026-11-26",
+ "runs": 380,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 62,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 18270,
+     "atk": 1219,
+     "def": 974,
+     "spd": 105,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 18270,
+     "atk": 1219,
+     "def": 974,
+     "spd": 105,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Fire Golem",
+     "boss": false,
+     "element": "Fire",
+     "hp": 10995,
+     "atk": 489,
+     "def": 918,
+     "spd": 88,
+     "res": 15,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 18270,
+     "atk": 1219,
+     "def": 974,
+     "spd": 105,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 18270,
+     "atk": 1219,
+     "def": 974,
+     "spd": 105,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 65,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 21195,
+     "atk": 1413,
+     "def": 1130,
+     "spd": 105,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 21195,
+     "atk": 1413,
+     "def": 1130,
+     "spd": 105,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Fire Golem",
+     "boss": false,
+     "element": "Fire",
+     "hp": 11460,
+     "atk": 509,
+     "def": 957,
+     "spd": 88,
+     "res": 15,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 21195,
+     "atk": 1413,
+     "def": 1130,
+     "spd": 105,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 21195,
+     "atk": 1413,
+     "def": 1130,
+     "spd": 105,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 65,
+   "monsters": [
+    {
+     "name": "Fire Keeper of Fire",
+     "boss": true,
+     "element": "Fire",
+     "hp": 231375,
+     "atk": 3186,
+     "def": 1630,
+     "spd": 114,
+     "res": 75,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Tower (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 678240,
+     "atk": 942,
+     "def": 1318,
+     "spd": 30,
+     "res": 39,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Tower (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 423900,
+     "atk": 942,
+     "def": 942,
+     "spd": 275,
+     "res": 39,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "dungeon": "Sacreon - Castle of Forgotten Heroes - Level 5 (Dimension Hole)",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-27 bis 2026-11-26",
+ "runs": 1094,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Randy",
+     "boss": false,
+     "element": "Fire",
+     "hp": 16005,
+     "atk": 3850,
+     "def": 1150,
+     "spd": 121,
+     "res": 50,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Lyn",
+     "boss": false,
+     "element": "Light",
+     "hp": 15195,
+     "atk": 4100,
+     "def": 1050,
+     "spd": 115,
+     "res": 50,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Lyn",
+     "boss": false,
+     "element": "Light",
+     "hp": 15195,
+     "atk": 4100,
+     "def": 1050,
+     "spd": 115,
+     "res": 50,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Randy",
+     "boss": false,
+     "element": "Fire",
+     "hp": 16005,
+     "atk": 3850,
+     "def": 1150,
+     "spd": 121,
+     "res": 50,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Woochi",
+     "boss": false,
+     "element": "Wind",
+     "hp": 16995,
+     "atk": 4100,
+     "def": 1000,
+     "spd": 115,
+     "res": 50,
+     "acc": 50,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Lapis",
+     "boss": false,
+     "element": "Water",
+     "hp": 18195,
+     "atk": 4350,
+     "def": 1100,
+     "spd": 121,
+     "res": 50,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Lapis",
+     "boss": false,
+     "element": "Water",
+     "hp": 18195,
+     "atk": 4350,
+     "def": 1100,
+     "spd": 121,
+     "res": 50,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Woochi",
+     "boss": false,
+     "element": "Wind",
+     "hp": 16995,
+     "atk": 4100,
+     "def": 1000,
+     "spd": 115,
+     "res": 50,
+     "acc": 50,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Light Ancient Guardian",
+     "boss": true,
+     "element": "Light",
+     "hp": 67995,
+     "atk": 4500,
+     "def": 2100,
+     "spd": 100,
+     "res": 50,
+     "acc": 45,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Light Ancient Guardian",
+     "boss": true,
+     "element": "Light",
+     "hp": 81600,
+     "atk": 5175,
+     "def": 2100,
+     "spd": 100,
+     "res": 50,
+     "acc": 45,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Light Ancient Guardian",
+     "boss": true,
+     "element": "Light",
+     "hp": 61200,
+     "atk": 5700,
+     "def": 2100,
+     "spd": 100,
+     "res": 50,
+     "acc": 45,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Megan",
+     "boss": false,
+     "element": "Water",
+     "hp": 35205,
+     "atk": 3105,
+     "def": 1050,
+     "spd": 140,
+     "res": 50,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Jubelle",
+     "boss": false,
+     "element": "Dark",
+     "hp": 35205,
+     "atk": 3105,
+     "def": 1050,
+     "spd": 135,
+     "res": 50,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Shaina",
+     "boss": false,
+     "element": "Fire",
+     "hp": 36960,
+     "atk": 3279,
+     "def": 1150,
+     "spd": 140,
+     "res": 50,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Bailey",
+     "boss": false,
+     "element": "Light",
+     "hp": 36960,
+     "atk": 3279,
+     "def": 1150,
+     "spd": 135,
+     "res": 50,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Leo",
+     "boss": false,
+     "element": "Wind",
+     "hp": 38805,
+     "atk": 3600,
+     "def": 1200,
+     "spd": 135,
+     "res": 50,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Leona",
+     "boss": false,
+     "element": "Dark",
+     "hp": 38805,
+     "atk": 3600,
+     "def": 1200,
+     "spd": 140,
+     "res": 50,
+     "acc": 65,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  }
+ ]
+}

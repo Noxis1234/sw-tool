@@ -1,0 +1,248 @@
+{
+ "dungeon": "Karzhan - Forest of Roaring Beast - Level 5 (Dimension Hole)",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-27 bis 2026-11-26",
+ "runs": 575,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Bernard",
+     "boss": false,
+     "element": "Wind",
+     "hp": 15870,
+     "atk": 3528,
+     "def": 1151,
+     "spd": 120,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Kro",
+     "boss": false,
+     "element": "Dark",
+     "hp": 14400,
+     "atk": 3751,
+     "def": 1051,
+     "spd": 114,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Kro",
+     "boss": false,
+     "element": "Dark",
+     "hp": 14400,
+     "atk": 3751,
+     "def": 1051,
+     "spd": 114,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Bernard",
+     "boss": false,
+     "element": "Wind",
+     "hp": 15870,
+     "atk": 3528,
+     "def": 1151,
+     "spd": 120,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Teon",
+     "boss": false,
+     "element": "Light",
+     "hp": 16530,
+     "atk": 3148,
+     "def": 998,
+     "spd": 114,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Dagora",
+     "boss": false,
+     "element": "Water",
+     "hp": 17400,
+     "atk": 3528,
+     "def": 1100,
+     "spd": 121,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Dagora",
+     "boss": false,
+     "element": "Water",
+     "hp": 17400,
+     "atk": 3528,
+     "def": 1100,
+     "spd": 121,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Teon",
+     "boss": false,
+     "element": "Light",
+     "hp": 16530,
+     "atk": 3148,
+     "def": 998,
+     "spd": 114,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Wind Ancient Guardian",
+     "boss": true,
+     "element": "Wind",
+     "hp": 67965,
+     "atk": 4496,
+     "def": 2099,
+     "spd": 100,
+     "res": 49,
+     "acc": 10,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Ancient Guardian",
+     "boss": true,
+     "element": "Wind",
+     "hp": 81540,
+     "atk": 5175,
+     "def": 2099,
+     "spd": 100,
+     "res": 49,
+     "acc": 10,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Ancient Guardian",
+     "boss": true,
+     "element": "Wind",
+     "hp": 61185,
+     "atk": 5952,
+     "def": 2099,
+     "spd": 100,
+     "res": 49,
+     "acc": 10,
+     "cr": 60,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Konamiya",
+     "boss": false,
+     "element": "Water",
+     "hp": 35265,
+     "atk": 3451,
+     "def": 1052,
+     "spd": 134,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Varus",
+     "boss": false,
+     "element": "Dark",
+     "hp": 35265,
+     "atk": 3449,
+     "def": 1054,
+     "spd": 139,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Raoq",
+     "boss": false,
+     "element": "Fire",
+     "hp": 37005,
+     "atk": 3638,
+     "def": 1149,
+     "spd": 140,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Ramagos",
+     "boss": false,
+     "element": "Wind",
+     "hp": 36975,
+     "atk": 3646,
+     "def": 1152,
+     "spd": 134,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Lagmaron",
+     "boss": false,
+     "element": "Wind",
+     "hp": 38880,
+     "atk": 3800,
+     "def": 1197,
+     "spd": 139,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Teshar",
+     "boss": false,
+     "element": "Wind",
+     "hp": 38790,
+     "atk": 4078,
+     "def": 1197,
+     "spd": 135,
+     "res": 49,
+     "acc": 35,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  }
+ ]
+}

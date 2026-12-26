@@ -1,0 +1,235 @@
+{
+ "dungeon": "Spiritual Realm - Abyss Hard",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-19 bis 2026-11-18",
+ "runs": 504,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 26040,
+     "atk": 1523,
+     "def": 857,
+     "spd": 108,
+     "res": 50,
+     "acc": 15,
+     "cr": 30,
+     "cdmg_red": 0,
+     "name_raw": "Pure 가드_정령(중)_심연층 (Pure)"
+    },
+    {
+     "name": "Wind Golem",
+     "boss": false,
+     "element": "Wind",
+     "hp": 28860,
+     "atk": 2793,
+     "def": 1590,
+     "spd": 119,
+     "res": 50,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Golem",
+     "boss": false,
+     "element": "Wind",
+     "hp": 28860,
+     "atk": 2793,
+     "def": 1590,
+     "spd": 119,
+     "res": 50,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 26040,
+     "atk": 1523,
+     "def": 857,
+     "spd": 108,
+     "res": 50,
+     "acc": 15,
+     "cr": 30,
+     "cdmg_red": 0,
+     "name_raw": "Pure 가드_정령(중)_심연층 (Pure)"
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Wind Golem",
+     "boss": false,
+     "element": "Wind",
+     "hp": 34500,
+     "atk": 3627,
+     "def": 1912,
+     "spd": 169,
+     "res": 50,
+     "acc": 25,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Moria",
+     "boss": true,
+     "element": "Wind",
+     "hp": 103740,
+     "atk": 5775,
+     "def": 2549,
+     "spd": 164,
+     "res": 50,
+     "acc": 25,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Golem",
+     "boss": false,
+     "element": "Wind",
+     "hp": 34500,
+     "atk": 3627,
+     "def": 1912,
+     "spd": 169,
+     "res": 50,
+     "acc": 25,
+     "cr": 15,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 26100,
+     "atk": 1523,
+     "def": 864,
+     "spd": 108,
+     "res": 50,
+     "acc": 15,
+     "cr": 30,
+     "cdmg_red": 0,
+     "name_raw": "Pure 가드_정령(중)_심연층 (Pure)"
+    },
+    {
+     "name": "Wind Golem",
+     "boss": false,
+     "element": "Wind",
+     "hp": 28815,
+     "atk": 2799,
+     "def": 1599,
+     "spd": 119,
+     "res": 50,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Golem",
+     "boss": false,
+     "element": "Wind",
+     "hp": 28815,
+     "atk": 2799,
+     "def": 1599,
+     "spd": 119,
+     "res": 50,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Golem",
+     "boss": false,
+     "element": "Wind",
+     "hp": 28815,
+     "atk": 2799,
+     "def": 1599,
+     "spd": 119,
+     "res": 50,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 26100,
+     "atk": 1523,
+     "def": 864,
+     "spd": 108,
+     "res": 50,
+     "acc": 15,
+     "cr": 30,
+     "cdmg_red": 0,
+     "name_raw": "Pure 가드_정령(중)_심연층 (Pure)"
+    }
+   ]
+  },
+  {
+   "wave": 4,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Wind Abyssal Ancient Spirit",
+     "boss": true,
+     "element": "Wind",
+     "hp": 228855,
+     "atk": 5219,
+     "def": 1980,
+     "spd": 150,
+     "res": 15,
+     "acc": 30,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Tower (Spirit) 1 (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 292050,
+     "atk": 2048,
+     "def": 1700,
+     "spd": 177,
+     "res": 15,
+     "acc": 30,
+     "cr": 5,
+     "cdmg_red": 0,
+     "name_raw": "Pure 타워(정령) - 1_심연층 (Pure)"
+    },
+    {
+     "name": "Pure Tower (Spirit) 2 (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 292050,
+     "atk": 2048,
+     "def": 1700,
+     "spd": 98,
+     "res": 15,
+     "acc": 30,
+     "cr": 5,
+     "cdmg_red": 0,
+     "name_raw": "Pure 타워(정령) - 2_심연층 (Pure)"
+    }
+   ]
+  }
+ ],
+ "hinweis": "Korean Namen im Quelltext unübersetzt (name_raw); englische Namen sind sinngemäße Übersetzung durch Claude, nicht aus der Quelle"
+}

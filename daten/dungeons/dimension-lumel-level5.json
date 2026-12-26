@@ -1,0 +1,248 @@
+{
+ "dungeon": "Lumel - Cliff of Tough Beast Men - Level 5 (Dimension Hole)",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-27 bis 2026-11-26",
+ "runs": 436,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Rakaja",
+     "boss": false,
+     "element": "Wind",
+     "hp": 14370,
+     "atk": 3525,
+     "def": 1149,
+     "spd": 115,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Colleen",
+     "boss": false,
+     "element": "Fire",
+     "hp": 15780,
+     "atk": 3750,
+     "def": 1048,
+     "spd": 120,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Colleen",
+     "boss": false,
+     "element": "Fire",
+     "hp": 15780,
+     "atk": 3750,
+     "def": 1048,
+     "spd": 120,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Rakaja",
+     "boss": false,
+     "element": "Wind",
+     "hp": 14370,
+     "atk": 3525,
+     "def": 1149,
+     "spd": 115,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Eshir",
+     "boss": false,
+     "element": "Light",
+     "hp": 17475,
+     "atk": 3153,
+     "def": 1000,
+     "spd": 120,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Kamiya",
+     "boss": false,
+     "element": "Dark",
+     "hp": 16485,
+     "atk": 3519,
+     "def": 1098,
+     "spd": 115,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Kamiya",
+     "boss": false,
+     "element": "Dark",
+     "hp": 16485,
+     "atk": 3519,
+     "def": 1098,
+     "spd": 115,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Eshir",
+     "boss": false,
+     "element": "Light",
+     "hp": 17475,
+     "atk": 3153,
+     "def": 1000,
+     "spd": 120,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Fire Ancient Guardian",
+     "boss": true,
+     "element": "Fire",
+     "hp": 67965,
+     "atk": 2926,
+     "def": 2099,
+     "spd": 100,
+     "res": 49,
+     "acc": 10,
+     "cr": -15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Fire Ancient Guardian",
+     "boss": true,
+     "element": "Fire",
+     "hp": 81540,
+     "atk": 3365,
+     "def": 2099,
+     "spd": 100,
+     "res": 49,
+     "acc": 10,
+     "cr": -15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Fire Ancient Guardian",
+     "boss": true,
+     "element": "Fire",
+     "hp": 61185,
+     "atk": 3874,
+     "def": 2099,
+     "spd": 100,
+     "res": 49,
+     "acc": 10,
+     "cr": -15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Garoche",
+     "boss": false,
+     "element": "Fire",
+     "hp": 35265,
+     "atk": 3103,
+     "def": 1049,
+     "spd": 134,
+     "res": 49,
+     "acc": 75,
+     "cr": -15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Ahman",
+     "boss": false,
+     "element": "Light",
+     "hp": 35205,
+     "atk": 3109,
+     "def": 1054,
+     "spd": 140,
+     "res": 49,
+     "acc": 75,
+     "cr": -15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Devinodon",
+     "boss": false,
+     "element": "Dark",
+     "hp": 37005,
+     "atk": 3276,
+     "def": 1146,
+     "spd": 140,
+     "res": 49,
+     "acc": 50,
+     "cr": -15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Naomi",
+     "boss": false,
+     "element": "Wind",
+     "hp": 36945,
+     "atk": 2547,
+     "def": 1151,
+     "spd": 134,
+     "res": 49,
+     "acc": 75,
+     "cr": -15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Kumar",
+     "boss": false,
+     "element": "Fire",
+     "hp": 29205,
+     "atk": 3601,
+     "def": 1203,
+     "spd": 140,
+     "res": 49,
+     "acc": 50,
+     "cr": -15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Xiong Fei",
+     "boss": false,
+     "element": "Fire",
+     "hp": 36825,
+     "atk": 4316,
+     "def": 1076,
+     "spd": 135,
+     "res": 49,
+     "acc": 75,
+     "cr": -15,
+     "cdmg_red": 0
+    }
+   ]
+  }
+ ]
+}

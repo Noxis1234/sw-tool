@@ -1,0 +1,196 @@
+{
+ "dungeon": "Hall of Magic - B10",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-27 bis 2026-11-26",
+ "runs": 1346,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 62,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 18270,
+     "atk": 1219,
+     "def": 974,
+     "spd": 105,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 4560,
+     "atk": 609,
+     "def": 3900,
+     "spd": 45,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Golem",
+     "boss": false,
+     "element": "Wind",
+     "hp": 14220,
+     "atk": 504,
+     "def": 770,
+     "spd": 91,
+     "res": 15,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 18270,
+     "atk": 1219,
+     "def": 974,
+     "spd": 105,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 22830,
+     "atk": 406,
+     "def": 2436,
+     "spd": 90,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 65,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 5310,
+     "atk": 707,
+     "def": 4521,
+     "spd": 45,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 21195,
+     "atk": 1413,
+     "def": 1130,
+     "spd": 105,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Water Golem",
+     "boss": false,
+     "element": "Water",
+     "hp": 19050,
+     "atk": 463,
+     "def": 910,
+     "spd": 86,
+     "res": 15,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 26505,
+     "atk": 471,
+     "def": 2827,
+     "spd": 90,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 5310,
+     "atk": 707,
+     "def": 4521,
+     "spd": 45,
+     "res": 25,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 65,
+   "monsters": [
+    {
+     "name": "Light Keeper of Magic",
+     "boss": true,
+     "element": "Light",
+     "hp": 222120,
+     "atk": 2052,
+     "def": 1630,
+     "spd": 114,
+     "res": 75,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Tower (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 649980,
+     "atk": 2355,
+     "def": 1224,
+     "spd": 127,
+     "res": 39,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Tower (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 310860,
+     "atk": 942,
+     "def": 942,
+     "spd": 80,
+     "res": 39,
+     "acc": 0,
+     "cr": 0,
+     "cdmg_red": 0
+    }
+   ]
+  }
+ ]
+}

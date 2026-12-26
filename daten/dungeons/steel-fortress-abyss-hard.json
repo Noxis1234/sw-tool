@@ -1,0 +1,233 @@
+{
+ "dungeon": "Steel Fortress - Abyss Hard",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-19 bis 2026-11-18",
+ "runs": null,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Wind Medium Crystal",
+     "boss": false,
+     "element": "Wind",
+     "hp": 17280,
+     "atk": 1832,
+     "def": 1307,
+     "spd": 140,
+     "res": 34,
+     "acc": 45,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Small Crystal",
+     "boss": false,
+     "element": "Wind",
+     "hp": 23775,
+     "atk": 1840,
+     "def": 1426,
+     "spd": 135,
+     "res": 34,
+     "acc": 45,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Small Crystal",
+     "boss": false,
+     "element": "Wind",
+     "hp": 23775,
+     "atk": 1840,
+     "def": 1426,
+     "spd": 135,
+     "res": 34,
+     "acc": 45,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Medium Crystal",
+     "boss": false,
+     "element": "Wind",
+     "hp": 17280,
+     "atk": 1832,
+     "def": 1307,
+     "spd": 140,
+     "res": 34,
+     "acc": 45,
+     "cr": 15,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Wind Tower",
+     "boss": false,
+     "element": "Wind",
+     "hp": 101805,
+     "atk": 2392,
+     "def": 1714,
+     "spd": 143,
+     "res": 40,
+     "acc": 50,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Ancient Intercessor",
+     "boss": true,
+     "element": "Wind",
+     "hp": 100095,
+     "atk": 4482,
+     "def": 2147,
+     "spd": 145,
+     "res": 39,
+     "acc": 50,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Tower",
+     "boss": false,
+     "element": "Wind",
+     "hp": 101805,
+     "atk": 2392,
+     "def": 1714,
+     "spd": 100,
+     "res": 40,
+     "acc": 50,
+     "cr": 15,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Wind Medium Crystal",
+     "boss": false,
+     "element": "Wind",
+     "hp": 17250,
+     "atk": 1840,
+     "def": 1309,
+     "spd": 140,
+     "res": 34,
+     "acc": 45,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Small Crystal",
+     "boss": false,
+     "element": "Wind",
+     "hp": 23805,
+     "atk": 1837,
+     "def": 1425,
+     "spd": 135,
+     "res": 34,
+     "acc": 45,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Small Crystal",
+     "boss": false,
+     "element": "Wind",
+     "hp": 23805,
+     "atk": 1837,
+     "def": 1425,
+     "spd": 135,
+     "res": 34,
+     "acc": 45,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Small Crystal",
+     "boss": false,
+     "element": "Wind",
+     "hp": 23805,
+     "atk": 1837,
+     "def": 1425,
+     "spd": 135,
+     "res": 34,
+     "acc": 45,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Medium Crystal",
+     "boss": false,
+     "element": "Wind",
+     "hp": 17250,
+     "atk": 1840,
+     "def": 1309,
+     "spd": 140,
+     "res": 34,
+     "acc": 45,
+     "cr": 15,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 4,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Wind Boss Crystal (Stun, Ignore DEF)",
+     "name_raw": "Wind 아티펙트1 - 보스 수정_기절방무_심연층",
+     "boss": false,
+     "element": "Wind",
+     "hp": 101805,
+     "atk": 2392,
+     "def": 1714,
+     "spd": 143,
+     "res": 40,
+     "acc": 50,
+     "cr": 15,
+     "cdmg_red": 0,
+     "name_raw": "Wind 아티펙트1 - 보스 수정_기절방무_심연층"
+    },
+    {
+     "name": "Wind Abyssal Ancient Tormentor",
+     "boss": true,
+     "element": "Wind",
+     "hp": 190245,
+     "atk": 5351,
+     "def": 2529,
+     "spd": 150,
+     "res": 39,
+     "acc": 50,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Wind Boss Crystal (Glancing Hit)",
+     "name_raw": "Wind 아티펙트1 - 보스 수정_빗맞음_심연층",
+     "boss": false,
+     "element": "Wind",
+     "hp": 101805,
+     "atk": 2392,
+     "def": 1714,
+     "spd": 100,
+     "res": 40,
+     "acc": 50,
+     "cr": 15,
+     "cdmg_red": 0,
+     "name_raw": "Wind 아티펙트1 - 보스 수정_빗맞음_심연층"
+    }
+   ]
+  }
+ ],
+ "hinweis": "Screenshot ohne Ueberschrift: Dungeon-Name vom Nutzer bestaetigt (Zuordnung ueber Reihenfolge), Runs unbekannt. Namen der Boss-Kristalle in Welle 4 sinngemäß aus dem Koreanischen übersetzt (name_raw = Original)."
+}

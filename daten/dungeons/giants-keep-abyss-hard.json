@@ -1,0 +1,228 @@
+{
+ "dungeon": "Giant's Keep - Abyss Hard",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-19 bis 2026-11-18",
+ "runs": 20951,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 32130,
+     "atk": 1526,
+     "def": 726,
+     "spd": 108,
+     "res": 50,
+     "acc": 15,
+     "cr": 30,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Water Golem",
+     "boss": false,
+     "element": "Water",
+     "hp": 35610,
+     "atk": 3219,
+     "def": 1224,
+     "spd": 119,
+     "res": 50,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Water Golem",
+     "boss": false,
+     "element": "Water",
+     "hp": 35610,
+     "atk": 3219,
+     "def": 1224,
+     "spd": 119,
+     "res": 50,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 32130,
+     "atk": 1526,
+     "def": 726,
+     "spd": 108,
+     "res": 50,
+     "acc": 15,
+     "cr": 30,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Water Golem",
+     "boss": false,
+     "element": "Water",
+     "hp": 42570,
+     "atk": 4179,
+     "def": 1619,
+     "spd": 169,
+     "res": 50,
+     "acc": 25,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Kuhn",
+     "boss": true,
+     "element": "Water",
+     "hp": 147195,
+     "atk": 11366,
+     "def": 2159,
+     "spd": 164,
+     "res": 50,
+     "acc": 25,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Water Golem",
+     "boss": false,
+     "element": "Water",
+     "hp": 42570,
+     "atk": 4179,
+     "def": 1619,
+     "spd": 169,
+     "res": 50,
+     "acc": 25,
+     "cr": 15,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 32205,
+     "atk": 1522,
+     "def": 732,
+     "spd": 108,
+     "res": 50,
+     "acc": 15,
+     "cr": 30,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Water Golem",
+     "boss": false,
+     "element": "Water",
+     "hp": 35550,
+     "atk": 3226,
+     "def": 1231,
+     "spd": 119,
+     "res": 50,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Water Golem",
+     "boss": false,
+     "element": "Water",
+     "hp": 35550,
+     "atk": 3226,
+     "def": 1231,
+     "spd": 119,
+     "res": 50,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Water Golem",
+     "boss": false,
+     "element": "Water",
+     "hp": 35550,
+     "atk": 3226,
+     "def": 1231,
+     "spd": 119,
+     "res": 50,
+     "acc": 15,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Medium Crystal (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 32205,
+     "atk": 1522,
+     "def": 732,
+     "spd": 108,
+     "res": 50,
+     "acc": 15,
+     "cr": 30,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 4,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Water Abyssal Ancient Giant",
+     "boss": true,
+     "element": "Water",
+     "hp": 359850,
+     "atk": 7328,
+     "def": 1870,
+     "spd": 90,
+     "res": 50,
+     "acc": 25,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Tower (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 684195,
+     "atk": 2413,
+     "def": 2109,
+     "spd": 90,
+     "res": 50,
+     "acc": 25,
+     "cr": 15,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Pure Tower (Pure)",
+     "boss": false,
+     "element": null,
+     "hp": 342405,
+     "atk": 2413,
+     "def": 2109,
+     "spd": 121,
+     "res": 50,
+     "acc": 25,
+     "cr": 15,
+     "cdmg_red": 0
+    }
+   ]
+  }
+ ]
+}

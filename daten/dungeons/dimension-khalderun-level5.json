@@ -1,0 +1,248 @@
+{
+ "dungeon": "Khalderun - Ruin of Silent Death - Level 5 (Dimension Hole)",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-27 bis 2026-11-26",
+ "runs": 3100,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Purian",
+     "boss": false,
+     "element": "Water",
+     "hp": 16035,
+     "atk": 3856,
+     "def": 1146,
+     "spd": 121,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Verdehile",
+     "boss": false,
+     "element": "Fire",
+     "hp": 15270,
+     "atk": 4107,
+     "def": 1054,
+     "spd": 114,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Verdehile",
+     "boss": false,
+     "element": "Fire",
+     "hp": 15270,
+     "atk": 4107,
+     "def": 1054,
+     "spd": 114,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Purian",
+     "boss": false,
+     "element": "Water",
+     "hp": 16035,
+     "atk": 3856,
+     "def": 1146,
+     "spd": 121,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Thrain",
+     "boss": false,
+     "element": "Dark",
+     "hp": 17040,
+     "atk": 4099,
+     "def": 997,
+     "spd": 114,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Smokey",
+     "boss": false,
+     "element": "Fire",
+     "hp": 18150,
+     "atk": 4350,
+     "def": 1099,
+     "spd": 121,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Smokey",
+     "boss": false,
+     "element": "Fire",
+     "hp": 18150,
+     "atk": 4350,
+     "def": 1099,
+     "spd": 121,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Thrain",
+     "boss": false,
+     "element": "Dark",
+     "hp": 17040,
+     "atk": 4099,
+     "def": 997,
+     "spd": 114,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Dark Ancient Guardian",
+     "boss": true,
+     "element": "Dark",
+     "hp": 67965,
+     "atk": 3846,
+     "def": 2099,
+     "spd": 100,
+     "res": 49,
+     "acc": 45,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Dark Ancient Guardian",
+     "boss": true,
+     "element": "Dark",
+     "hp": 81540,
+     "atk": 4425,
+     "def": 2099,
+     "spd": 100,
+     "res": 49,
+     "acc": 45,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Dark Ancient Guardian",
+     "boss": true,
+     "element": "Dark",
+     "hp": 61185,
+     "atk": 5090,
+     "def": 2099,
+     "spd": 100,
+     "res": 49,
+     "acc": 45,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Sath",
+     "boss": false,
+     "element": "Fire",
+     "hp": 35235,
+     "atk": 3104,
+     "def": 1052,
+     "spd": 134,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Lulu",
+     "boss": false,
+     "element": "Water",
+     "hp": 35190,
+     "atk": 3108,
+     "def": 1047,
+     "spd": 139,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Arnold",
+     "boss": false,
+     "element": "Fire",
+     "hp": 33330,
+     "atk": 3278,
+     "def": 1146,
+     "spd": 135,
+     "res": 49,
+     "acc": 50,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Fuco",
+     "boss": false,
+     "element": "Wind",
+     "hp": 36930,
+     "atk": 2947,
+     "def": 1152,
+     "spd": 140,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Ethna",
+     "boss": false,
+     "element": "Wind",
+     "hp": 38820,
+     "atk": 3604,
+     "def": 1200,
+     "spd": 134,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Cadiz",
+     "boss": false,
+     "element": "Dark",
+     "hp": 38850,
+     "atk": 3604,
+     "def": 1202,
+     "spd": 139,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  }
+ ]
+}

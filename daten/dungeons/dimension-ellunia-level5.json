@@ -1,0 +1,248 @@
+{
+ "dungeon": "Ellunia - Sanctuary of Dreaming Fairies - Level 5 (Dimension Hole)",
+ "quelle": "Cairos Dungeon (Screenshot vom Nutzer)",
+ "zeitraum": "2026-10-27 bis 2026-11-26",
+ "runs": 1728,
+ "einheiten": "res/acc/cr/cdmg_red in Prozent",
+ "waves": [
+  {
+   "wave": 1,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Camaryn",
+     "boss": false,
+     "element": "Dark",
+     "hp": 15810,
+     "atk": 3529,
+     "def": 1148,
+     "spd": 120,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Aeilene",
+     "boss": false,
+     "element": "Wind",
+     "hp": 14415,
+     "atk": 3750,
+     "def": 1053,
+     "spd": 115,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Aeilene",
+     "boss": false,
+     "element": "Wind",
+     "hp": 14415,
+     "atk": 3750,
+     "def": 1053,
+     "spd": 115,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Camaryn",
+     "boss": false,
+     "element": "Dark",
+     "hp": 15810,
+     "atk": 3529,
+     "def": 1148,
+     "spd": 120,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 2,
+   "level": 72,
+   "monsters": [
+    {
+     "name": "Shren",
+     "boss": false,
+     "element": "Light",
+     "hp": 16515,
+     "atk": 3147,
+     "def": 1002,
+     "spd": 115,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Mikene",
+     "boss": false,
+     "element": "Water",
+     "hp": 17445,
+     "atk": 3531,
+     "def": 1099,
+     "spd": 120,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Mikene",
+     "boss": false,
+     "element": "Water",
+     "hp": 17445,
+     "atk": 3531,
+     "def": 1099,
+     "spd": 120,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Shren",
+     "boss": false,
+     "element": "Light",
+     "hp": 16515,
+     "atk": 3147,
+     "def": 1002,
+     "spd": 115,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  },
+  {
+   "wave": 3,
+   "level": 75,
+   "monsters": [
+    {
+     "name": "Water Ancient Guardian",
+     "boss": true,
+     "element": "Water",
+     "hp": 67965,
+     "atk": 4496,
+     "def": 2099,
+     "spd": 100,
+     "res": 49,
+     "acc": 45,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Water Ancient Guardian",
+     "boss": true,
+     "element": "Water",
+     "hp": 81540,
+     "atk": 5175,
+     "def": 2099,
+     "spd": 100,
+     "res": 49,
+     "acc": 45,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Water Ancient Guardian",
+     "boss": true,
+     "element": "Water",
+     "hp": 61185,
+     "atk": 5952,
+     "def": 2099,
+     "spd": 100,
+     "res": 49,
+     "acc": 45,
+     "cr": 60,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Shannon",
+     "boss": false,
+     "element": "Wind",
+     "hp": 35190,
+     "atk": 3446,
+     "def": 1052,
+     "spd": 139,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Elucia",
+     "boss": false,
+     "element": "Water",
+     "hp": 35145,
+     "atk": 2762,
+     "def": 1053,
+     "spd": 135,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Herne",
+     "boss": false,
+     "element": "Water",
+     "hp": 36960,
+     "atk": 3645,
+     "def": 1151,
+     "spd": 140,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Bellenus",
+     "boss": false,
+     "element": "Fire",
+     "hp": 36945,
+     "atk": 3048,
+     "def": 1153,
+     "spd": 127,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Oberon",
+     "boss": false,
+     "element": "Light",
+     "hp": 38820,
+     "atk": 3447,
+     "def": 1203,
+     "spd": 135,
+     "res": 50,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    },
+    {
+     "name": "Fran",
+     "boss": false,
+     "element": "Light",
+     "hp": 38760,
+     "atk": 3451,
+     "def": 1200,
+     "spd": 140,
+     "res": 49,
+     "acc": 75,
+     "cr": 35,
+     "cdmg_red": 0
+    }
+   ]
+  }
+ ]
+}
