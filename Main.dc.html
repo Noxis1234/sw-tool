@@ -6443,7 +6443,8 @@ class Component extends DCLogic {
     const pt = swRunePot(r, rs, this.gmaxOf());
     const good = pt.good, maybe = pt.maybe;
     const col = pt.level === 'good' ? '#8fd88f' : pt.level === 'maybe' ? '#e0b840' : '#e5736a';
-    const lbl = pt.rolls > 0 ? 'Potenzial: ' + (pt.level === 'good' ? 'lohnt sich' : pt.level === 'maybe' ? 'vielleicht' : 'eher nicht') : 'Potenzial: ' + (pt.level === 'good' ? 'Stark' : pt.level === 'maybe' ? 'Brauchbar' : 'Schwach');
+    // \u200b hinter „Stark“: sonst hält die Übersetzung es für den Monsternamen Stark
+    const lbl = pt.rolls > 0 ? 'Potenzial: ' + (pt.level === 'good' ? 'lohnt sich' : pt.level === 'maybe' ? 'vielleicht' : 'eher nicht') : 'Potenzial: ' + (pt.level === 'good' ? 'Stark\u200b' : pt.level === 'maybe' ? 'Brauchbar' : 'Schwach');
     // fester Skalen-Endwert: höchster Runenwert, den eine legendäre Rune überhaupt erreichen kann (ein Substat 5 Höchst-Rolls, Juwel, alle Schliffe max, bester Zusatz-Stat) = 285
     const S = Math.max(285, pt.withGrind, sv.v) || 1;
     const pc = (x) => Math.max(0, Math.min(100, x / S * 100)).toFixed(1) + '%';
@@ -6569,7 +6570,7 @@ class Component extends DCLogic {
     const col = score >= 75 ? '#8fd88f' : score >= 55 ? '#e0b840' : '#e5736a';
     return {
       score: score + ' %', scoreStyle: 'font-size: 34px; font-weight: 800; color: ' + col,
-      label: score >= 75 ? 'Stark' : score >= 55 ? 'Brauchbar' : 'Schwach', labelStyle: 'margin-left: auto; font-size: 12px; font-weight: 700; color: #1f1912; background: ' + col + '; border-radius: 99px; padding: 2px 8px',
+      label: score >= 75 ? 'Stark\u200b' : score >= 55 ? 'Brauchbar' : 'Schwach', labelStyle: 'margin-left: auto; font-size: 12px; font-weight: 700; color: #1f1912; background: ' + col + '; border-radius: 99px; padding: 2px 8px',
       fillStyle: 'width: ' + Math.min(100, score) + '%; background: ' + col + '; border-radius: 4px',
       main: a.pri && a.pri[0] ? (AM[a.pri[0]] || 'Effekt') + ' +' + a.pri[1] : '–',
       kind: a.t === 1 ? 'Attribut-Artefakt' : 'Typ-Artefakt',
