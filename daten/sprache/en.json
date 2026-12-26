@@ -153,6 +153,8 @@
  "Links": "Left",
  "Mitte": "Center",
  "Rechts": "Right",
+ "Handy": "Phone",
+ "Desktop": "Desktop",
  "Neue Version laden": "Load new version",
  "Früher am Zug": "Earlier turn",
  "Später am Zug": "Later turn",
