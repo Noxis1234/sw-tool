@@ -22,6 +22,8 @@ To load your account you need the JSON file from the [Summoners War Exporter](ht
 
 Optional: the [exporter plugin](exporter-plugin/README.md) shows Dimension Hole drops and rune upgrades live while you play.
 
+Playing the **Steam version on Linux**? See the [guide for the exporter on Linux](exporter-linux/README.md).
+
 You can switch the language under *Options → Sprache / Language*.
 
 ## Your data

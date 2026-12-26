@@ -1,0 +1,73 @@
+diff --git a/app/components/Head.js b/app/components/Head.js
+index ef514e9..88f5210 100644
+--- a/app/components/Head.js
++++ b/app/components/Head.js
+@@ -79,7 +79,7 @@ class Head extends React.Component {
+   }
+ 
+   isWindows() {
+-    return remote.process.platform === 'win32';
++    return ['win32', 'linux'].includes(remote.process.platform);
+   }
+ 
+   changeSteamMode(state) {
+diff --git a/app/main.js b/app/main.js
+index 897a88e..22bc57d 100644
+--- a/app/main.js
++++ b/app/main.js
+@@ -631,7 +631,7 @@ app.on('activate', () => {
+ });
+ 
+ app.on('before-quit', async (event) => {
+-  if (config.Config.Proxy.steamMode && process.platform == 'win32' && !quitting) {
++  if (config.Config.Proxy.steamMode && ['win32', 'linux'].includes(process.platform) && !quitting) {
+     event.preventDefault();
+     quitting = true;
+     await proxy.removeHostsModifications();
+diff --git a/app/proxy/SWProxy.js b/app/proxy/SWProxy.js
+index fe5d4d3..a47c4ec 100644
+--- a/app/proxy/SWProxy.js
++++ b/app/proxy/SWProxy.js
+@@ -64,7 +64,7 @@ class SWProxy {
+   async start(port, steamMode) {
+     const self = this;
+ 
+-    if (steamMode && process.platform == 'win32') {
++    if (steamMode && ['win32', 'linux'].includes(process.platform)) {
+       try {
+         await addHostsEntries(
+           Object.entries(this.proxiedHostnames).map(([host, ip]) => {
+@@ -76,7 +76,7 @@ class SWProxy {
+         this.log({ type: 'error', source: 'proxy', message: `Could not modify hosts file: ${error.message}` });
+       }
+ 
+-      exec('ipconfig /flushdns');
++      if (process.platform == 'win32') exec('ipconfig /flushdns');
+ 
+       const proxyHost = '127.0.0.1';
+       const proxyPort = port;
+@@ -177,13 +177,14 @@ class SWProxy {
+       }
+     });
+     const dnsResolver = new dns.Resolver();
++    if (process.platform == 'linux') dnsResolver.setServers(['1.1.1.1', '8.8.8.8']);
+     this.proxy.listen(
+       {
+         host: '::',
+         port,
+         sslCaDir: path.join(app.getPath('userData'), 'swcerts'),
+         httpsAgent:
+-          steamMode && process.platform == 'win32'
++          steamMode && ['win32', 'linux'].includes(process.platform)
+             ? new https.Agent({
+                 keepAlive: false,
+                 autoSelectFamily: false,
+@@ -249,7 +250,7 @@ class SWProxy {
+       { name: 'SWEX' }
+     );
+ 
+-    exec('ipconfig /flushdns');
++    if (process.platform == 'win32') exec('ipconfig /flushdns');
+   }
+ 
+   getInterfaces() {
