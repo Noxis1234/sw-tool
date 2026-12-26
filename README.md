@@ -39,7 +39,7 @@ Downloads for Linux and Windows are under [Releases](https://github.com/Noxis123
 - **Linux:** download the `.AppImage`, make it executable, start it.
 - **Windows:** download the `.zip`, extract it, start `SW-Tool.exe`. The Windows version is new and has not been tested much yet. The program is not signed, so Windows may show a warning.
 - **Browser:** download `dist/SW-Tool.html` and open it. The faster search core, automatic import and data updates are only available in the app.
-- **Phone:** open <https://noxis1234.github.io/sw-tool/> and add it to your home screen (Android: browser menu, *Install app* or *Add to home screen*; iPhone: Safari, *Share*, *Add to Home Screen*). After the first start it also works offline. Monsters, Optimizer, Speed/Ticks, Runes and Decks have their own phone layout, the other pages are not adapted yet. To bring your data over, use *Options*, *Backup*, *Save* on the computer and *Load* on the phone. Everything stays on your phone.
+- **Phone:** open <https://noxis1234.github.io/sw-tool/> and add it to your home screen (Android: browser menu, *Install app* or *Add to home screen*; iPhone: Safari, *Share*, *Add to Home Screen*). After the first start it also works offline. Monsters, Optimizer, Speed/Ticks, Runes, Decks and Tier list have their own phone layout, the other pages are not adapted yet. To bring your data over, use *Options*, *Backup*, *Save* on the computer and *Load* on the phone. Everything stays on your phone.
 
 To load your account you need the JSON file from the [Summoners War Exporter](https://github.com/Xzandro/sw-exporter). Import it under *Options*.
 

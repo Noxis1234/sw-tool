@@ -129,6 +129,12 @@ input,select{font-family:inherit}
 .mob .m-res{flex:0 0 auto;align-items:center;padding:0 12px;border-radius:10px;border:1px solid #5a4318;background:#261c0a;color:#ffcf70;font-size:13px;font-weight:700}
 .mob .m-up{top:auto!important;bottom:52px}.mob #swErg,.mob #swTmErg{scroll-margin-top:8px}
 .mob .m-sc{overflow-x:auto!important}.mob .m-sc>*{max-width:none!important}
+/* Tierliste am Handy */
+.mob .m-tl2{padding-bottom:120px!important}.mob .m-tl2>section{position:static!important;max-height:none!important;overflow:visible!important}
+.mob .tl-label{flex-basis:76px!important;min-height:68px!important;padding:6px 4px!important}.mob .tl-label:focus-within{flex-basis:150px!important;min-height:112px!important;padding:38px 6px!important}.mob .tl-label:not(:focus-within) .tl-ctl{display:none!important}.mob .tl-label+div{min-height:68px!important}
+.m-tud{position:absolute;top:4px;left:4px;gap:4px}.m-tud button{width:36px;height:30px;padding:0;border:0;border-radius:6px;background:rgba(255,255,255,.4);color:#10151c;font-size:12px}
+.mob .m-tb{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:43;flex-direction:column;gap:8px;padding:8px 10px;background:#0d1016f7;border-top:1px solid #f2b441;box-sizing:border-box}.m-tb button{min-height:38px;padding:0 12px;border-radius:8px;border:1px solid #343d4e;background:#171c25;color:#e6e9ef;font-size:13px;font-weight:600}
+.mob [data-hold]{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 /* Speed/Ticks am Handy */
 .m-ofw{position:absolute;right:4px;bottom:3px;z-index:3;width:30px;height:24px;padding:0;align-items:center;justify-content:center;border-radius:6px;border:1px solid #343d4e;background:#171c25;color:#c4ccd9;font-size:11px}
 .mob .m-ord{position:absolute!important;right:44px;top:6px;gap:4px;width:auto!important}.m-ord button{width:32px;height:30px;padding:0;border-radius:6px;border:1px solid #343d4e;background:#171c25;color:#c4ccd9;font-size:12px}
@@ -707,7 +713,7 @@ input,select{font-family:inherit}
 </sc-if>
 
 <sc-if value="{{isTierPage}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 0; min-width: 0; display: flex; flex-wrap: {{ tierWrap }}; align-items: flex-start; gap: 20px; padding: 20px 24px">
+<div class="m-page m-dk m-tl2" style="flex: 1 1 0; min-width: 0; display: flex; flex-wrap: {{ tierWrap }}; align-items: flex-start; gap: 20px; padding: 20px 24px">
 
 <!-- Tierliste -->
 <section onDragOver="{{ tierRowsDragOver }}" onDrop="{{ tierRowsDrop }}" style="flex: {{ tierRowsFlex }}; min-width: 0; box-sizing: border-box; background: #171c25; border: 1px solid #262d3a; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
@@ -729,17 +735,17 @@ input,select{font-family:inherit}
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <h2 style="margin: 0; font-size: 16px; font-weight: 700; margin-right: auto">Tierliste</h2>
-<span style="font-size: 12px; color: #8b95a7">Monster</span><div style="display: flex; gap: 2px; padding: 2px; border: 1px solid #2c3442; border-radius: 8px; background: #121722"><sc-for list="{{ tierSides }}" as="c" hint-placeholder-count="2"><button type="button" onClick="{{ c.pick }}" title="{{ c.tip }}" style="{{ c.st }}">{{ c.label }}</button></sc-for></div>
+<span class="m-hide" style="font-size: 12px; color: #8b95a7">Monster</span><div class="m-hide" style="display: flex; gap: 2px; padding: 2px; border: 1px solid #2c3442; border-radius: 8px; background: #121722"><sc-for list="{{ tierSides }}" as="c" hint-placeholder-count="2"><button type="button" onClick="{{ c.pick }}" title="{{ c.tip }}" style="{{ c.st }}">{{ c.label }}</button></sc-for></div>
 <button type="button" onClick="{{ addTierRow }}" style="min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #343d4e; background: transparent; color: #e6e9ef; font-size: 13px">Neue Stufe</button>
 <button type="button" onClick="{{ clearTierItems }}" style="min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #343d4e; background: transparent; color: #e6e9ef; font-size: 13px">Alle Monster zurück in den Pool</button>
 <button type="button" onClick="{{ resetTierRows }}" style="min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #343d4e; background: transparent; color: #e6e9ef; font-size: 13px">Standard-Stufen</button>
 </div>
 <div style="font-size: 12px; color: #a9b3c4">{{ tierStats }}</div>
-<div style="font-size: 12px; color: #a9b3c4">Monster ziehen (oder anklicken und dann bei einer Stufe auf „Hierher“) · Stufen mit ≡ ziehen und verschieben · Name und Farbe der Stufe sind änderbar · Bild länger gedrückt halten öffnet die Monster-Information.</div>
+<div class="m-ofl" style="font-size: 12px; line-height: 1.45; color: #a9b3c4">Monster antippen, dann unten die Stufe wählen. Stufe umbenennen, färben oder verschieben: farbiges Feld antippen. Bild länger gedrückt halten öffnet die Monster-Information.</div><div class="m-hide" style="font-size: 12px; color: #a9b3c4">Monster ziehen (oder anklicken und dann bei einer Stufe auf „Hierher“) · Stufen mit ≡ ziehen und verschieben · Name und Farbe der Stufe sind änderbar · Bild länger gedrückt halten öffnet die Monster-Information.</div>
 <sc-for list="{{ tierRows }}" as="r" hint-placeholder-count="5">
 <div data-trow="1" data-rid="{{ r.id }}" style="display: flex; border: 1px solid #262d3a; border-radius: 10px; overflow: hidden; background: #0f1218">
 <div class="tl-label" style="{{ r.labelStyle }}">
-<span class="tl-ctl" draggable="true" onDragStart="{{ r.handleDragStart }}" title="Stufe verschieben" style="{{ r.handleStyle }}">&equiv;</span>
+<span class="m-ofl tl-ctl m-tud"><button type="button" onClick="{{ r.up }}" title="Stufe nach oben" aria-label="Stufe nach oben">&#9650;</button><button type="button" onClick="{{ r.down }}" title="Stufe nach unten" aria-label="Stufe nach unten">&#9660;</button></span><span class="tl-ctl m-hide" draggable="true" onDragStart="{{ r.handleDragStart }}" title="Stufe verschieben" style="{{ r.handleStyle }}">&equiv;</span>
 <button class="tl-ctl" type="button" aria-label="Stufe löschen" title="Stufe löschen" onClick="{{ r.del }}" style="position: absolute; top: 4px; right: 4px; min-height: 24px; min-width: 24px; padding: 0 4px; border-radius: 6px; border: 0; background: rgba(255,255,255,0.35); color: #10151c; font-size: 12px; font-weight: 700; cursor: pointer">&#10005;</button>
 <input hint-tx="val" class="tl-title" type="text" aria-label="Name der Stufe" value="{{ r.label }}" onChange="{{ r.setLabel }}" style="width: 100%; min-width: 0; box-sizing: border-box; min-height: 36px; padding: 0 4px; border-radius: 6px; border: 1px solid transparent; background: transparent; color: #10151c; font-size: 22px; font-weight: 800; text-align: center">
 <select class="tl-ctl" aria-label="Farbe der Stufe" value="{{ r.color }}" onChange="{{ r.setColor }}" style="position: absolute; left: 4px; right: 4px; bottom: 4px; box-sizing: border-box; min-height: 26px; padding: 0 4px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.25); background: rgba(255,255,255,0.75); color: #10151c; font-size: 12px">
@@ -753,15 +759,18 @@ input,select{font-family:inherit}
 <div class="spr" data-hold="{{ it.id }}" draggable="true" title="{{ it.title }}" onClick="{{ it.click }}" onDragStart="{{ it.dragStart }}" onDragOver="{{ it.dragOver }}" onDrop="{{ it.drop }}" onDragEnd="{{ it.dragEnd }}" style="{{ it.style }}">{{ it.initial }}</div>
 </sc-for>
 <sc-if value="{{ r.empty }}" hint-placeholder-val="{{ true }}">
-<span style="font-size: 12px; color: #6f7a8d; align-self: center">Leer: Monster hierher ziehen</span>
+<span class="m-hide" style="font-size: 12px; color: #6f7a8d; align-self: center">Leer: Monster hierher ziehen</span><span class="m-ofl" style="font-size: 12px; color: #6f7a8d; align-self: center">Leer</span>
 </sc-if>
 <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ r.place }}" style="align-self: center; margin-left: auto; min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #343d4e; background: transparent; color: #e6e9ef; font-size: 13px">Hierher</button>
+<button type="button" class="m-hide" onClick="{{ r.place }}" style="align-self: center; margin-left: auto; min-height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #343d4e; background: transparent; color: #e6e9ef; font-size: 13px">Hierher</button>
 </sc-if>
 </div>
 </div>
 </sc-for>
 </section>
+
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}"><div class="m-ofl m-tb"><div style="display: flex; align-items: center; gap: 8px"><div class="spr" style="{{ tbImg }}">{{ selImgText }}</div><strong style="flex: 1 1 0; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ selName }}</strong><sc-if value="{{ selPlaced }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ tbPool }}">Entfernen</button></sc-if><button type="button" onClick="{{ tbInfo }}">Info</button><button type="button" onClick="{{ clearSel }}" aria-label="Auswahl aufheben" title="Auswahl aufheben">&times;</button></div>
+<div style="display: flex; gap: 6px; overflow-x: auto"><sc-for list="{{ tbRows }}" as="b" hint-placeholder-count="5"><button type="button" onClick="{{ b.go }}" style="{{ b.st }}">{{ b.label }}</button></sc-for></div></div></sc-if>
 
 <!-- Monster-Pool -->
 <section data-sk="{{ tierPoolSk }}" onDragOver="{{ poolDragOver }}" onDrop="{{ poolDrop }}" style="{{ tierPoolSt }} min-width: 0; box-sizing: border-box; background: #171c25; border: 1px solid #262d3a; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
@@ -4227,6 +4236,9 @@ class Component extends DCLogic {
         }, true);
         document.addEventListener('pointermove', (e) => { if (tm && Math.hypot(e.clientX - x, e.clientY - y) > 8) stop(); }, true);
         ['pointerup', 'pointercancel', 'dragstart', 'wheel'].forEach((n) => document.addEventListener(n, stop, true));
+        // Handy: langes Drücken soll die Information öffnen, nicht das Bild ziehen oder das Browser-Menü zeigen
+        document.addEventListener('dragstart', (e) => { if (swMob() && e.target.closest && e.target.closest('[data-hold]')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+        document.addEventListener('contextmenu', (e) => { if (swMob() && e.target.closest && e.target.closest('[data-hold]')) e.preventDefault(); }, true);
         // Loslassen nach dem Öffnen darf auf der neuen Seite nichts anklicken
         document.addEventListener('click', (e) => { if (done) { done = 0; e.preventDefault(); e.stopPropagation(); } }, true);
         document.addEventListener('contextmenu', (e) => { if (done || tm) e.preventDefault(); }, true);
@@ -8996,6 +9008,9 @@ lmT: r[6] ? (MAINN[r[6][0]] || 'Effekt').replace(/ %$/, '') : '–', lmV: r[6] ?
       hasSel, selName, selLines,
       selPlaced: hasSel && !!placed[t.sel],
       selToPool: () => this.tierMove(t.sel, ''),
+      // Handy: feste Leiste zum Einordnen des angetippten Monsters
+      tbImg: hasSel ? swTile(t.sel, 34, 8) : '', tbInfo: () => this.openTierMon(t.sel), tbPool: () => { this.tierMove(t.sel, ''); this.setTier({ sel: '' }); },
+      tbRows: hasSel ? cl.rows.map((r) => ({ label: r.label || '–', go: () => { this.tierMove(t.sel, r.id); this.setTier({ sel: '' }); }, st: 'flex: 1 0 48px; background: ' + r.color + '; color: #10151c; font-size: 17px; font-weight: 800; border: 2px solid ' + (placed[t.sel] === r.id ? '#fff' : 'transparent') })) : [],
       clearSel: () => this.setTier({ sel: '' }),
       poolDragOver: (e) => { e.preventDefault(); if (window.__swDnd && this._drag && this._drag.id && !(e.target.closest && e.target.closest('[data-trow]'))) window.__swDnd.hi(e.currentTarget); },
       poolDrop: (e) => { e.preventDefault(); const d = this._drag; this._drag = null; if (d && d.id) this.tierMove(d.id, ''); }
