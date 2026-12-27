@@ -74,13 +74,15 @@ Download the [`.zip`](https://github.com/Noxis1234/sw-tool/releases/latest/downl
 
 Open <https://noxis1234.github.io/sw-tool/> in your browser. **Opening the link starts the download right away** (about 12 MB, so better use Wi-Fi). A progress bar shows how far it is, and afterwards it also works offline. All pages have their own phone layout.
 
-To get an icon on your home screen:
+**An icon on your home screen is optional** and is not added by itself. If you want one:
 
-- **Chrome (Android, recommended):** tap *Install* if Chrome offers it, otherwise open the menu (⋮) and choose *Install app* or *Add to home screen*.
-- **Firefox (Android):** Firefox does not offer the installation by itself. Open the menu (⋮) and choose *Install* or *Add to Home screen*. If Firefox asks whether the site may store data permanently, allow it, so your data is kept.
-- **iPhone:** in Safari, tap *Share*, then *Add to Home Screen*.
+1. Tap the three dots (⋮) at the top right of your browser.
+2. Tap *Add to home screen*.
+3. Choose *Install* (opens like an app, without the browser bar) or *Create shortcut*.
 
-Each browser keeps its own data, so always use the same one. To bring your ratings, teams and settings over from the computer, use *Options*, *Backup*, *Save* there and *Load* on the phone.
+If the icon is missing afterwards, look in the overview of all apps, from there you can drag it to your home screen. The names in the menu differ a little between browsers. On the iPhone, use Safari: *Share*, then *Add to Home Screen*.
+
+If your browser asks whether the site may store data permanently, allow it, so your data is kept. Each browser keeps its own data, so always use the same one. To bring your ratings, teams and settings over from the computer, use *Options*, *Backup*, *Save* there and *Load* on the phone.
 
 ### Browser on the computer
 

@@ -2,6 +2,8 @@
 (function () {
   if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
   if (!/\/dist\/SW-Tool\.html$/.test(location.pathname) || !('serviceWorker' in navigator)) return;
+  window.SW_WEBAPP = true; // Optionen zeigen dann, wie man das Symbol anlegt
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); }); // Chrome soll die Installation nicht von selbst anbieten
   var add = function (rel, href) { var l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); };
   add('manifest', '../manifest.webmanifest'); add('apple-touch-icon', '../web/icon-180.png');
   navigator.serviceWorker.register('../sw.js').catch(function () {});
