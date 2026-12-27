@@ -24,11 +24,24 @@ Free, unofficial helper for **Summoners War: Sky Arena**. For computer and phone
 <td><b>15/15</b> · Options: import, backup, sharing and language<br><a href="images/options.webp"><img src="images/options.webp" width="760" alt="Options: import, backup, sharing and language"></a><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 </tr></table>
 
+## What it can do
+
+- **Start:** your newest runes and artifacts at a glance, already rated
+- **Monsters:** catalog of all monsters with skills, stats and where to get them, with many filters
 - **Optimizer:** find runes, artifacts and relics for one monster or a whole team, by damage, survival or rune efficiency
-- **Damage check** against dungeon waves and bosses
-- **Speed/Ticks:** turn order and speed tuning
-- **Runes:** rate and compare runes, artifacts, relics, grindstones and gems
-- **Decks, tier lists, dungeons, summoning tracker**, effects and calculators
+- **Damage check:** see how much damage a monster does to dungeon waves and bosses
+- **Speed/Ticks:** turn order and speed tuning for your team against an enemy team
+- **Runes:** rate, filter and compare your runes
+- **Artifacts and relics:** find out which ones are worth keeping
+- **Grindstones and gems:** see where they help most, and which ones you have too many or too few of
+- **Statistics:** charts about your runes, artifacts, relics and grindstones
+- **Decks:** the decks from your account, plus your own
+- **Tier list:** build your own ranking, one tap or drag per monster
+- **Dungeons:** enemies and bosses with their stats
+- **Summoning session:** what you can expect from the scrolls you have
+- **Summoning tracker:** how lucky you really were
+- **Information:** effects, rune values, calculators and upcoming skins
+- **Sharing:** pass on ratings, tier lists, teams and decks as a short code or file
 
 ## Vibe-coded
 
@@ -36,13 +49,24 @@ This is a hobby project and completely vibe-coded: I came up with the ideas and 
 
 ## Getting started
 
+**Direct downloads (version 0.99.591):**
+
+- **[⬇ Linux (.AppImage, 125 MB)](https://github.com/Noxis1234/sw-tool/releases/download/v0.99.591/SW-Tool-0.99.591-x86_64.AppImage)**
+- **[⬇ Windows (.zip, 168 MB)](https://github.com/Noxis1234/sw-tool/releases/download/v0.99.591/SW-Tool-0.99.591-windows.zip)**
+- [All versions and what is new](https://github.com/Noxis1234/sw-tool/releases)
+
 ### Linux
 
-Download the `.AppImage` from [Releases](https://github.com/Noxis1234/sw-tool/releases/latest), make it executable and start it.
+Download the [`.AppImage`](https://github.com/Noxis1234/sw-tool/releases/download/v0.99.591/SW-Tool-0.99.591-x86_64.AppImage), make it executable and start it. On many systems a double click is enough, confirm the question that appears.
+
+**Getting your account data on Linux:**
+
+- You play the **Steam version:** the exporter does not support this on Linux by itself. The [step-by-step guide for the exporter on Linux](exporter-linux/README.md) shows how to set it up.
+- You play on a **phone or in an emulator:** use the normal Linux version of the [Summoners War Exporter](https://github.com/Xzandro/sw-exporter/releases) and follow its built-in help.
 
 ### Windows
 
-Download the `.zip` from [Releases](https://github.com/Noxis1234/sw-tool/releases/latest), extract it and start `SW-Tool.exe`. The Windows version is new and has not been tested much yet. The program is not signed, so Windows may show a warning (*More info*, then *Run anyway*).
+Download the [`.zip`](https://github.com/Noxis1234/sw-tool/releases/download/v0.99.591/SW-Tool-0.99.591-windows.zip), extract it and start `SW-Tool.exe`. The Windows version is new and has not been tested much yet. The program is not signed, so Windows may show a warning (*More info*, then *Run anyway*).
 
 ### Phone
 
@@ -62,11 +86,9 @@ Open the same address as on the phone, or download `dist/SW-Tool.html` and open 
 
 ### Load your account
 
-You need the JSON file from the [Summoners War Exporter](https://github.com/Xzandro/sw-exporter). Import it under *Options*.
+You need the JSON file from the [Summoners War Exporter](https://github.com/Xzandro/sw-exporter). Import it under *Options*. On Linux, see the [notes above](#linux).
 
 Optional: the [exporter plugin](exporter-plugin/README.md) shows Dimension Hole drops and rune upgrades live while you play and counts your summons for the Summoning Tracker (app for Linux and Windows).
-
-Playing the **Steam version on Linux**? See the [guide for the exporter on Linux](exporter-linux/README.md).
 
 You can switch the language under *Options → Sprache / Language*.
 
