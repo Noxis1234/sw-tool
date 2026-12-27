@@ -41,7 +41,7 @@ Free, unofficial helper for **Summoners War: Sky Arena**. For computer and phone
 - **Summoning session:** what you can expect from the scrolls you have
 - **Summoning tracker:** how lucky you really were
 - **Information:** effects, rune values, calculators and upcoming skins
-- **Sharing:** pass on ratings, tier lists, teams and decks as a short code or file
+- **Sharing:** pass on ratings, tier lists, teams and decks as a code to copy and paste
 
 ## Vibe-coded
 
