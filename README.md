@@ -2,8 +2,6 @@
 
 Free, unofficial helper for **Summoners War: Sky Arena**. For computer and phone, in English and German.
 
-**[⬇ Download for Linux and Windows](https://github.com/Noxis1234/sw-tool/releases/latest)** · **[📱 Open on your phone](https://noxis1234.github.io/sw-tool/)** (loads about 12 MB) · [How to get started](#getting-started)
-
 **Take a look:** scroll sideways through the pictures, one for each area. Click a picture to enlarge it. They show an invented example account.
 
 <table><tr>
