@@ -93,9 +93,13 @@ Optional: the [exporter plugin](exporter-plugin/README.md) shows Dimension Hole 
 
 You can switch the language under *Options → Sprache / Language*.
 
-## Report a bug
+## Report a bug or suggest an idea
 
-Found a bug or have an idea? [Open an issue](https://github.com/Noxis1234/sw-tool/issues/new) (you need a free GitHub account). English or German is fine. This helps:
+Found a bug, missing a feature or have an idea to make something better? [Open an issue](https://github.com/Noxis1234/sw-tool/issues/new) (you need a free GitHub account). Ideas are just as welcome as bug reports. English or German is fine.
+
+**For an idea,** just describe what you would like and what it would help you with.
+
+**For a bug,** this helps:
 
 - what you did and what happened instead
 - the version (under *Options*, *Credits*) and whether you use Linux, Windows, a phone or a browser
