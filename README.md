@@ -53,15 +53,15 @@ This is a hobby project and completely vibe-coded: I came up with the ideas and 
 
 ## Getting started
 
-**Direct downloads (version 0.99.591):**
+**Direct downloads (always the newest version):**
 
-- **[⬇ Linux (.AppImage, 125 MB)](https://github.com/Noxis1234/sw-tool/releases/download/v0.99.591/SW-Tool-0.99.591-x86_64.AppImage)**
-- **[⬇ Windows (.zip, 168 MB)](https://github.com/Noxis1234/sw-tool/releases/download/v0.99.591/SW-Tool-0.99.591-windows.zip)**
+- **[⬇ Linux (.AppImage, 125 MB)](https://github.com/Noxis1234/sw-tool/releases/latest/download/SW-Tool-x86_64.AppImage)**
+- **[⬇ Windows (.zip, 168 MB)](https://github.com/Noxis1234/sw-tool/releases/latest/download/SW-Tool-windows.zip)**
 - [All versions and what is new](https://github.com/Noxis1234/sw-tool/releases)
 
 ### Linux
 
-Download the [`.AppImage`](https://github.com/Noxis1234/sw-tool/releases/download/v0.99.591/SW-Tool-0.99.591-x86_64.AppImage), make it executable and start it. On many systems a double click is enough, confirm the question that appears.
+Download the [`.AppImage`](https://github.com/Noxis1234/sw-tool/releases/latest/download/SW-Tool-x86_64.AppImage), make it executable and start it. On many systems a double click is enough, confirm the question that appears.
 
 **Getting your account data on Linux:**
 
@@ -70,7 +70,7 @@ Download the [`.AppImage`](https://github.com/Noxis1234/sw-tool/releases/downloa
 
 ### Windows
 
-Download the [`.zip`](https://github.com/Noxis1234/sw-tool/releases/download/v0.99.591/SW-Tool-0.99.591-windows.zip), extract it and start `SW-Tool.exe`. The Windows version is new and has not been tested much yet. The program is not signed, so Windows may show a warning (*More info*, then *Run anyway*).
+Download the [`.zip`](https://github.com/Noxis1234/sw-tool/releases/latest/download/SW-Tool-windows.zip), extract it and start `SW-Tool.exe`. The Windows version is new and has not been tested much yet. The program is not signed, so Windows may show a warning (*More info*, then *Run anyway*).
 
 ### Phone
 
