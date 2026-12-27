@@ -26,11 +26,10 @@ Free, unofficial helper for **Summoners War: Sky Arena**. For computer and phone
 
 ## What it can do
 
-🖥️ = only in the app for Linux and Windows, **not in the browser or phone version**
-
-- **Start:** your newest runes and artifacts at a glance, already rated. 🖥️ *New drops appearing live while you play: not in the browser version*
+- **Start:** your newest runes and artifacts at a glance, already rated, with new drops live while you play *(not in browser/phone version)*
 - **Monsters:** catalog of all monsters with skills, stats and where to get them, with many filters
-- **Optimizer:** find runes, artifacts and relics for one monster or a whole team, by damage, survival or rune efficiency. 🖥️ *Fast search with processor and graphics card: not in the browser version, the search takes longer there*
+- **Optimizer:** find runes, artifacts and relics for one monster or a whole team, by damage, survival or rune efficiency
+- **Fast search** with processor and graphics card *(not in browser/phone version)*
 - **Damage check:** see how much damage a monster does to dungeon waves and bosses
 - **Speed/Ticks:** turn order and speed tuning for your team against an enemy team
 - **Runes:** rate, filter and compare your runes
@@ -41,11 +40,12 @@ Free, unofficial helper for **Summoners War: Sky Arena**. For computer and phone
 - **Tier list:** build your own ranking, one tap or drag per monster
 - **Dungeons:** enemies and bosses with their stats
 - **Summoning session:** what you can expect from the scrolls you have
-- **Summoning tracker:** how lucky you really were. In the browser version you enter your summons yourself. 🖥️ *Automatic counting: not in the browser version*
+- **Summoning tracker:** how lucky you really were
+- **Automatic summon counting** *(not in browser/phone version)*
 - **Information:** effects, rune values, calculators and upcoming skins
 - **Sharing:** pass on ratings, tier lists, teams and decks as a code to copy and paste
-- **Importing your account:** load your JSON file by hand. 🖥️ *Loading new files automatically: not in the browser version*
-- **Updating monster data:** 🖥️ *not in the browser version*, there you get new data with a new version of the program
+- **Automatic import** of new account files *(not in browser/phone version)*
+- **Monster data updates** at the press of a button *(not in browser/phone version)*
 
 ## Vibe-coded
 
@@ -86,7 +86,7 @@ Each browser keeps its own data, so always use the same one. To bring your ratin
 
 ### Browser on the computer
 
-Open the same address as on the phone, or download `dist/SW-Tool.html` and open it. What is missing compared to the app is marked with 🖥️ [above](#what-it-can-do).
+Open the same address as on the phone, or download `dist/SW-Tool.html` and open it. What is missing compared to the app is marked [above](#what-it-can-do).
 
 ### Load your account
 
