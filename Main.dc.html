@@ -7170,10 +7170,10 @@ class Component extends DCLogic {
       smC5: rows.filter((x) => x.e.stars === 5).length, smC4: rows.filter((x) => x.e.stars === 4).length,
       // Nach Jahr und Tag gruppiert, Neuestes zuerst
       smMonths: tab !== 'log' ? [] : (() => { const M = [];
-        rows.forEach((x) => { const t = fmt(x.e.ts), mk = t.slice(6, 10), dk = t.slice(0, 10); let m = M[M.length - 1]; if (!m || m.k !== mk) { m = { k: mk, days: [], c: 0 }; M.push(m); } let d = m.days[m.days.length - 1]; if (!d || d.k !== dk) { d = { k: dk, l: [] }; m.days.push(d); } d.l.push(x.e); m.c++; });
+        rows.forEach((x) => { const t = fmt(x.e.ts), mk = t.slice(6, 10), dk = t.slice(0, 10); let m = M[M.length - 1]; if (!m || m.k !== mk) { m = { k: mk, days: [], c: 0 }; M.push(m); } let d = m.days[m.days.length - 1]; if (!d || d.k !== dk) { d = { k: dk, l: [] }; m.days.push(d); } d.l.push(x.e); m.c += x.e.n || 1; });
         const LI = sm.logView === 'list';
-        return M.map((m) => ({ name: m.k, n: m.c + ' Monster', isList: LI, picSt: LI ? 'display: none' : 'display: flex; flex-wrap: wrap; gap: 8px', rows: !LI ? [] : m.days.reduce((a, d) => a.concat(d.l), []).map((e) => { const mk = mkFor(e); return { icon: swTile(mk, 32, 6), icoTxt: swTxt(mk, '?'), stars: e.stars + '★', name: e.name || '?', time: fmt(e.ts).slice(0, 6) + ' ' + fmt(e.ts).slice(11), stSt: 'flex: 0 0 26px; font-weight: 800; color: ' + (e.stars === 5 ? '#ffcf70' : e.stars === 4 ? '#d3a6ff' : '#8b95a7') }; }), days: LI ? [] : m.days.map((d) => ({ name: d.k.slice(0, 6), n: d.l.length > 1 ? '× ' + d.l.length : '', mons: d.l.map((e) => { const mk = mkFor(e), st5 = e.stars === 5, st4 = e.stars === 4, D = st5 ? 60 : st4 ? 48 : 40, c = st5 ? '#ffcf70' : '#d3a6ff';
-          return { icon: swTile(mk, D, 7), icoTxt: swTxt(mk, '?'), tip: (e.name || '?') + ' · ' + e.stars + '★ · ' + fmt(e.ts) + (nm[e.scroll] ? ' · ' + nm[e.scroll] : ''), stars: e.stars + '★', badge: st4 || st5, wrap: 'position: relative; border-radius: 10px' + (st4 || st5 ? '; box-shadow: 0 0 0 2px ' + c + (st5 ? ', 0 0 10px ' + c + '66' : '') + '; margin: 2px' : ''), badgeSt: 'position: absolute; right: -4px; bottom: -4px; padding: 0 4px; border-radius: 5px; font-size: 10px; font-weight: 800; line-height: 14px; background: ' + c + '; color: #171310' }; }) })) })); })(),
+        return M.map((m) => ({ name: m.k, n: m.c + ' Monster', isList: LI, picSt: LI ? 'display: none' : 'display: flex; flex-wrap: wrap; gap: 8px', rows: !LI ? [] : m.days.reduce((a, d) => a.concat(d.l), []).map((e) => { const mk = mkFor(e); return { icon: swTile(mk, 32, 6), icoTxt: swTxt(mk, '?'), stars: e.stars + '★', name: (e.name || '?') + (e.n > 1 ? ' ×' + e.n : ''), time: fmt(e.ts).slice(0, 6) + ' ' + fmt(e.ts).slice(11), stSt: 'flex: 0 0 26px; font-weight: 800; color: ' + (e.stars === 5 ? '#ffcf70' : e.stars === 4 ? '#d3a6ff' : '#8b95a7') }; }), days: LI ? [] : m.days.map((d) => ({ name: d.k.slice(0, 6), n: ((z) => z > 1 ? '× ' + z.toLocaleString('de-DE') : '')(d.l.reduce((a, e) => a + (e.n || 1), 0)), mons: d.l.map((e) => { const mk = mkFor(e), st5 = e.stars === 5, st4 = e.stars === 4, D = st5 ? 60 : st4 ? 48 : 40, c = st5 ? '#ffcf70' : st4 ? '#d3a6ff' : '#8b95a7', nx = e.n > 1 ? '×' + e.n : '';
+          return { icon: swTile(mk, D, 7), icoTxt: swTxt(mk, '?'), tip: (e.name || '?') + ' · ' + e.stars + '★ · ' + fmt(e.ts) + (nm[e.scroll] ? ' · ' + nm[e.scroll] : '') + (nx ? ' · ' + nx : ''), stars: st4 || st5 ? e.stars + '★' + (nx ? ' ' + nx : '') : nx, badge: st4 || st5 || !!nx, wrap: 'position: relative; border-radius: 10px' + (st4 || st5 ? '; box-shadow: 0 0 0 2px ' + c + (st5 ? ', 0 0 10px ' + c + '66' : '') + '; margin: 2px' : ''), badgeSt: 'position: absolute; right: -4px; bottom: -4px; padding: 0 4px; border-radius: 5px; font-size: 10px; font-weight: 800; line-height: 14px; background: ' + c + '; color: #171310' }; }) })) })); })(),
       smLogEmpty: !rows.length,
     };
   }
@@ -7660,8 +7660,12 @@ class Component extends DCLogic {
   liveApply(f) {
     const st = this.state, o = (f && f.data) || {};
     const done = st.swwLiveDone || [];
-    if (done.indexOf(f.name) >= 0) return;
     const t = (Number(o.timestamp) || 0) * 1000 || Number(f.mtime) || 0;
+    if (done.indexOf(f.name) >= 0) {
+      // Schon gezählte Beschwörung: nur fehlende Monster unter „Beschwörungen“ ergänzen (bis 0.99.594 fehlten dort 1★ bis 3★)
+      if (o.action === 'summon' && o.summon && st.sm) { const l = this.liveSumLog(st.sm.log, o.summon, t || Date.now(), true); if (l) this.setState({ sm: { ...st.sm, log: l } }); }
+      return;
+    }
     if (o.action === 'summon') { this.setState({ swwLiveDone: done.concat([f.name]).slice(-1000), ...this.liveSummon(o.summon, t || Date.now()) }); return; }
     if (t && Number(st.swwProfT) && t < Number(st.swwProfT)) { this.setState({ swwLiveDone: done.concat([f.name]).slice(-1000) }); return; }
     const pool = (this._rpool || []).slice();
@@ -7702,6 +7706,23 @@ class Component extends DCLogic {
     }
     this.setState(upd);
   }
+  // Alle Monster einer Meldung ins Protokoll „Beschwörungen“; gibt null zurück, wenn nichts Neues dabei ist.
+  // Ohne Einheiten-ID (viele Unbekannte auf einmal, gehen direkt ins Lager): je Tag, Rolle und Monster ein Eintrag mit Anzahl n
+  liveSumLog(old, x, t, onlyUid) {
+    const k = SW_SCROLL_ID[x.scroll], log = (Array.isArray(old) ? old : []).slice(), have = {}, day = (z) => new Date(z).toDateString(); let neu = 0;
+    if (!k || typeof SWF === 'undefined' || !SWF) return null;
+    log.forEach((e) => { if (e && e.uid != null) have[String(e.uid)] = 1; });
+    (x.units || []).forEach((u) => {
+      const mk = SWF.mon[String(u[0])] ? String(u[0]) : SWF.mon[String(Math.floor(u[0] / 100))] ? String(Math.floor(u[0] / 100)) : '', m = SWF.mon[mk]; if (!m) return;
+      const e = { ts: t, name: m[0], stars: m[3], scroll: k, src: 5, mk };
+      if (u[1]) { if (have[String(u[1])]) return; have[String(u[1])] = 1; log.push({ ...e, uid: u[1] }); neu++; return; }
+      if (onlyUid) return;
+      const c = Math.max(1, Number(u[2]) || 1), i = log.findIndex((y) => y && y.n && y.mk === mk && y.scroll === k && day(y.ts) === day(t));
+      if (i >= 0) log[i] = { ...log[i], n: log[i].n + c, ts: Math.max(log[i].ts, t) }; else log.push({ ...e, n: c });
+      neu++;
+    });
+    return neu ? log.sort((a, b) => a.ts - b.ts) : null;
+  }
   // Beschwörung vom Exporter-Plugin: x = { scroll, left, count, late, units: [[Monster-ID, Einheit, Anzahl]] }
   // Zählt in sm.sessL mit (auto: 1); alles mit weniger als 30 Minuten Pause gehört zur selben Session
   liveSummon(x, t) {
@@ -7719,8 +7740,7 @@ class Component extends DCLogic {
     r.got[g] = [old[0] + n4, old[1] + n5];
     r.mons = r.mons.concat(mons.map((m) => [m.mk, m.st, g])).slice(-200);
     if (i >= 0) L[i] = r; else if (r.s.length) L.push(r); else return {};
-    const have = {}, log = (sm.log || []).slice(); log.forEach((e) => { if (e && e.uid != null) have[String(e.uid)] = 1; });
-    mons.forEach((m) => { if (m.uid == null || have[String(m.uid)]) return; log.push({ ts: t, name: m.name, stars: m.st, scroll: k, src: 5, uid: m.uid, mk: m.mk }); }); log.sort((a, b) => a.ts - b.ts);
+    const log = this.liveSumLog(sm.log, x, t) || sm.log || [];
     // Bestand: vor dem letzten Import liegende Meldungen sind dort schon abgezogen
     let stock = sm.stock; const teil = Object.keys(SW_SCROLL_ID).filter((q) => SW_SCROLL_ID[q] === k).length > 1;
     if (stock && cnt && !(sm.stockT && t < sm.stockT)) stock = { ...stock, [k]: teil || x.left == null ? Math.max(0, (Number(stock[k]) || 0) - cnt * smE.per(k)) : Math.max(0, Number(x.left) || 0) };
