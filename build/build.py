@@ -71,13 +71,15 @@ if not wasm_p and "--no-wasm" not in sys.argv and os.path.exists(os.path.join(ro
 wasm_tag = ""
 if wasm_p:
     wasm_tag = "<script>window.SW_WASM_B64 = " + json.dumps(base64.b64encode(open(wasm_p, "rb").read()).decode()) + ";</script>\n"
+# Ladebildschirm: sofort sichtbar, während die rund 12 MB laden; meldet auch, wenn der Start scheitert
+laden = open(os.path.join(root, "build", "laden.html"), encoding="utf-8").read()
 out = f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d1016"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SW-Tool">
 <title>SW-Tool {version}</title>
 {helmet}
 </head><body>
-<div id="app"></div>
+{laden}<div id="app"></div>
 <template id="tpl">{body}</template>
 <script>window.SW_LANG_EN = {lang_en};</script>
 <script>{lang_js}</script>
@@ -98,8 +100,14 @@ out = f"""<!doctype html>
 {script}
 DCLogic.mount(Component, document.getElementById('app'), document.getElementById('tpl'), {json.dumps(defaults)});
 </script>
+<script>window.swLd&&swLd(100)</script>
 <script>{webapp}</script>
 </body></html>"""
+# Fortschritt: nach jedem großen Datenblock den Anteil der bis dahin geladenen Seite melden
+_t, _n, _i = [], len(out), 0
+for _m in re.finditer(r"</script>\n(?=<script>window\.SW_)", out):
+    _t += [out[_i:_m.end()], f"<script>swLd({min(99, _m.end() * 100 // _n)})</script>\n"]; _i = _m.end()
+out = "".join(_t) + out[_i:]
 os.makedirs(os.path.join(root, "dist"), exist_ok=True)
 p = _arg("--out") or os.path.join(root, "dist", "SW-Tool.html")
 os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)

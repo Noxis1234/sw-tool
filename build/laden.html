@@ -1,0 +1,8 @@
+<style>html{background:#0f1218}#swld{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:#0f1218;color:#e6e9ef;font:16px/1.4 Inter,system-ui,sans-serif;text-align:center}#swld b{font-size:26px}#swld div{width:min(260px,70vw);height:8px;border-radius:4px;background:#232b39;overflow:hidden}#swld i{display:block;width:3%;height:100%;border-radius:4px;background:#5f66e8;transition:width .3s}#swld small{font-size:13px;color:#a9b3c4;max-width:460px;overflow-wrap:anywhere}</style>
+<div id="swld" role="status"><b>SW-Tool</b><div><i></i></div><small></small></div>
+<script>(function(){var e=document.getElementById('swld'),b=e.querySelector('i'),t=e.querySelector('small'),L=(function(){try{return localStorage.getItem('swrp-lang')}catch(x){}})(),de=/^de/i.test(L||navigator.language||''),n=0,bad='';
+var say=function(){t.textContent=(de?'Lädt … ':'Loading … ')+(n?n+' %':'')};say();
+var fail=function(m){bad=String(m||'');t.textContent=(de?'Das Programm konnte nicht starten. Bitte die Seite neu laden. ':'The program could not start. Please reload the page. ')+bad.slice(0,200)};
+var err=function(x){if(!bad&&x.message)bad=x.message+(x.lineno?' ('+x.lineno+')':'')};addEventListener('error',err);
+window.swLd=function(p){n=p;b.style.width=p+'%';say();if(p<100)return;var a=document.getElementById('app'),i=0,go=function(){if(a&&a.childElementCount){removeEventListener('error',err);e.remove();return}if(++i>100)return fail(bad);setTimeout(go,50)};go()};
+})()</script>
