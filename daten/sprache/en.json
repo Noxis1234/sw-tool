@@ -166,7 +166,7 @@
  "Vom Exporter mitgezählt": "Counted by the exporter",
  "dazu {0} × Unbekannte Schriftrolle (zählt für die Rate nicht)": "plus {0} × Unknown Scroll (does not count for the rate)",
  "Achtung: Rollen dieser Sorte wurden heute schon automatisch gezählt. Sind es dieselben, bitte rückgängig machen.": "Careful: scrolls of this kind were already counted automatically today. If they are the same ones, please undo this.",
- "Noch keine Session in diesem Zeitraum. Übernimm eine unter „Summoning Session“ oder trage unten eine nach.": "No session in this period yet. Add one under “Summoning Session” or enter one below.",
+ "Noch keine Session in diesem Zeitraum. Übernimm eine unter „Summoning Session“ oder trage sie über „Session nachtragen“ ein.": "No session in this period yet. Add one under “Summoning Session” or enter one with “Add past session”.",
  "Session löschen": "Delete session",
  "Session nachtragen": "Add past session",
  "Datum der Session": "Date of the session",
