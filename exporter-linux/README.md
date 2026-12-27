@@ -2,8 +2,6 @@
 
 The [Summoners War Exporter](https://github.com/Xzandro/sw-exporter) has a *Steam Mode*, but it is only enabled on Windows. With the small patch in this folder it also works on Linux.
 
-**Playing on a phone or in an emulator?** Then you do not need this guide. Use the normal Linux AppImage of the exporter and follow its built-in help.
-
 Tested in October 2026 on CachyOS (KDE Plasma, Wayland) with Summoners War from Steam, Proton and the Europe server. Other distributions should work in a similar way but are untested. This is an unofficial change, so please do not report problems with it to the exporter's developer.
 
 ## Before you start

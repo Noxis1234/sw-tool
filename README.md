@@ -61,10 +61,7 @@ This is a hobby project and completely vibe-coded: I came up with the ideas and 
 
 Download the [`.AppImage`](https://github.com/Noxis1234/sw-tool/releases/latest/download/SW-Tool-x86_64.AppImage), make it executable and start it. On many systems a double click is enough, confirm the question that appears.
 
-**Getting your account data on Linux:**
-
-- You play the **Steam version:** the exporter does not support this on Linux by itself. The [step-by-step guide for the exporter on Linux](exporter-linux/README.md) shows how to set it up.
-- You play on a **phone or in an emulator:** use the normal Linux version of the [Summoners War Exporter](https://github.com/Xzandro/sw-exporter/releases) and follow its built-in help.
+**Getting your account data on Linux:** the exporter does not support the **Steam version** on Linux by itself. The [step-by-step guide for the exporter on Linux](exporter-linux/README.md) shows how to set it up.
 
 ### Windows
 
