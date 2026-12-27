@@ -96,6 +96,16 @@ Optional: the [exporter plugin](exporter-plugin/README.md) shows Dimension Hole 
 
 You can switch the language under *Options → Sprache / Language*.
 
+## Report a bug
+
+Found a bug or have an idea? [Open an issue](https://github.com/Noxis1234/sw-tool/issues/new) (you need a free GitHub account). English or German is fine. This helps:
+
+- what you did and what happened instead
+- the version (under *Options*, *Credits*) and whether you use Linux, Windows, a phone or a browser
+- a screenshot, if possible
+
+**Never attach your JSON file or a backup:** issues are public, and these files contain account data. Also check your screenshots for things you do not want to show.
+
 ## Your data
 
 Your account data stays on your device, it is not uploaded anywhere.
