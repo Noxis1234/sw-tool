@@ -39,7 +39,12 @@ Downloads for Linux and Windows are under [Releases](https://github.com/Noxis123
 - **Linux:** download the `.AppImage`, make it executable, start it.
 - **Windows:** download the `.zip`, extract it, start `SW-Tool.exe`. The Windows version is new and has not been tested much yet. The program is not signed, so Windows may show a warning.
 - **Browser:** download `dist/SW-Tool.html` and open it. The faster search core, automatic import and data updates are only available in the app.
-- **Phone:** open <https://noxis1234.github.io/sw-tool/> and add it to your home screen (Android: browser menu, *Install app* or *Add to home screen*; iPhone: Safari, *Share*, *Add to Home Screen*). After the first start it also works offline. All pages have their own phone layout. To bring your data over, use *Options*, *Backup*, *Save* on the computer and *Load* on the phone. Everything stays on your phone.
+- **Phone:** open <https://noxis1234.github.io/sw-tool/> in your browser. **Opening the link starts the download right away** (about 12 MB, so better use Wi-Fi). A progress bar shows how far it is, and afterwards it also works offline. To get an icon on your home screen:
+  - **Chrome (Android, recommended):** tap *Install* if Chrome offers it, otherwise open the menu (⋮) and choose *Install app* or *Add to home screen*.
+  - **Firefox (Android):** Firefox does not offer the installation by itself. Open the menu (⋮) and choose *Install* or *Add to Home screen*. If Firefox asks whether the site may store data permanently, allow it, so your data is kept.
+  - **iPhone:** in Safari, tap *Share*, then *Add to Home Screen*.
+
+  Each browser keeps its own data, so always use the same one. All pages have their own phone layout. To bring your data over, use *Options*, *Backup*, *Save* on the computer and *Load* on the phone. Everything stays on your phone.
 
 To load your account you need the JSON file from the [Summoners War Exporter](https://github.com/Xzandro/sw-exporter). Import it under *Options*.
 
