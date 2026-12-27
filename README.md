@@ -1,6 +1,8 @@
 # SW-Tool
 
-Free, unofficial helper for **Summoners War: Sky Arena**. Runs on your own computer, in English and German.
+Free, unofficial helper for **Summoners War: Sky Arena**. For computer and phone, in English and German.
+
+**[⬇ Download for Linux and Windows](https://github.com/Noxis1234/sw-tool/releases/latest)** · **[📱 Open on your phone](https://noxis1234.github.io/sw-tool/)** (loads about 12 MB) · [How to get started](#getting-started)
 
 **Take a look:** scroll sideways through the pictures, one for each area. Click a picture to enlarge it. They show an invented example account.
 
@@ -34,21 +36,35 @@ This is a hobby project and completely vibe-coded: I came up with the ideas and 
 
 ## Getting started
 
-Downloads for Linux and Windows are under [Releases](https://github.com/Noxis1234/sw-tool/releases).
+### Linux
 
-- **Linux:** download the `.AppImage`, make it executable, start it.
-- **Windows:** download the `.zip`, extract it, start `SW-Tool.exe`. The Windows version is new and has not been tested much yet. The program is not signed, so Windows may show a warning.
-- **Browser:** download `dist/SW-Tool.html` and open it. The faster search core, automatic import and data updates are only available in the app.
-- **Phone:** open <https://noxis1234.github.io/sw-tool/> in your browser. **Opening the link starts the download right away** (about 12 MB, so better use Wi-Fi). A progress bar shows how far it is, and afterwards it also works offline. To get an icon on your home screen:
-  - **Chrome (Android, recommended):** tap *Install* if Chrome offers it, otherwise open the menu (⋮) and choose *Install app* or *Add to home screen*.
-  - **Firefox (Android):** Firefox does not offer the installation by itself. Open the menu (⋮) and choose *Install* or *Add to Home screen*. If Firefox asks whether the site may store data permanently, allow it, so your data is kept.
-  - **iPhone:** in Safari, tap *Share*, then *Add to Home Screen*.
+Download the `.AppImage` from [Releases](https://github.com/Noxis1234/sw-tool/releases/latest), make it executable and start it.
 
-  Each browser keeps its own data, so always use the same one. All pages have their own phone layout. To bring your data over, use *Options*, *Backup*, *Save* on the computer and *Load* on the phone. Everything stays on your phone.
+### Windows
 
-To load your account you need the JSON file from the [Summoners War Exporter](https://github.com/Xzandro/sw-exporter). Import it under *Options*.
+Download the `.zip` from [Releases](https://github.com/Noxis1234/sw-tool/releases/latest), extract it and start `SW-Tool.exe`. The Windows version is new and has not been tested much yet. The program is not signed, so Windows may show a warning (*More info*, then *Run anyway*).
 
-Optional: the [exporter plugin](exporter-plugin/README.md) shows Dimension Hole drops and rune upgrades live while you play.
+### Phone
+
+Open <https://noxis1234.github.io/sw-tool/> in your browser. **Opening the link starts the download right away** (about 12 MB, so better use Wi-Fi). A progress bar shows how far it is, and afterwards it also works offline. All pages have their own phone layout.
+
+To get an icon on your home screen:
+
+- **Chrome (Android, recommended):** tap *Install* if Chrome offers it, otherwise open the menu (⋮) and choose *Install app* or *Add to home screen*.
+- **Firefox (Android):** Firefox does not offer the installation by itself. Open the menu (⋮) and choose *Install* or *Add to Home screen*. If Firefox asks whether the site may store data permanently, allow it, so your data is kept.
+- **iPhone:** in Safari, tap *Share*, then *Add to Home Screen*.
+
+Each browser keeps its own data, so always use the same one. To bring your ratings, teams and settings over from the computer, use *Options*, *Backup*, *Save* there and *Load* on the phone.
+
+### Browser on the computer
+
+Open the same address as on the phone, or download `dist/SW-Tool.html` and open it. The faster search core, automatic import and data updates are only available in the app.
+
+### Load your account
+
+You need the JSON file from the [Summoners War Exporter](https://github.com/Xzandro/sw-exporter). Import it under *Options*.
+
+Optional: the [exporter plugin](exporter-plugin/README.md) shows Dimension Hole drops and rune upgrades live while you play and counts your summons for the Summoning Tracker (app for Linux and Windows).
 
 Playing the **Steam version on Linux**? See the [guide for the exporter on Linux](exporter-linux/README.md).
 
@@ -56,7 +72,10 @@ You can switch the language under *Options → Sprache / Language*.
 
 ## Your data
 
-Everything stays on your computer. The app only goes online when you press *Update data (SWARFARM)*.
+Your account data stays on your device, it is not uploaded anywhere.
+
+- **App for Linux and Windows:** only goes online when you press *Update data (SWARFARM)*.
+- **Phone and browser version:** is loaded from GitHub and checks there for a new version when you open it.
 
 **Never share your export file:** it contains account IDs and session data.
 
