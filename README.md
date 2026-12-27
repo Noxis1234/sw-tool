@@ -69,7 +69,7 @@ Download the [`.zip`](https://github.com/Noxis1234/sw-tool/releases/latest/downl
 
 ### Phone
 
-Open <https://noxis1234.github.io/sw-tool/> in your browser. **Opening the link starts the download right away** (about 12 MB, so better use Wi-Fi). A progress bar shows how far it is, and afterwards it also works offline. All pages have their own phone layout.
+Open <https://noxis1234.github.io/sw-tool/> in your browser. **Opening the link starts the download right away** (about 12 MB). A progress bar shows how far it is, and afterwards it also works offline. All pages have their own phone layout.
 
 **An icon on your home screen is optional** and is not added by itself. If you want one:
 
