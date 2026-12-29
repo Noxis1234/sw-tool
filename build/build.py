@@ -18,6 +18,8 @@ body = re.sub(r'<sc-for\s+list="\{\{\s*([^}]+?)\s*\}\}"\s+as="([^"]+)"[^>]*>', r
 body = re.sub(r'<sc-if\s+value="\{\{\s*([^}]+?)\s*\}\}"[^>]*>', r'<template data-if="\1">', body)
 body = body.replace("</sc-for>", "</template>").replace("</sc-if>", "</template>")
 body = body.replace("min-height: 1900px", "min-height: 100vh")
+body = re.sub(r'(\s)on([A-Z][A-Za-z]*)="\{\{', lambda m: m[1] + "ev-" + m[2].lower() + '="{{', body)  # onClick="{{ … }}" -> ev-click: sonst hält der Browser den Platzhalter für ein eingebettetes Skript (Sicherheitsregel unten)
+assert not re.search(r'\son[a-zA-Z]+="', body)
 assert "<sc-" not in body and "</sc-" not in body
 
 dungeons = {}
@@ -108,6 +110,13 @@ _t, _n, _i = [], len(out), 0
 for _m in re.finditer(r"</script>\n(?=<script>window\.SW_)", out):
     _t += [out[_i:_m.end()], f"<script>swLd({min(99, _m.end() * 100 // _n)})</script>\n"]; _i = _m.end()
 out = "".join(_t) + out[_i:]
+# Sicherheitsregel (Content-Security-Policy): nur die hier eingebauten Skripte dürfen laufen (Prüfsumme je Skript), nichts Fremdes wird geladen oder gesendet.
+# 'self' braucht nur die Web-App (VERSION, sw.js). Artifact und Handy-Vorschau entfernen die Zeile wieder.
+import hashlib
+_h = sorted({"'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'" for x in re.findall(r"<script>(.*?)</script>", out, re.S)})
+csp = "default-src 'none'; script-src 'wasm-unsafe-eval' " + " ".join(_h) + "; worker-src 'self' blob:; connect-src 'self'; img-src 'self' data: blob:; font-src data:; style-src 'unsafe-inline'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'"
+assert out.count('<meta charset="utf-8">') == 1
+out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="' + csp + '">')
 os.makedirs(os.path.join(root, "dist"), exist_ok=True)
 p = _arg("--out") or os.path.join(root, "dist", "SW-Tool.html")
 os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)

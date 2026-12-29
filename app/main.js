@@ -197,6 +197,9 @@ ipcMain.handle('swn:gputest', (e, id, n) => (/^(cpu|vulkan:\d+)$/.test(String(id
 ipcMain.handle('swn:run', (e, id, text) => { const j = Buffer.alloc(4); j.writeUInt32LE(id >>> 0, 0); return hcall(4, Buffer.concat([j, Buffer.from(String(text), 'utf8')])); });
 app.on('before-quit', () => { try { if (hp) hp.kill(); } catch (e) {} });
 
+// Nur echte https-Adressen gehen an den Browser: andere Arten (file:, smb:, eigene Programm-Links) koennten sonst Programme starten
+function openWeb(url) { try { const u = new URL(url); if (u.protocol === 'https:') shell.openExternal(u.href); } catch (e) {} }
+
 function createWindow() {
   Menu.setApplicationMenu(null);
   win = new BrowserWindow({
@@ -206,9 +209,10 @@ function createWindow() {
   });
   win.loadFile(path.join(__dirname, 'SW-Tool.html'));
   win.webContents.on('did-finish-load', () => { try { const c = JSON.parse(fs.readFileSync(cfgFile(), 'utf8')); opt = { start: c.start !== false, live: c.live !== false }; if (c.dir && !watcher) { startWatch(c.dir); const n = wdir && opt.start && newestJson(); if (n) sendNow(n, false); if (wdir && opt.live) setTimeout(liveExisting, 1500); } else info(''); } catch (e) { info(''); } });
-  // Links nach aussen im normalen Browser oeffnen, nie in der App
-  win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
-  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file://')) { e.preventDefault(); shell.openExternal(url); } });
+  // Links nach aussen im normalen Browser oeffnen, nie in der App. Das Fenster selbst zeigt nur die eigene Seite, auch keine andere lokale Datei
+  const own = require('url').pathToFileURL(path.join(__dirname, 'SW-Tool.html')).href;
+  win.webContents.setWindowOpenHandler(({ url }) => { openWeb(url); return { action: 'deny' }; });
+  win.webContents.on('will-navigate', (e, url) => { if (url.split(/[?#]/)[0] !== own) { e.preventDefault(); openWeb(url); } });
   win.webContents.on('before-input-event', (e, input) => {
     if (input.type === 'keyDown' && input.key === 'F12') win.webContents.toggleDevTools();
   });

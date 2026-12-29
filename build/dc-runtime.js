@@ -70,8 +70,8 @@
           if (TXA[name] === 1 && !NT) res = m || val.indexOf('{{') >= 0 ? window.swT(String(res), CTX === 'val' ? null : CTX) : window.swTfix(val, CTX === 'val' ? null : CTX);
           else if (name === 'value' && CTX === 'val') res = window.swT(String(res), 'val');
         }
-        if (/^on[a-z]/i.test(name)) {
-          if (typeof res === 'function') setEv(el, name.slice(2).toLowerCase(), res);
+        if (name.indexOf('ev-') === 0) { // onClick & Co. aus der Vorlage, siehe build.py
+          if (typeof res === 'function') setEv(el, name.slice(3), res);
         } else if (name === 'value' || name === 'checked') {
           after.push([name, res]);
         } else if (res === false || res == null) {
